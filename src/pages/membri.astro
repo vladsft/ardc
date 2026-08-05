@@ -1,0 +1,281 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Card from "../components/Card.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+import { routes } from "../i18n/routes";
+---
+
+<BaseLayout
+  locale="ro"
+  routeKey="membership"
+  title="Membri"
+  description="Cum poți deveni membru al Asociației Române de Drept Constituțional: categorii de membri, procedura de aderare și cotizații."
+>
+  <Hero
+    size="compact"
+    eyebrow="Membri"
+    title="Devino membru ARDC"
+    subtitle="O comunitate academică deschisă profesorilor, cercetătorilor, doctoranzilor și practicienilor dreptului constituțional."
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="De ce" title="De ce să devii membru" />
+      <div class="benefits-grid">
+        <div class="benefit">
+          <h3>Comunitate academică</h3>
+          <p>
+            Faci parte din comunitatea constituționaliștilor români — profesori, judecători,
+            cercetători și practicieni din întreaga țară.
+          </p>
+        </div>
+        <div class="benefit">
+          <h3>Evenimente și dezbateri</h3>
+          <p>
+            Participi la Masa rotundă anuală, la conferințele și seminariile asociației și poți
+            propune teme și paneluri.
+          </p>
+        </div>
+        <div class="benefit">
+          <h3>Rețea internațională</h3>
+          <p>
+            Prin afilierea ARDC la IACL–AIDC, te conectezi la rețeaua mondială a asociațiilor
+            de drept constituțional și la congresele acesteia.
+          </p>
+        </div>
+        <div class="benefit">
+          <h3>Contribuție la cultura constituțională</h3>
+          <p>
+            Susții cercetarea, educația constituțională și consolidarea statului de drept în
+            România.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow="Categorii" title="Categorii de membri" />
+      <div class="cards-grid">
+        <Card title="Membri individuali">
+          <p>
+            Cadre didactice universitare, cercetători, doctoranzi și practicieni ai dreptului cu
+            preocupări în domeniul dreptului constituțional.
+          </p>
+          <p><em>Criteriile detaliate de admitere vor fi publicate conform statutului.</em></p>
+        </Card>
+        <Card title="Membri instituționali">
+          <p>
+            Facultăți de drept, centre de cercetare și alte instituții academice care doresc să
+            susțină obiectivele asociației.
+          </p>
+          <p><em>Criteriile detaliate de admitere vor fi publicate conform statutului.</em></p>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Aderare" title="Cum devii membru" />
+      <ol class="steps">
+        <li>
+          <span class="step-number" aria-hidden="true">1</span>
+          <div>
+            <h3>Trimiți cererea de aderare</h3>
+            <p>
+              Completezi cererea de aderare și o transmiți
+              asociației. <em>(Formularul va fi publicat în curând.)</em>
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">2</span>
+          <div>
+            <h3>Consiliul Director analizează cererea</h3>
+            <p>Cererea este analizată potrivit procedurii prevăzute de statut.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">3</span>
+          <div>
+            <h3>Achiți cotizația anuală</h3>
+            <p>După aprobare, calitatea de membru se dobândește prin plata cotizației.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow="Cotizații" title="Cotizații anuale" />
+      <div class="fees-wrap">
+        <table class="fees">
+          <thead>
+            <tr>
+              <th scope="col">Categorie</th>
+              <th scope="col">Cotizație anuală</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Membri individuali</td>
+              <td>de stabilit</td>
+            </tr>
+            <tr>
+              <td>Doctoranzi și tineri cercetători</td>
+              <td>de stabilit</td>
+            </tr>
+            <tr>
+              <td>Membri instituționali</td>
+              <td>de stabilit</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="placeholder-banner">
+        Valorile cotizațiilor și datele de plată vor fi publicate după aprobarea lor de către
+        organele asociației.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container join-cta">
+      <h2>Ai întrebări despre aderare?</h2>
+      <p>Scrie-ne și îți răspundem cu drag.</p>
+      <ButtonLink href={routes.contact.ro} variant="solid">Contactează-ne</ButtonLink>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    max-width: 58rem;
+  }
+
+  .benefit h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.4rem;
+  }
+
+  .benefit p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    max-width: 58rem;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: var(--container-narrow);
+  }
+
+  .steps li {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+  }
+
+  .step-number {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-accent-light);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+  }
+
+  .steps h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.25rem;
+  }
+
+  .steps p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .fees-wrap {
+    overflow-x: auto;
+  }
+
+  .fees {
+    width: 100%;
+    max-width: 40rem;
+    border-collapse: collapse;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .fees th,
+  .fees td {
+    text-align: left;
+    padding: 0.8rem 1.2rem;
+    font-size: var(--text-sm);
+  }
+
+  .fees thead th {
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .fees tbody tr + tr {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .fees td:last-child {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .placeholder-banner {
+    margin-top: var(--space-2);
+    max-width: 40rem;
+  }
+
+  .join-cta {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .join-cta p {
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 48rem) {
+    .benefits-grid,
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

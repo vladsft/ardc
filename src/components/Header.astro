@@ -1,0 +1,218 @@
+---
+import { routes, type Locale, type RouteKey } from "../i18n/routes";
+import { useTranslations } from "../i18n/utils";
+import Logo from "./Logo.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import TricolorBar from "./TricolorBar.astro";
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  alternateUrl?: string;
+}
+
+const { locale, routeKey, alternateUrl } = Astro.props;
+const t = useTranslations(locale);
+
+const navItems: { key: RouteKey; label: string }[] = [
+  { key: "about", label: t("nav.about") },
+  { key: "activity", label: t("nav.activity") },
+  { key: "membership", label: t("nav.membership") },
+  { key: "news", label: t("nav.news") },
+  { key: "contact", label: t("nav.contact") },
+];
+---
+
+<header class="header">
+  <TricolorBar />
+  <div class="container bar">
+    <a class="home-link" href={routes.home[locale]} aria-label={t("site.name")}>
+      <Logo locale={locale} />
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label={t("nav.open")}
+      data-label-open={t("nav.open")}
+      data-label-close={t("nav.close")}
+    >
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="site-nav" aria-label={t("footer.navTitle")}>
+      <ul>
+        {
+          navItems.map(({ key, label }) => (
+            <li>
+              <a
+                href={routes[key][locale]}
+                aria-current={key === routeKey ? "page" : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <LanguageSwitcher locale={locale} routeKey={routeKey} alternateUrl={alternateUrl} />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: 0.8rem;
+  }
+
+  .home-link {
+    text-decoration: none;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 2vw, 1.6rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav ul a {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--color-text);
+    padding-block: 0.35rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav ul a:hover {
+    color: var(--color-accent);
+  }
+
+  .nav ul a[aria-current="page"] {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-accent);
+  }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.55rem;
+    cursor: pointer;
+  }
+
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    display: block;
+    width: 1.15rem;
+    height: 2px;
+    background: var(--color-primary);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .menu-icon {
+    position: relative;
+  }
+
+  .menu-icon::before,
+  .menu-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-icon::before {
+    top: -6px;
+  }
+
+  .menu-icon::after {
+    top: 6px;
+  }
+
+  :global(.header.open) .menu-icon {
+    background: transparent;
+  }
+
+  :global(.header.open) .menu-icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  :global(.header.open) .menu-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  @media (max-width: 56rem) {
+    .menu-toggle {
+      display: grid;
+      place-items: center;
+    }
+
+    .nav {
+      display: none;
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      background: #fff;
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-3) clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    :global(.header.open) .nav {
+      display: flex;
+    }
+
+    .nav ul {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+      width: 100%;
+    }
+
+    .nav ul a {
+      display: block;
+      font-size: var(--text-base);
+      padding-block: 0.5rem;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".header");
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  toggle?.addEventListener("click", () => {
+    const open = header?.classList.toggle("open") ?? false;
+    toggle.setAttribute("aria-expanded", String(open));
+    const label = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
+    if (label) toggle.setAttribute("aria-label", label);
+  });
+</script>

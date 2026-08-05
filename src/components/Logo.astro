@@ -1,0 +1,71 @@
+---
+import type { Locale } from "../i18n/routes";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+  /** "dark" renders the wordmark for dark backgrounds (footer) */
+  variant?: "light" | "dark";
+}
+
+const { locale, variant = "light" } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<span class:list={["logo", variant]}>
+  <!-- Placeholder roundel pending the official ARDC logo -->
+  <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+    <circle cx="32" cy="32" r="31" fill="var(--color-primary)"></circle>
+    <circle cx="32" cy="32" r="27.5" fill="none" stroke="var(--color-accent-light)" stroke-width="1.5"></circle>
+    <circle cx="32" cy="32" r="24.5" fill="none" stroke="var(--color-accent-light)" stroke-width="0.75" opacity="0.6"></circle>
+    <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#f6f5f1">A</text>
+  </svg>
+  <span class="wordmark">
+    <span class="acronym">{t("site.shortName")}</span>
+    <span class="name">{t("site.name")}</span>
+  </span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .acronym {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    color: var(--color-primary);
+  }
+
+  .name {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--color-text-muted);
+    max-width: 17rem;
+  }
+
+  .dark .acronym {
+    color: #fff;
+  }
+
+  .dark .name {
+    color: var(--color-text-muted-on-dark);
+  }
+
+  @media (max-width: 30rem) {
+    .name {
+      display: none;
+    }
+  }
+</style>

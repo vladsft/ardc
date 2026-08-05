@@ -1,0 +1,42 @@
+---
+import type { Locale } from "../i18n/routes";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** URL path of this page in the other locale, e.g. "/en/about/" */
+  alternateUrl?: string;
+}
+
+const { locale, title, description, alternateUrl } = Astro.props;
+const t = useTranslations(locale);
+
+const fullTitle = title
+  ? `${title} — ${t("site.shortName")}`
+  : `${t("site.shortName")} — ${t("site.name")}`;
+
+const site = Astro.site ?? new URL("https://www.ardc.ro");
+const canonical = new URL(Astro.url.pathname, site);
+const alternate = alternateUrl ? new URL(alternateUrl, site) : undefined;
+const roUrl = locale === "ro" ? canonical : alternate;
+const enUrl = locale === "en" ? canonical : alternate;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="canonical" href={canonical} />
+{roUrl && <link rel="alternate" hreflang="ro" href={roUrl} />}
+{enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
+{roUrl && <link rel="alternate" hreflang="x-default" href={roUrl} />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={t("site.name")} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={locale === "ro" ? "ro_RO" : "en_US"} />
+<meta name="generator" content={Astro.generator} />

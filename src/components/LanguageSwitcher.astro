@@ -1,0 +1,60 @@
+---
+import { routes, otherLocale, type Locale, type RouteKey } from "../i18n/routes";
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  /** Overrides the route map — used by news detail pages */
+  alternateUrl?: string;
+}
+
+const { locale, routeKey, alternateUrl } = Astro.props;
+const other = otherLocale(locale);
+const target = alternateUrl ?? routes[routeKey][other];
+const currentPath = routes[routeKey][locale];
+---
+
+<nav class="switcher" aria-label="Language / Limbă">
+  {
+    locale === "ro" ? (
+      <a href={currentPath} class="active" aria-current="true" lang="ro">RO</a>
+    ) : (
+      <a href={target} lang="ro">RO</a>
+    )
+  }
+  <span aria-hidden="true">/</span>
+  {
+    locale === "en" ? (
+      <a href={currentPath} class="active" aria-current="true" lang="en">EN</a>
+    ) : (
+      <a href={target} lang="en">EN</a>
+    )
+  }
+</nav>
+
+<style>
+  .switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  .switcher a {
+    text-decoration: none;
+    color: var(--color-text-muted);
+    padding: 0.15rem 0.2rem;
+  }
+
+  .switcher a:hover {
+    color: var(--color-accent);
+  }
+
+  .switcher a.active {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-accent);
+  }
+</style>

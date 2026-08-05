@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import PersonCard from "../../components/PersonCard.astro";
+import MembershipCTA from "../../components/MembershipCTA.astro";
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="about"
+  title="About the association"
+  description="The mission, history and leadership of the Romanian Association of Constitutional Law (ARDC)."
+>
+  <Hero
+    size="compact"
+    eyebrow="About"
+    title="About the association"
+    subtitle="The mission, history and leadership of the Romanian Association of Constitutional Law."
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Mission" title="Our mission" id="mission" />
+      <div class="prose">
+        <p>
+          The Romanian Association of Constitutional Law aims to promote the study and
+          scientific research of constitutional law, to develop national and international
+          academic dialogue and to strengthen constitutional culture in Romanian society.
+        </p>
+        <p>To fulfil this purpose, the association:</p>
+        <ul>
+          <li>
+            organises conferences, roundtables and seminars dedicated to the great themes of
+            constitutional law;
+          </li>
+          <li>
+            supports fundamental and applied research, as well as the training of young
+            researchers in the field;
+          </li>
+          <li>
+            develops academic cooperation with associations, universities and institutions in
+            Romania and abroad;
+          </li>
+          <li>
+            represents the Romanian community of constitutionalists within the International
+            Association of Constitutional Law (IACL–AIDC).
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow="History" title="A tradition of constitutional debate" id="history" />
+      <div class="prose">
+        <p>
+          The community of Romanian constitutionalists has grown over the years around the
+          Annual Roundtable of constitutional law, an academic tradition that reached its 26th
+          edition in 2025. The association continues and develops this tradition, giving it a
+          permanent institutional framework.
+        </p>
+        <p>
+          As the national association affiliated with the IACL–AIDC, the ARDC is part of the
+          worldwide network of constitutional law associations and helps represent the Romanian
+          school of public law in international academic fora.
+        </p>
+        <p class="placeholder-banner">
+          Section in progress — the detailed history of the association and of the Roundtable
+          editions will be added based on materials provided by the association.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Leadership" title="The association's leadership" id="leadership" />
+      <div class="people-grid">
+        <PersonCard
+          locale="en"
+          name="Prof. Mihai Bădescu"
+          role="President"
+          affiliation="Bucharest University of Economic Studies — Faculty of Law"
+          verified={false}
+        />
+        <PersonCard
+          locale="en"
+          name="Prof. Marieta Safta"
+          role="President of the Board of Directors"
+          affiliation="Titu Maiorescu University, Bucharest"
+          verified={false}
+        />
+        <PersonCard
+          locale="en"
+          name="Prof. Elena-Simina Tănăsescu"
+          role="Founding member · Honorary president"
+          affiliation="President of the Constitutional Court of Romania"
+          verified={false}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow="Statute" title="The association's statute" id="statute" />
+      <div class="prose">
+        <p>
+          The statute of the Romanian Association of Constitutional Law sets out the purpose,
+          objectives, membership categories and governing bodies of the association.
+        </p>
+        <p class="placeholder-banner">The document will be available soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <MembershipCTA
+    locale="en"
+    title="Be part of this community"
+    text="ARDC members contribute directly to the debates and projects shaping Romanian constitutional culture."
+  />
+</BaseLayout>
+
+<style>
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: var(--space-3);
+  }
+</style>

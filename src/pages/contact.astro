@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+
+const facebookUrl = "https://www.facebook.com/profile.php?id=61581451741701";
+---
+
+<BaseLayout
+  locale="ro"
+  routeKey="contact"
+  title="Contact"
+  description="Datele de contact ale Asociației Române de Drept Constituțional."
+>
+  <Hero
+    size="compact"
+    eyebrow="Contact"
+    title="Contact"
+    subtitle="Scrie-ne pentru orice întrebare legată de activitatea asociației sau de aderare."
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Date de contact" title="Cum ne găsești" />
+      <div class="grid">
+        <div class="item">
+          <h3>E-mail</h3>
+          <p><a href="mailto:contact@ardc.ro">contact@ardc.ro</a></p>
+          <p class="note">(adresă provizorie — va fi actualizată)</p>
+        </div>
+        <div class="item">
+          <h3>Adresă</h3>
+          <p>București, România</p>
+          <p class="note">(adresa completă va fi publicată în curând)</p>
+        </div>
+        <div class="item">
+          <h3>Social media</h3>
+          <p><a href={facebookUrl} rel="noopener">Pagina de Facebook a asociației</a></p>
+        </div>
+      </div>
+      <div class="write">
+        <ButtonLink href="mailto:contact@ardc.ro" variant="solid">Scrie-ne</ButtonLink>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    max-width: 58rem;
+  }
+
+  .item h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.4rem;
+  }
+
+  .note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin-top: 0.25rem;
+  }
+
+  .write {
+    margin-top: var(--space-4);
+  }
+
+  @media (max-width: 48rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

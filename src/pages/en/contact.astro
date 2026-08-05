@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import ButtonLink from "../../components/ButtonLink.astro";
+
+const facebookUrl = "https://www.facebook.com/profile.php?id=61581451741701";
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="contact"
+  title="Contact"
+  description="Contact details of the Romanian Association of Constitutional Law."
+>
+  <Hero
+    size="compact"
+    eyebrow="Contact"
+    title="Contact"
+    subtitle="Write to us with any question about the association's activity or about joining."
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Contact details" title="How to reach us" />
+      <div class="grid">
+        <div class="item">
+          <h3>E-mail</h3>
+          <p><a href="mailto:contact@ardc.ro">contact@ardc.ro</a></p>
+          <p class="note">(provisional address — to be updated)</p>
+        </div>
+        <div class="item">
+          <h3>Address</h3>
+          <p>Bucharest, Romania</p>
+          <p class="note">(the full address will be published soon)</p>
+        </div>
+        <div class="item">
+          <h3>Social media</h3>
+          <p><a href={facebookUrl} rel="noopener">The association's Facebook page</a></p>
+        </div>
+      </div>
+      <div class="write">
+        <ButtonLink href="mailto:contact@ardc.ro" variant="solid">Write to us</ButtonLink>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    max-width: 58rem;
+  }
+
+  .item h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.4rem;
+  }
+
+  .note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin-top: 0.25rem;
+  }
+
+  .write {
+    margin-top: var(--space-4);
+  }
+
+  @media (max-width: 48rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

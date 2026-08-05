@@ -1,0 +1,181 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import ButtonLink from "../../components/ButtonLink.astro";
+import Card from "../../components/Card.astro";
+import NewsCard from "../../components/NewsCard.astro";
+import EventHighlight from "../../components/EventHighlight.astro";
+import MembershipCTA from "../../components/MembershipCTA.astro";
+import { routes } from "../../i18n/routes";
+
+const news = (await getCollection("news", ({ id, data }) => id.startsWith("en/") && !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const newsHref = (id: string) => `/en/news/${id.replace(/^en\//, "")}/`;
+---
+
+<BaseLayout
+  locale="en"
+  routeKey="home"
+  title=""
+  description="The Romanian Association of Constitutional Law (ARDC) promotes the study and research of constitutional law in Romania and international academic dialogue."
+>
+  <Hero
+    eyebrow="ARDC"
+    title="Romanian Association of Constitutional Law"
+    subtitle="We promote the study and research of constitutional law in Romania and international academic dialogue."
+  >
+    <ButtonLink href={routes.membership.en} variant="gold">Become a member</ButtonLink>
+    <ButtonLink href={routes.about.en} variant="outline">About the association</ButtonLink>
+  </Hero>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Who we are" title="A forum for Romanian constitutionalism" />
+      <div class="who-grid">
+        <p class="lead">
+          The Romanian Association of Constitutional Law brings together academics, researchers
+          and practitioners of constitutional law from across Romania. The association supports
+          scientific research, academic debate and constitutional education, strengthening
+          constitutional culture and the rule of law.
+        </p>
+        <p>
+          As the Romanian national association affiliated with the International Association of
+          Constitutional Law (IACL–AIDC), the ARDC connects the Romanian academic community to
+          international constitutional dialogue and supports its members' participation in
+          global projects and congresses.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow="What we do" title="Our areas of activity" />
+      <div class="cards-grid">
+        <Card title="The Annual Roundtable" href={routes.activity.en}>
+          <p>
+            The association's flagship event: an annual academic debate dedicated to the great
+            themes of constitutional law, which reached its 26th edition in 2025.
+          </p>
+        </Card>
+        <Card title="International cooperation" href={routes.activity.en}>
+          <p>
+            Affiliation with the IACL–AIDC and partnerships with universities and institutions
+            at home and abroad give members access to the worldwide network of
+            constitutionalists.
+          </p>
+        </Card>
+        <Card title="A forum for constitutional debate" href={routes.activity.en}>
+          <p>
+            Conferences, seminars and publications through which the association contributes to
+            the analysis of constitutional developments and to training young researchers.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Events" title="Latest event" />
+      <EventHighlight
+        locale="en"
+        eyebrow="Annual Roundtable · 26th edition"
+        title="Security and the Constitution: National, European and International Legal Dimensions"
+        date={new Date("2025-10-10")}
+        venue="CEREFREA Villa Noël, Bucharest"
+        href="/en/news/annual-roundtable-2025/"
+        linkLabel="Event details"
+      />
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow="News" title="Latest announcements" />
+      <div class="cards-grid">
+        {
+          news.map((entry) => (
+            <NewsCard
+              locale="en"
+              title={entry.data.title}
+              date={entry.data.date}
+              summary={entry.data.summary}
+              href={newsHref(entry.id)}
+            />
+          ))
+        }
+      </div>
+      <p class="all-news">
+        <ButtonLink href={routes.news.en} variant="outline">All news</ButtonLink>
+      </p>
+    </div>
+  </section>
+
+  <section class="affiliation">
+    <div class="container">
+      <p>
+        Member of the <a href="https://www.iacl-aidc.org/" rel="noopener"
+          >International Association of Constitutional Law (IACL–AIDC)</a
+        > — the worldwide network of national constitutional law associations.
+      </p>
+    </div>
+  </section>
+
+  <MembershipCTA
+    locale="en"
+    title="Join our community"
+    text="The ARDC welcomes academics, researchers, doctoral students and practitioners interested in constitutional law. Become a member and take part in the debates that matter."
+  />
+</BaseLayout>
+
+<style>
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-4);
+    max-width: var(--container);
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+
+  .who-grid p:not(.lead) {
+    color: var(--color-text-muted);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .all-news {
+    margin-top: var(--space-4);
+  }
+
+  .affiliation {
+    background: var(--color-primary);
+    color: var(--color-text-on-dark);
+    padding-block: var(--space-3);
+    font-size: var(--text-sm);
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  .affiliation a {
+    color: var(--color-accent-light);
+  }
+
+  @media (max-width: 56rem) {
+    .who-grid,
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

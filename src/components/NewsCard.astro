@@ -1,0 +1,74 @@
+---
+import type { Locale } from "../i18n/routes";
+import { useTranslations, formatDate } from "../i18n/utils";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  date: Date;
+  summary: string;
+  href: string;
+}
+
+const { locale, title, date, summary, href } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<article class="news-card">
+  <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, locale)}</time>
+  <h3><a href={href}>{title}</a></h3>
+  <p class="summary">{summary}</p>
+  <p class="more">
+    <a href={href}>{t("news.readMore")} <span aria-hidden="true">→</span></a>
+  </p>
+</article>
+
+<style>
+  .news-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-3);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .news-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  time {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  .summary {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    flex: 1;
+  }
+
+  .more {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .more a {
+    text-decoration: none;
+  }
+</style>

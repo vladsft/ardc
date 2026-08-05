@@ -1,0 +1,133 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PersonCard from "../components/PersonCard.astro";
+import MembershipCTA from "../components/MembershipCTA.astro";
+---
+
+<BaseLayout
+  locale="ro"
+  routeKey="about"
+  title="Despre asociație"
+  description="Misiunea, istoricul și conducerea Asociației Române de Drept Constituțional (ARDC)."
+>
+  <Hero
+    size="compact"
+    eyebrow="Despre"
+    title="Despre asociație"
+    subtitle="Misiunea, istoricul și conducerea Asociației Române de Drept Constituțional."
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Misiune" title="Misiunea noastră" id="misiune" />
+      <div class="prose">
+        <p>
+          Asociația Română de Drept Constituțional are ca scop promovarea studiului și a
+          cercetării științifice în domeniul dreptului constituțional, dezvoltarea dialogului
+          academic național și internațional și consolidarea culturii constituționale în
+          societatea românească.
+        </p>
+        <p>Pentru îndeplinirea acestui scop, asociația:</p>
+        <ul>
+          <li>
+            organizează conferințe, mese rotunde și seminarii dedicate marilor teme ale
+            dreptului constituțional;
+          </li>
+          <li>
+            sprijină cercetarea fundamentală și aplicată, precum și formarea tinerilor
+            cercetători în domeniu;
+          </li>
+          <li>
+            dezvoltă cooperarea academică cu asociații, universități și instituții din țară și
+            din străinătate;
+          </li>
+          <li>
+            reprezintă comunitatea constituționaliștilor români în cadrul Asociației
+            Internaționale de Drept Constituțional (IACL–AIDC).
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow="Istoric" title="O tradiție a dezbaterii constituționale" id="istoric" />
+      <div class="prose">
+        <p>
+          Comunitatea constituționaliștilor români s-a coagulat de-a lungul anilor în jurul
+          Mesei rotunde anuale de drept constituțional, o tradiție academică ce a ajuns în 2025
+          la cea de-a XXVI-a ediție. Asociația continuă și dezvoltă această tradiție,
+          oferindu-i un cadru instituțional permanent.
+        </p>
+        <p>
+          Ca asociație națională afiliată IACL–AIDC, ARDC face parte din rețeaua mondială a
+          asociațiilor de drept constituțional și contribuie la reprezentarea școlii românești
+          de drept public în forurile academice internaționale.
+        </p>
+        <p class="placeholder-banner">
+          Secțiune în curs de completare — istoricul detaliat al asociației și al edițiilor
+          Mesei rotunde va fi adăugat pe baza materialelor puse la dispoziție de asociație.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Conducere" title="Conducerea asociației" id="conducere" />
+      <div class="people-grid">
+        <PersonCard
+          locale="ro"
+          name="Prof. univ. dr. Mihai Bădescu"
+          role="Președinte"
+          affiliation="Academia de Studii Economice din București — Facultatea de Drept"
+          verified={false}
+        />
+        <PersonCard
+          locale="ro"
+          name="Prof. univ. dr. Marieta Safta"
+          role="Președinta Consiliului Director"
+          affiliation="Universitatea Titu Maiorescu din București"
+          verified={false}
+        />
+        <PersonCard
+          locale="ro"
+          name="Prof. univ. dr. Elena-Simina Tănăsescu"
+          role="Membru fondator · Președinte de onoare"
+          affiliation="Președinta Curții Constituționale a României"
+          verified={false}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow="Statut" title="Statutul asociației" id="statut" />
+      <div class="prose">
+        <p>
+          Statutul Asociației Române de Drept Constituțional stabilește scopul, obiectivele,
+          categoriile de membri și organele de conducere ale asociației.
+        </p>
+        <p class="placeholder-banner">Documentul va fi disponibil în curând.</p>
+      </div>
+    </div>
+  </section>
+
+  <MembershipCTA
+    locale="ro"
+    title="Fă parte din această comunitate"
+    text="Membrii ARDC contribuie direct la dezbaterile și proiectele care modelează cultura constituțională românească."
+  />
+</BaseLayout>
+
+<style>
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: var(--space-3);
+  }
+</style>

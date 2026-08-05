@@ -1,0 +1,44 @@
+/* ARDC design tokens — Romanian institutional palette */
+:root {
+  /* Color */
+  --color-primary: #14213d;
+  --color-primary-dark: #0b1526;
+  --color-primary-soft: #1e2f55;
+  --color-accent: #b08d2e;
+  --color-accent-light: #d9bc6b;
+  --tricolor-blue: #002b7f;
+  --tricolor-yellow: #fcd116;
+  --tricolor-red: #ce1126;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f6f5f1;
+  --color-text: #1f2733;
+  --color-text-muted: #5a6472;
+  --color-text-on-dark: #eef0f4;
+  --color-text-muted-on-dark: #aab4c8;
+  --color-border: #e3e1da;
+
+  /* Typography */
+  --font-display: "Playfair Display Variable", Georgia, "Times New Roman", serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.125rem;
+  --text-3xl: clamp(2.25rem, 5vw, 3.25rem);
+
+  /* Layout */
+  --container: 72rem;
+  --container-narrow: 46rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
+  --radius: 6px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 3px rgb(20 33 61 / 0.08), 0 8px 24px rgb(20 33 61 / 0.06);
+  --shadow-card-hover: 0 2px 6px rgb(20 33 61 / 0.1), 0 14px 36px rgb(20 33 61 / 0.1);
+}

@@ -1,0 +1,72 @@
+# ARDC — Asociația Română de Drept Constituțional
+
+Site-ul oficial al Asociației Române de Drept Constituțional, construit cu
+[Astro](https://astro.build). Site static, bilingv (română la `/`, engleză la `/en/`),
+fără JavaScript în afara meniului mobil și fără cereri către servicii externe
+(fonturile sunt găzduite local).
+
+## Rulare locală
+
+Necesită Node.js ≥ 22 (instalat local în `~/.local/opt/node-v22.23.2-linux-x64`,
+cu symlink-uri în `~/.local/bin`).
+
+```sh
+npm install       # sau: bun install
+npm run dev       # server de dezvoltare la http://localhost:4321
+npm run build     # generează site-ul static în dist/
+npm run preview   # previzualizează build-ul
+```
+
+## Publicare
+
+Site-ul se generează static: conținutul din `dist/` poate fi urcat pe orice hosting
+(Netlify, Vercel, GitHub Pages, cPanel etc.). Înainte de publicare, setați domeniul
+real în `astro.config.mjs` (`site: "https://…"`); acesta este folosit pentru sitemap,
+link-uri canonice și `robots.txt` (actualizați și URL-ul din `public/robots.txt`).
+
+## Unde se editează conținutul
+
+| Conținut | Fișiere |
+| --- | --- |
+| Texte pagini (RO) | `src/pages/*.astro` (`index`, `despre`, `activitate`, `membri`, `contact`) |
+| Texte pagini (EN) | `src/pages/en/*.astro` |
+| Noutăți / News | `src/content/news/ro/*.md` și `src/content/news/en/*.md` |
+| Etichete de interfață (meniu, butoane) | `src/i18n/ui.ts` |
+| Rute și perechi RO↔EN | `src/i18n/routes.ts` |
+| Culori, fonturi, spațieri | `src/styles/tokens.css` |
+| Logo (placeholder) | `src/components/Logo.astro` + `public/favicon.svg` |
+
+### Cum se adaugă o știre
+
+1. Creați un fișier `.md` în `src/content/news/ro/` și unul în `src/content/news/en/`.
+2. Folosiți același `translationId` în ambele fișiere — el leagă versiunile RO și EN
+   pentru comutatorul de limbă.
+3. Frontmatter obligatoriu: `title`, `date` (AAAA-LL-ZZ), `summary`, `translationId`.
+
+## Conținut de furnizat de către asociație (checklist)
+
+- [ ] **Logo-ul oficial** (înlocuiește monograma placeholder din `Logo.astro` și `favicon.svg`)
+- [ ] **Confirmarea conducerii** — numele și funcțiile din pagina „Despre” sunt preluate
+      din surse de presă și sunt marcate „de confirmat”
+- [ ] **Textul „despre”/istoric** în formularea oficială a asociației (inclusiv textele
+      de pe pagina de Facebook, inaccesibilă automat)
+- [ ] **Statutul asociației** (PDF) pentru secțiunea „Statut”
+- [ ] **Procedura de aderare** + formularul de înscriere
+- [ ] **Cotizațiile** pe categorii + date bancare pentru plată
+- [ ] **Adresa de e-mail oficială** (acum: `contact@ardc.ro`, provizorie) și adresa poștală
+- [ ] **Fotografii** de la evenimente (înlocuiesc fundalurile SVG generate)
+- [ ] **Lista edițiilor anterioare** ale Mesei rotunde anuale
+- [ ] **Domeniul web** (ex. `ardc.ro`) pentru `astro.config.mjs` și `robots.txt`
+- [ ] **Știri reale** care să înlocuiască anunțurile demonstrative din `src/content/news/`
+
+## Structură
+
+```
+src/
+├── styles/        tokens.css (design tokens), global.css (stiluri de bază)
+├── i18n/          ui.ts (etichete), routes.ts (rute RO/EN), utils.ts
+├── content/news/  știri în Markdown, pe limbă
+├── layouts/       BaseLayout.astro (schelet comun: head, header, footer)
+├── components/    componente reutilizabile (Hero, Card, PersonCard etc.)
+└── pages/         paginile RO la rădăcină, EN sub en/
+```

@@ -1,0 +1,55 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/Hero.astro";
+import NewsCard from "../../components/NewsCard.astro";
+
+const news = (await getCollection("news", ({ id, data }) => id.startsWith("ro/") && !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout
+  locale="ro"
+  routeKey="news"
+  title="Noutăți"
+  description="Anunțuri și noutăți din activitatea Asociației Române de Drept Constituțional."
+>
+  <Hero
+    size="compact"
+    eyebrow="Noutăți"
+    title="Noutăți"
+    subtitle="Anunțuri, evenimente și noutăți din viața asociației."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        {
+          news.map((entry) => (
+            <NewsCard
+              locale="ro"
+              title={entry.data.title}
+              date={entry.data.date}
+              summary={entry.data.summary}
+              href={`/noutati/${entry.id.replace(/^ro\//, "")}/`}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 56rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
