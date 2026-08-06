@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ardc.ro/sitemap-index.xml
+Sitemap: https://ardc.pages.dev/sitemap-index.xml
