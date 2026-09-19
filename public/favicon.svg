@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Placeholder monogram pending the official ARDC logo -->
-  <circle cx="32" cy="32" r="31" fill="#14213d"/>
-  <circle cx="32" cy="32" r="27.5" fill="none" stroke="#d9bc6b" stroke-width="1.5"/>
-  <circle cx="32" cy="32" r="24.5" fill="none" stroke="#d9bc6b" stroke-width="0.75" opacity="0.6"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#f6f5f1">A</text>
+  <!-- ARDC mark: classical portico — arch over three columns -->
+  <rect width="64" height="64" rx="15" fill="#1b2a4a"/>
+  <path d="M 15 33 A 17 17 0 0 1 49 33" fill="none" stroke="#d9bc6b" stroke-width="3" stroke-linecap="round"/>
+  <rect x="17.6" y="36" width="4.8" height="13" rx="2.4" fill="#d9bc6b"/>
+  <rect x="29.6" y="36" width="4.8" height="13" rx="2.4" fill="#d9bc6b"/>
+  <rect x="41.6" y="36" width="4.8" height="13" rx="2.4" fill="#d9bc6b"/>
+  <line x1="15" y1="52.5" x2="49" y2="52.5" stroke="#d9bc6b" stroke-width="3" stroke-linecap="round"/>
 </svg>

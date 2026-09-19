@@ -4,6 +4,7 @@ import Hero from "../components/Hero.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import Card from "../components/Card.astro";
 import ButtonLink from "../components/ButtonLink.astro";
+import Icon from "../components/Icon.astro";
 import { routes } from "../i18n/routes";
 ---
 
@@ -16,40 +17,44 @@ import { routes } from "../i18n/routes";
   <Hero
     size="compact"
     eyebrow="Membri"
-    title="Devino membru ARDC"
-    subtitle="O comunitate academică deschisă profesorilor, cercetătorilor, doctoranzilor și practicienilor dreptului constituțional."
+    title="Locul tău e la masă"
+    subtitle="O comunitate deschisă profesorilor, cercetătorilor, doctoranzilor și practicienilor care iubesc dreptul constituțional."
   />
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="De ce" title="De ce să devii membru" />
+      <SectionHeading eyebrow="De ce" title="Ce îți oferă comunitatea" />
       <div class="benefits-grid">
         <div class="benefit">
-          <h3>Comunitate academică</h3>
+          <span class="chip"><Icon name="people" /></span>
+          <h3>Oameni care vorbesc aceeași limbă</h3>
           <p>
-            Faci parte din comunitatea constituționaliștilor români — profesori, judecători,
-            cercetători și practicieni din întreaga țară.
+            Profesori, judecători, cercetători și practicieni din toată țara — o comunitate în
+            care ideile tale găsesc interlocutori.
           </p>
         </div>
         <div class="benefit">
-          <h3>Evenimente și dezbateri</h3>
+          <span class="chip"><Icon name="column" /></span>
+          <h3>Un loc la Masa rotundă</h3>
           <p>
-            Participi la Masa rotundă anuală, la conferințele și seminariile asociației și poți
-            propune teme și paneluri.
+            Participi la evenimentele asociației, iar temele și panelurile pe care le propui
+            pot ajunge în program.
           </p>
         </div>
         <div class="benefit">
-          <h3>Rețea internațională</h3>
+          <span class="chip"><Icon name="globe" /></span>
+          <h3>O rețea care trece granițele</h3>
           <p>
-            Prin afilierea ARDC la IACL–AIDC, te conectezi la rețeaua mondială a asociațiilor
-            de drept constituțional și la congresele acesteia.
+            Prin afilierea la IACL–AIDC te conectezi la comunitatea mondială a
+            constituționaliștilor și la congresele ei — de la București la Bogotá.
           </p>
         </div>
         <div class="benefit">
-          <h3>Contribuție la cultura constituțională</h3>
+          <span class="chip"><Icon name="scale" /></span>
+          <h3>Un scop care contează</h3>
           <p>
-            Susții cercetarea, educația constituțională și consolidarea statului de drept în
-            România.
+            Contribui la cercetare, la educația constituțională și la consolidarea statului de
+            drept în România.
           </p>
         </div>
       </div>
@@ -60,14 +65,14 @@ import { routes } from "../i18n/routes";
     <div class="container">
       <SectionHeading eyebrow="Categorii" title="Categorii de membri" />
       <div class="cards-grid">
-        <Card title="Membri individuali">
+        <Card title="Membri individuali" icon="people">
           <p>
             Cadre didactice universitare, cercetători, doctoranzi și practicieni ai dreptului cu
             preocupări în domeniul dreptului constituțional.
           </p>
           <p><em>Criteriile detaliate de admitere vor fi publicate conform statutului.</em></p>
         </Card>
-        <Card title="Membri instituționali">
+        <Card title="Membri instituționali" icon="column">
           <p>
             Facultăți de drept, centre de cercetare și alte instituții academice care doresc să
             susțină obiectivele asociației.
@@ -147,7 +152,7 @@ import { routes } from "../i18n/routes";
   <section class="section">
     <div class="container join-cta">
       <h2>Ai întrebări despre aderare?</h2>
-      <p>Scrie-ne și îți răspundem cu drag.</p>
+      <p>Scrie-ne — îți răspundem cu drag.</p>
       <ButtonLink href={routes.contact.ro} variant="solid">Contactează-ne</ButtonLink>
     </div>
   </section>
@@ -159,6 +164,17 @@ import { routes } from "../i18n/routes";
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-4);
     max-width: 58rem;
+  }
+
+  .chip {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 12px;
+    background: var(--color-primary-tint);
+    color: var(--color-primary);
+    margin-bottom: var(--space-2);
   }
 
   .benefit h3 {

@@ -182,6 +182,11 @@ a:hover {
   padding: 0.1rem 0.65rem;
 }
 
+.lead {
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
 .placeholder-banner {
   font-size: var(--text-sm);
   color: var(--color-text-muted);

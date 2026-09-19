@@ -28,7 +28,7 @@ const { locale, eyebrow, title, date, venue, href, linkLabel } = Astro.props;
     <h3>{title}</h3>
     <p class="meta">
       <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, locale)}</time>
-      · {venue}
+      <span aria-hidden="true"> · </span>{venue}
     </p>
     {
       href && linkLabel && (

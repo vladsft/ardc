@@ -11,24 +11,23 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
   locale="en"
   routeKey="activity"
   title="Activity"
-  description="The Annual Roundtable, conferences and academic partnerships of the Romanian Association of Constitutional Law."
+  description="The Annual Roundtable, participation in IACL world congresses and the academic partnerships of the Romanian Association of Constitutional Law."
 >
   <Hero
     size="compact"
     eyebrow="Activity"
     title="What we do"
-    subtitle="Academic debate, research and international cooperation in constitutional law."
+    subtitle="From the Bucharest roundtable to the world congresses — debate, research and cooperation in constitutional law."
   />
 
   <section class="section">
     <div class="container">
       <SectionHeading eyebrow="Flagship event" title="The Annual Roundtable" id="roundtable" />
       <div class="prose">
-        <p>
-          The Annual Roundtable of constitutional law is the association's central event: an
-          academic debate that each year brings together professors, judges, researchers and
-          practitioners around a major constitutional theme. The tradition reached its 26th
-          edition in 2025.
+        <p class="lead">
+          Every autumn, the community of constitutionalists gathers in Bucharest around a major
+          theme. Professors, judges, researchers and doctoral students debate face to face, in
+          an academic tradition now at its 26th edition.
         </p>
       </div>
       <div class="event-wrap">
@@ -39,7 +38,7 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
           date={new Date("2025-10-10")}
           venue="CEREFREA Villa Noël, Bucharest"
           href="/en/news/annual-roundtable-2025/"
-          linkLabel="Details of the 2025 edition"
+          linkLabel="How the 2025 edition went"
         />
       </div>
       <div class="prose">
@@ -47,7 +46,7 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
           The 2025 edition featured two debate sections — <em>Security and the Constitutional
           Order</em> and <em>Dimensions of Security</em> —, an address by special guest Prof.
           Gonzalo Ramírez Cleves (Universidad Externado de Colombia), a preview of the IACL
-          2026 World Congress in Bogotá and the association's General Assembly.
+          2026 World Congress and the association's General Assembly.
         </p>
       </div>
     </div>
@@ -55,56 +54,49 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
 
   <section class="section section-alt">
     <div class="container">
-      <SectionHeading eyebrow="Conferences" title="Conferences and events" id="conferences" />
-      <div class="cards-grid">
-        <Card title="Thematic conferences">
-          <p>
-            Debates dedicated to current constitutional developments, organised together with
-            law faculties and partner
-            institutions. <em>(Placeholder content — the list of events will be completed.)</em>
-          </p>
-        </Card>
-        <Card title="Seminars and workshops">
-          <p>
-            Academic meetings for doctoral students and young researchers in public
-            law. <em>(Placeholder content — the list of events will be completed.)</em>
-          </p>
-        </Card>
-        <Card title="International participation">
-          <p>
-            The presence of ARDC members at the IACL–AIDC world and regional congresses,
-            including the 2026 World Congress in Bogotá.
-          </p>
-        </Card>
+      <SectionHeading eyebrow="In the world" title="International presence" id="international" />
+      <div class="prose">
+        <p>
+          As the national association affiliated with the IACL–AIDC, the ARDC takes part both
+          in the institutional life of the worldwide network and in its scientific programme.
+          In July 2026, the association was represented at the <strong>12th World Congress of
+          Constitutional Law</strong> in Bogotá — "Sustainable Constitutionalism: Answers for a
+          Changing World" —, which brought together over 2,000 participants from around the
+          world.
+        </p>
+        <p>
+          The ARDC delegation took part in the IACL Council Meeting, where the new governing
+          bodies were elected for the 2026–2030 mandate, and the President of the Board of
+          Directors joined the deliberative exercise "Mini-Public on Democracy as a Human
+          Right", devoted to the question of whether a genuine right to democracy can be
+          recognised.
+        </p>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <SectionHeading
-        eyebrow="Partnerships"
-        title="Partnerships and international cooperation"
-        id="partnerships"
-      />
+      <SectionHeading eyebrow="Together" title="Partnerships and cooperation" id="partnerships" />
       <div class="cards-grid">
-        <Card title="IACL–AIDC">
+        <Card title="IACL–AIDC" icon="globe">
           <p>
-            The ARDC is the Romanian national association affiliated with the International
-            Association of Constitutional Law, the worldwide forum of constitutionalists.
+            We are the Romanian national association affiliated with the International
+            Association of Constitutional Law — the worldwide forum of constitutionalists,
+            present on every continent.
           </p>
         </Card>
-        <Card title="Romanian academia">
+        <Card title="Romanian academia" icon="book">
           <p>
-            Collaborations with law faculties and with the Centre for Constitutional Law and
-            Political Institutions (CDCIP) of the University of Bucharest, alongside an ongoing
-            dialogue with the Constitutional Court of Romania.
+            We collaborate with law faculties and with the Centre for Constitutional Law and
+            Political Institutions (CDCIP) of the University of Bucharest, and maintain an
+            ongoing dialogue with the Constitutional Court of Romania.
           </p>
         </Card>
-        <Card title="Moldova State University">
+        <Card title="Moldova State University" icon="handshake">
           <p>
-            A collaboration protocol signed on 27 March 2023, covering joint events, exchange
-            of information and scientific research in partnership.
+            A collaboration protocol signed in March 2023: joint events, exchange of
+            information and scientific research in partnership, across the Prut.
           </p>
         </Card>
       </div>
@@ -113,7 +105,7 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
 
   <MembershipCTA
     locale="en"
-    title="Take part in our activities"
+    title="Join us at the next event"
     text="Members are invited to all ARDC events and can propose themes, panels and research projects."
   />
 </BaseLayout>

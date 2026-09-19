@@ -1,21 +1,23 @@
-/* ARDC design tokens — Romanian institutional palette */
+/* ARDC design tokens — warm institutional: deep blue, heraldic gold, soft cream */
 :root {
   /* Color */
-  --color-primary: #14213d;
-  --color-primary-dark: #0b1526;
-  --color-primary-soft: #1e2f55;
-  --color-accent: #b08d2e;
+  --color-primary: #1b2a4a;
+  --color-primary-dark: #111d36;
+  --color-primary-soft: #2a3d66;
+  --color-primary-tint: #eef1f7;
+  --color-accent: #a9852f;
   --color-accent-light: #d9bc6b;
+  --color-accent-tint: #f7f0dd;
   --tricolor-blue: #002b7f;
   --tricolor-yellow: #fcd116;
   --tricolor-red: #ce1126;
-  --color-bg: #ffffff;
-  --color-bg-alt: #f6f5f1;
-  --color-text: #1f2733;
-  --color-text-muted: #5a6472;
-  --color-text-on-dark: #eef0f4;
-  --color-text-muted-on-dark: #aab4c8;
-  --color-border: #e3e1da;
+  --color-bg: #fffefb;
+  --color-bg-alt: #f7f4ec;
+  --color-text: #24304a;
+  --color-text-muted: #5d6a85;
+  --color-text-on-dark: #f0f2f7;
+  --color-text-muted-on-dark: #b3bdd2;
+  --color-border: #e7e2d6;
 
   /* Typography */
   --font-display: "Playfair Display Variable", Georgia, "Times New Roman", serif;
@@ -25,8 +27,8 @@
   --text-base: 1.0625rem;
   --text-lg: 1.25rem;
   --text-xl: 1.625rem;
-  --text-2xl: 2.125rem;
-  --text-3xl: clamp(2.25rem, 5vw, 3.25rem);
+  --text-2xl: clamp(1.85rem, 3.2vw, 2.25rem);
+  --text-3xl: clamp(2.4rem, 5.5vw, 3.6rem);
 
   /* Layout */
   --container: 72rem;
@@ -37,8 +39,8 @@
   --space-4: 2.5rem;
   --space-5: 4rem;
   --space-6: 6.5rem;
-  --radius: 6px;
-  --radius-lg: 12px;
-  --shadow-card: 0 1px 3px rgb(20 33 61 / 0.08), 0 8px 24px rgb(20 33 61 / 0.06);
-  --shadow-card-hover: 0 2px 6px rgb(20 33 61 / 0.1), 0 14px 36px rgb(20 33 61 / 0.1);
+  --radius: 10px;
+  --radius-lg: 18px;
+  --shadow-card: 0 1px 2px rgb(27 42 74 / 0.06), 0 10px 28px rgb(27 42 74 / 0.07);
+  --shadow-card-hover: 0 2px 6px rgb(27 42 74 / 0.08), 0 18px 44px rgb(27 42 74 / 0.12);
 }

@@ -4,6 +4,7 @@ import Hero from "../../components/Hero.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import Card from "../../components/Card.astro";
 import ButtonLink from "../../components/ButtonLink.astro";
+import Icon from "../../components/Icon.astro";
 import { routes } from "../../i18n/routes";
 ---
 
@@ -16,40 +17,44 @@ import { routes } from "../../i18n/routes";
   <Hero
     size="compact"
     eyebrow="Membership"
-    title="Become an ARDC member"
-    subtitle="An academic community open to professors, researchers, doctoral students and practitioners of constitutional law."
+    title="There's a seat at the table for you"
+    subtitle="A community open to professors, researchers, doctoral students and practitioners who love constitutional law."
   />
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="Why" title="Why become a member" />
+      <SectionHeading eyebrow="Why" title="What the community offers you" />
       <div class="benefits-grid">
         <div class="benefit">
-          <h3>Academic community</h3>
+          <span class="chip"><Icon name="people" /></span>
+          <h3>People who speak your language</h3>
           <p>
-            Join the community of Romanian constitutionalists — professors, judges, researchers
-            and practitioners from across the country.
+            Professors, judges, researchers and practitioners from across the country — a
+            community where your ideas find interlocutors.
           </p>
         </div>
         <div class="benefit">
-          <h3>Events and debates</h3>
+          <span class="chip"><Icon name="column" /></span>
+          <h3>A seat at the Roundtable</h3>
           <p>
-            Take part in the Annual Roundtable and in the association's conferences and
-            seminars, and propose themes and panels.
+            Take part in the association's events — and the themes and panels you propose can
+            make it onto the programme.
           </p>
         </div>
         <div class="benefit">
-          <h3>International network</h3>
+          <span class="chip"><Icon name="globe" /></span>
+          <h3>A network beyond borders</h3>
           <p>
-            Through the ARDC's affiliation with the IACL–AIDC, connect to the worldwide network
-            of constitutional law associations and its congresses.
+            Through the IACL–AIDC affiliation you connect to the worldwide community of
+            constitutionalists and its congresses — from Bucharest to Bogotá.
           </p>
         </div>
         <div class="benefit">
-          <h3>Contribution to constitutional culture</h3>
+          <span class="chip"><Icon name="scale" /></span>
+          <h3>A purpose that matters</h3>
           <p>
-            Support research, constitutional education and the strengthening of the rule of law
-            in Romania.
+            Contribute to research, constitutional education and the strengthening of the rule
+            of law in Romania.
           </p>
         </div>
       </div>
@@ -60,14 +65,14 @@ import { routes } from "../../i18n/routes";
     <div class="container">
       <SectionHeading eyebrow="Categories" title="Membership categories" />
       <div class="cards-grid">
-        <Card title="Individual members">
+        <Card title="Individual members" icon="people">
           <p>
             University professors, researchers, doctoral students and legal practitioners with
             an interest in constitutional law.
           </p>
           <p><em>Detailed admission criteria will be published in line with the statute.</em></p>
         </Card>
-        <Card title="Institutional members">
+        <Card title="Institutional members" icon="column">
           <p>
             Law faculties, research centres and other academic institutions wishing to support
             the association's objectives.
@@ -147,7 +152,7 @@ import { routes } from "../../i18n/routes";
   <section class="section">
     <div class="container join-cta">
       <h2>Questions about joining?</h2>
-      <p>Write to us — we will be happy to answer.</p>
+      <p>Write to us — we'll be glad to answer.</p>
       <ButtonLink href={routes.contact.en} variant="solid">Get in touch</ButtonLink>
     </div>
   </section>
@@ -159,6 +164,17 @@ import { routes } from "../../i18n/routes";
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-4);
     max-width: 58rem;
+  }
+
+  .chip {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 12px;
+    background: var(--color-primary-tint);
+    color: var(--color-primary);
+    margin-bottom: var(--space-2);
   }
 
   .benefit h3 {

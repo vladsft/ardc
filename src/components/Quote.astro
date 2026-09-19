@@ -1,0 +1,57 @@
+---
+interface Props {
+  text: string;
+  author: string;
+  context?: string;
+}
+
+const { text, author, context } = Astro.props;
+---
+
+<figure class="quote">
+  <span class="mark" aria-hidden="true">„</span>
+  <blockquote>{text}</blockquote>
+  <figcaption>
+    <strong>{author}</strong>
+    {context && <span> · {context}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .quote {
+    position: relative;
+    max-width: 46rem;
+    margin-inline: auto;
+    text-align: center;
+    padding: var(--space-3) var(--space-2);
+  }
+
+  .mark {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    line-height: 0.6;
+    color: var(--color-accent-light);
+    margin-bottom: var(--space-2);
+  }
+
+  blockquote {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--color-primary);
+    text-wrap: balance;
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  figcaption strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+</style>

@@ -13,12 +13,26 @@ const t = useTranslations(locale);
 ---
 
 <span class:list={["logo", variant]}>
-  <!-- Placeholder roundel pending the official ARDC logo -->
-  <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
-    <circle cx="32" cy="32" r="31" fill="var(--color-primary)"></circle>
-    <circle cx="32" cy="32" r="27.5" fill="none" stroke="var(--color-accent-light)" stroke-width="1.5"></circle>
-    <circle cx="32" cy="32" r="24.5" fill="none" stroke="var(--color-accent-light)" stroke-width="0.75" opacity="0.6"></circle>
-    <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#f6f5f1">A</text>
+  <!-- ARDC mark: classical portico — arch over three columns -->
+  <svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">
+    <rect width="64" height="64" rx="15" fill="var(--color-primary)"></rect>
+    <path
+      d="M 15 33 A 17 17 0 0 1 49 33"
+      fill="none"
+      stroke="var(--color-accent-light)"
+      stroke-width="3"
+      stroke-linecap="round"></path>
+    <rect x="17.6" y="36" width="4.8" height="13" rx="2.4" fill="var(--color-accent-light)"></rect>
+    <rect x="29.6" y="36" width="4.8" height="13" rx="2.4" fill="var(--color-accent-light)"></rect>
+    <rect x="41.6" y="36" width="4.8" height="13" rx="2.4" fill="var(--color-accent-light)"></rect>
+    <line
+      x1="15"
+      y1="52.5"
+      x2="49"
+      y2="52.5"
+      stroke="var(--color-accent-light)"
+      stroke-width="3"
+      stroke-linecap="round"></line>
   </svg>
   <span class="wordmark">
     <span class="acronym">{t("site.shortName")}</span>
@@ -31,6 +45,11 @@ const t = useTranslations(locale);
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
+  }
+
+  svg {
+    border-radius: 11px;
+    box-shadow: 0 1px 3px rgb(27 42 74 / 0.25);
   }
 
   .wordmark {

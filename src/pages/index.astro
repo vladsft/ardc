@@ -8,6 +8,8 @@ import Card from "../components/Card.astro";
 import NewsCard from "../components/NewsCard.astro";
 import EventHighlight from "../components/EventHighlight.astro";
 import MembershipCTA from "../components/MembershipCTA.astro";
+import Stats from "../components/Stats.astro";
+import Quote from "../components/Quote.astro";
 import { routes } from "../i18n/routes";
 
 const news = (await getCollection("news", ({ id, data }) => id.startsWith("ro/") && !data.draft))
@@ -21,33 +23,42 @@ const newsHref = (id: string) => `/noutati/${id.replace(/^ro\//, "")}/`;
   locale="ro"
   routeKey="home"
   title=""
-  description="Asociația Română de Drept Constituțional (ARDC) promovează studiul și cercetarea dreptului constituțional în România și dialogul academic internațional."
+  description="Asociația Română de Drept Constituțional (ARDC) reunește profesori, judecători, cercetători și practicieni în jurul dreptului constituțional, în România și în dialogul academic internațional."
 >
   <Hero
     eyebrow="ARDC"
     title="Asociația Română de Drept Constituțional"
-    subtitle="Promovăm studiul și cercetarea dreptului constituțional în România și dialogul academic internațional."
+    subtitle="O comunitate academică ce reunește profesori, judecători, cercetători și practicieni în jurul dreptului constituțional — în România și în lume."
   >
     <ButtonLink href={routes.membership.ro} variant="gold">Devino membru</ButtonLink>
-    <ButtonLink href={routes.about.ro} variant="outline">Despre asociație</ButtonLink>
+    <ButtonLink href={routes.about.ro} variant="outline">Cunoaște-ne</ButtonLink>
   </Hero>
 
   <section class="section">
-    <div class="container who">
-      <SectionHeading eyebrow="Cine suntem" title="Un forum al constituționalismului românesc" />
+    <div class="container">
+      <SectionHeading eyebrow="Cine suntem" title="Un forum viu al constituționalismului românesc" />
       <div class="who-grid">
         <p class="lead">
-          Asociația Română de Drept Constituțional reunește cadre didactice, cercetători și
-          practicieni ai dreptului constituțional din România. Asociația susține cercetarea
-          științifică, dezbaterea academică și educația constituțională, contribuind la
-          consolidarea culturii constituționale și a statului de drept.
+          Credem că o cultură constituțională solidă se construiește prin dialog. De aceea
+          adunăm în jurul aceleiași mese profesori, judecători, cercetători, practicieni și
+          studenți pasionați de dreptul constituțional — pentru a dezbate, a cerceta și a
+          înțelege împreună felul în care Constituția modelează viața cetății.
         </p>
         <p>
           Ca asociație națională afiliată Asociației Internaționale de Drept Constituțional
-          (IACL–AIDC), ARDC conectează comunitatea academică românească la dialogul
-          constituțional internațional și facilitează participarea membrilor săi la proiecte și
-          congrese mondiale.
+          (IACL–AIDC), ducem vocea școlii românești de drept public în marile dezbateri ale
+          lumii — de la mesele rotunde de la București până la congresele mondiale — și aducem
+          acasă ideile care contează.
         </p>
+      </div>
+      <div class="stats-wrap">
+        <Stats
+          items={[
+            { value: "XXVI", label: "ediții ale Mesei rotunde anuale de drept constituțional" },
+            { value: "IACL–AIDC", label: "asociația națională română afiliată rețelei mondiale" },
+            { value: "3", label: "instituții partenere în România și Republica Moldova" },
+          ]}
+        />
       </div>
     </div>
   </section>
@@ -56,22 +67,22 @@ const newsHref = (id: string) => `/noutati/${id.replace(/^ro\//, "")}/`;
     <div class="container">
       <SectionHeading eyebrow="Ce facem" title="Direcțiile noastre de activitate" />
       <div class="cards-grid">
-        <Card title="Masa rotundă anuală" href={routes.activity.ro}>
+        <Card title="Masa rotundă anuală" href={routes.activity.ro} icon="column">
           <p>
-            Evenimentul emblematic al asociației: o dezbatere academică anuală dedicată marilor
-            teme ale dreptului constituțional, ajunsă în 2025 la cea de-a XXVI-a ediție.
+            Evenimentul nostru emblematic: în fiecare toamnă, o mare temă constituțională este
+            dezbătută la București, într-o tradiție academică ajunsă la a XXVI-a ediție.
           </p>
         </Card>
-        <Card title="Cooperare internațională" href={routes.activity.ro}>
+        <Card title="Cooperare internațională" href={routes.activity.ro} icon="globe">
           <p>
-            Afilierea la IACL–AIDC și parteneriatele cu universități și instituții din țară și
-            din străinătate deschid membrilor accesul la rețeaua mondială a constituționaliștilor.
+            Reprezentăm România în IACL–AIDC și participăm la congresele mondiale de drept
+            constituțional — cel mai recent la Bogotá, în iulie 2026.
           </p>
         </Card>
-        <Card title="Forum de dezbatere constituțională" href={routes.activity.ro}>
+        <Card title="Comunitate și dezbatere" href={routes.activity.ro} icon="people">
           <p>
-            Conferințe, seminarii și publicații prin care asociația contribuie la analiza
-            evoluțiilor constituționale și la formarea tinerilor cercetători.
+            Conferințe, seminarii și publicații prin care susținem cercetarea, formarea
+            tinerilor constituționaliști și dialogul cu instituțiile statului de drept.
           </p>
         </Card>
       </div>
@@ -80,22 +91,32 @@ const newsHref = (id: string) => `/noutati/${id.replace(/^ro\//, "")}/`;
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="Evenimente" title="Cel mai recent eveniment" />
+      <SectionHeading eyebrow="Cea mai recentă activitate" title="România la Congresul Mondial" />
       <EventHighlight
         locale="ro"
-        eyebrow="Masa rotundă anuală · ediția a XXVI-a"
-        title="Securitatea și Constituția. Dimensiuni juridice naționale, europene și internaționale"
-        date={new Date("2025-10-10")}
-        venue="CEREFREA Villa Noël, București"
-        href="/noutati/masa-rotunda-2025/"
-        linkLabel="Detalii despre eveniment"
+        eyebrow="Congresul Mondial de Drept Constituțional · ediția a XII-a"
+        title="Sustainable Constitutionalism: Answers for a Changing World"
+        date={new Date("2026-07-06")}
+        venue="Universidad Externado de Colombia, Bogotá"
+        href="/noutati/congresul-mondial-bogota-2026/"
+        linkLabel="Cum a fost la Bogotá"
       />
     </div>
   </section>
 
   <section class="section section-alt">
     <div class="container">
-      <SectionHeading eyebrow="Noutăți" title="Ultimele anunțuri" />
+      <Quote
+        text="Securitatea fără libertate este tiranie, iar libertatea fără securitate este haos."
+        author="Prof. univ. dr. Elena-Simina Tănăsescu"
+        context="Masa rotundă anuală ARDC, octombrie 2025"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Noutăți" title="Din viața asociației" />
       <div class="cards-grid">
         {
           news.map((entry) => (
@@ -127,8 +148,8 @@ const newsHref = (id: string) => `/noutati/${id.replace(/^ro\//, "")}/`;
 
   <MembershipCTA
     locale="ro"
-    title="Alătură-te comunității"
-    text="ARDC este deschisă cadrelor didactice, cercetătorilor, doctoranzilor și practicienilor interesați de dreptul constituțional. Devino membru și participă la dezbaterile care contează."
+    title="Ți-ar plăcea să faci parte?"
+    text="Fie că predai, cercetezi, judeci sau abia îți începi doctoratul, dacă dreptul constituțional te pasionează, locul tău este alături de noi."
   />
 </BaseLayout>
 
@@ -140,13 +161,12 @@ const newsHref = (id: string) => `/noutati/${id.replace(/^ro\//, "")}/`;
     max-width: var(--container);
   }
 
-  .lead {
-    font-size: var(--text-lg);
-    line-height: 1.6;
-  }
-
   .who-grid p:not(.lead) {
     color: var(--color-text-muted);
+  }
+
+  .stats-wrap {
+    margin-top: var(--space-4);
   }
 
   .cards-grid {

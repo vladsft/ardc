@@ -45,11 +45,11 @@ link-uri canonice și `robots.txt` (actualizați și URL-ul din `public/robots.t
 
 ## Conținut de furnizat de către asociație (checklist)
 
-- [ ] **Logo-ul oficial** (înlocuiește monograma placeholder din `Logo.astro` și `favicon.svg`)
-- [ ] **Confirmarea conducerii** — numele și funcțiile din pagina „Despre” sunt preluate
-      din surse de presă și sunt marcate „de confirmat”
+- [ ] **Logo-ul oficial**, dacă asociația are unul — site-ul folosește în prezent un
+      simbol propriu (portic clasic, în `Logo.astro` și `favicon.svg`)
 - [ ] **Textul „despre”/istoric** în formularea oficială a asociației (inclusiv textele
-      de pe pagina de Facebook, inaccesibilă automat)
+      de pe pagina de Facebook, inaccesibilă automat; conținutul actual este redactat
+      pe baza surselor publice: juridice.ro, ccr.ro, usm.md)
 - [ ] **Statutul asociației** (PDF) pentru secțiunea „Statut”
 - [ ] **Procedura de aderare** + formularul de înscriere
 - [ ] **Cotizațiile** pe categorii + date bancare pentru plată
@@ -57,7 +57,8 @@ link-uri canonice și `robots.txt` (actualizați și URL-ul din `public/robots.t
 - [ ] **Fotografii** de la evenimente (înlocuiesc fundalurile SVG generate)
 - [ ] **Lista edițiilor anterioare** ale Mesei rotunde anuale
 - [ ] **Domeniul web** (ex. `ardc.ro`) pentru `astro.config.mjs` și `robots.txt`
-- [ ] **Știri reale** care să înlocuiască anunțurile demonstrative din `src/content/news/`
+- [ ] **Fotografii de la evenimente** pentru știrile existente (Bogotá 2026, Masa rotundă
+      2025) și materiale pentru știrile viitoare
 
 ## Structură
 

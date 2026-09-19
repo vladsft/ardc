@@ -11,24 +11,23 @@ import MembershipCTA from "../components/MembershipCTA.astro";
   locale="ro"
   routeKey="activity"
   title="Activitate"
-  description="Masa rotundă anuală, conferințele și parteneriatele academice ale Asociației Române de Drept Constituțional."
+  description="Masa rotundă anuală, participarea la congresele mondiale IACL și parteneriatele academice ale Asociației Române de Drept Constituțional."
 >
   <Hero
     size="compact"
     eyebrow="Activitate"
     title="Ce facem"
-    subtitle="Dezbatere academică, cercetare și cooperare internațională în dreptul constituțional."
+    subtitle="De la masa rotundă de la București la congresele mondiale — dezbatere, cercetare și cooperare în dreptul constituțional."
   />
 
   <section class="section">
     <div class="container">
       <SectionHeading eyebrow="Evenimentul emblematic" title="Masa rotundă anuală" id="masa-rotunda" />
       <div class="prose">
-        <p>
-          Masa rotundă anuală de drept constituțional este evenimentul central al asociației: o
-          dezbatere academică ce reunește în fiecare an profesori, judecători, cercetători și
-          practicieni în jurul unei mari teme constituționale. Tradiția a ajuns în 2025 la cea
-          de-a XXVI-a ediție.
+        <p class="lead">
+          În fiecare toamnă, comunitatea constituționaliștilor se adună la București în jurul
+          unei mari teme. Profesori, judecători, cercetători și doctoranzi dezbat față în față,
+          într-o tradiție academică ajunsă la cea de-a XXVI-a ediție.
         </p>
       </div>
       <div class="event-wrap">
@@ -39,16 +38,15 @@ import MembershipCTA from "../components/MembershipCTA.astro";
           date={new Date("2025-10-10")}
           venue="CEREFREA Villa Noël, București"
           href="/noutati/masa-rotunda-2025/"
-          linkLabel="Detalii despre ediția 2025"
+          linkLabel="Cum a fost ediția 2025"
         />
       </div>
       <div class="prose">
         <p>
-          Ediția din 2025 a inclus două secțiuni de dezbateri — <em>Securitatea și ordinea
+          Ediția din 2025 a cuprins două secțiuni de dezbateri — <em>Securitatea și ordinea
           constituțională</em> și <em>Dimensiunile securității</em> —, intervenția invitatului
           special prof. Gonzalo Ramírez Cleves (Universidad Externado de Colombia), o
-          prezentare a Congresului Mondial IACL 2026 de la Bogotá și Adunarea Generală a
-          asociației.
+          prezentare a Congresului Mondial IACL 2026 și Adunarea Generală a asociației.
         </p>
       </div>
     </div>
@@ -56,27 +54,25 @@ import MembershipCTA from "../components/MembershipCTA.astro";
 
   <section class="section section-alt">
     <div class="container">
-      <SectionHeading eyebrow="Conferințe" title="Conferințe și evenimente" id="conferinte" />
-      <div class="cards-grid">
-        <Card title="Conferințe tematice">
-          <p>
-            Dezbateri dedicate evoluțiilor constituționale actuale, organizate împreună cu
-            facultăți de drept și instituții
-            partenere. <em>(Conținut demonstrativ — lista evenimentelor va fi completată.)</em>
-          </p>
-        </Card>
-        <Card title="Seminarii și ateliere">
-          <p>
-            Întâlniri academice destinate doctoranzilor și tinerilor cercetători în drept
-            public. <em>(Conținut demonstrativ — lista evenimentelor va fi completată.)</em>
-          </p>
-        </Card>
-        <Card title="Participări internaționale">
-          <p>
-            Prezența membrilor ARDC la congresele mondiale și regionale ale IACL–AIDC,
-            inclusiv la Congresul Mondial 2026 de la Bogotá.
-          </p>
-        </Card>
+      <SectionHeading
+        eyebrow="În lume"
+        title="Prezența internațională"
+        id="international"
+      />
+      <div class="prose">
+        <p>
+          Ca asociație națională afiliată IACL–AIDC, ARDC ia parte atât la viața instituțională
+          a rețelei mondiale, cât și la programul ei științific. În iulie 2026, asociația a
+          fost reprezentată la cel de-al <strong>XII-lea Congres Mondial de Drept
+          Constituțional</strong> de la Bogotá — „Sustainable Constitutionalism: Answers for a
+          Changing World” —, care a reunit peste 2.000 de participanți din întreaga lume.
+        </p>
+        <p>
+          Delegația ARDC a participat la lucrările Council Meeting al IACL, unde au fost alese
+          noile organe de conducere pentru mandatul 2026–2030, iar președinta Consiliului
+          Director a luat parte la exercițiul deliberativ „Mini-Public on Democracy as a Human
+          Right”, dedicat întrebării dacă poate fi recunoscut un veritabil drept la democrație.
+        </p>
       </div>
     </div>
   </section>
@@ -84,28 +80,29 @@ import MembershipCTA from "../components/MembershipCTA.astro";
   <section class="section">
     <div class="container">
       <SectionHeading
-        eyebrow="Parteneriate"
-        title="Parteneriate și cooperare internațională"
+        eyebrow="Împreună"
+        title="Parteneriate și cooperare"
         id="parteneriate"
       />
       <div class="cards-grid">
-        <Card title="IACL–AIDC">
+        <Card title="IACL–AIDC" icon="globe">
           <p>
-            ARDC este asociația națională română afiliată Asociației Internaționale de Drept
-            Constituțional, forumul mondial al constituționaliștilor.
+            Suntem asociația națională română afiliată Asociației Internaționale de Drept
+            Constituțional — forumul mondial al constituționaliștilor, prezent pe toate
+            continentele.
           </p>
         </Card>
-        <Card title="Mediul academic românesc">
+        <Card title="Mediul academic românesc" icon="book">
           <p>
-            Colaborări cu facultățile de drept și cu Centrul de Drept Constituțional și
-            Instituții Politice (CDCIP) al Universității din București, precum și dialog
+            Colaborăm cu facultățile de drept și cu Centrul de Drept Constituțional și
+            Instituții Politice (CDCIP) al Universității din București și purtăm un dialog
             constant cu Curtea Constituțională a României.
           </p>
         </Card>
-        <Card title="Universitatea de Stat din Moldova">
+        <Card title="Universitatea de Stat din Moldova" icon="handshake">
           <p>
-            Protocol de colaborare semnat la 27 martie 2023, vizând organizarea de evenimente
-            comune, schimbul de informații și cercetarea științifică în parteneriat.
+            Protocol de colaborare semnat în martie 2023: evenimente comune, schimb de
+            informații și cercetare științifică în parteneriat, peste Prut.
           </p>
         </Card>
       </div>
@@ -114,7 +111,7 @@ import MembershipCTA from "../components/MembershipCTA.astro";
 
   <MembershipCTA
     locale="ro"
-    title="Participă la activitățile noastre"
+    title="Vino la următorul eveniment"
     text="Membrii asociației sunt invitați la toate evenimentele ARDC și pot propune teme, paneluri și proiecte de cercetare."
   />
 </BaseLayout>
