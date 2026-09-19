@@ -15,13 +15,13 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
   <Hero
     size="compact"
     eyebrow="About us"
-    title="Who we are"
-    subtitle="The story, mission and people of the Romanian Association of Constitutional Law."
+    title="About the association"
+    subtitle="The mission, story and people of the Romanian Association of Constitutional Law."
   />
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="Mission" title="Why we exist" id="mission" />
+      <SectionHeading eyebrow="Mission" title="Our mission" id="mission" />
       <div class="prose">
         <p class="lead">
           We promote the study and research of constitutional law and cultivate academic
@@ -54,12 +54,12 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
 
   <section class="section section-alt">
     <div class="container">
-      <SectionHeading eyebrow="History" title="A tradition that brings us together" id="history" />
+      <SectionHeading eyebrow="History" title="A tradition of constitutional debate" id="history" />
       <div class="prose">
         <p>
           The community of Romanian constitutionalists has grown over the years around
-          the <strong>Annual Roundtable of constitutional law</strong> — an academic tradition that
-          reached its 26th edition in 2025. The association continues and develops this
+          the <strong>Annual Roundtable of constitutional law</strong> — an academic tradition
+          that reached its 26th edition in 2025. The association continues and develops this
           tradition, giving it a permanent institutional framework.
         </p>
         <p>
@@ -78,14 +78,40 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="Leadership" title="The people of the association" id="leadership" />
+      <SectionHeading eyebrow="Leadership" title="The association's leadership" id="leadership" />
+
+      <h3 class="group-title">The Board of Directors</h3>
       <div class="people-grid">
         <PersonCard
           locale="en"
           name="Prof. Marieta Safta"
-          role="President of the Board of Directors"
+          role="President"
           affiliation="Titu Maiorescu University, Bucharest"
         />
+        <PersonCard
+          locale="en"
+          name="Prof. Dan Claudiu Dănișor"
+          role="Vice-President"
+        />
+        <PersonCard
+          locale="en"
+          name="Assoc. Prof. Cătălin Andruș"
+          role="Vice-President"
+        />
+        <PersonCard
+          locale="en"
+          name="Dr. Flavius-Alexandru Boar"
+          role="Secretary"
+        />
+        <PersonCard
+          locale="en"
+          name="Alexandru Bajdechi"
+          role="Secretary"
+        />
+      </div>
+
+      <h3 class="group-title">Honorary members</h3>
+      <div class="people-grid">
         <PersonCard
           locale="en"
           name="Prof. Elena-Simina Tănăsescu"
@@ -125,9 +151,22 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
 </BaseLayout>
 
 <style>
+  .group-title {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: var(--space-2);
+  }
+
+  .people-grid + .group-title {
+    margin-top: var(--space-4);
+  }
+
   .people-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
     gap: var(--space-3);
   }
 </style>

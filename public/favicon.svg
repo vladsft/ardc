@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- ARDC mark: classical portico — arch over three columns -->
-  <rect width="64" height="64" rx="15" fill="#1b2a4a"/>
-  <path d="M 15 33 A 17 17 0 0 1 49 33" fill="none" stroke="#d9bc6b" stroke-width="3" stroke-linecap="round"/>
-  <rect x="17.6" y="36" width="4.8" height="13" rx="2.4" fill="#d9bc6b"/>
-  <rect x="29.6" y="36" width="4.8" height="13" rx="2.4" fill="#d9bc6b"/>
-  <rect x="41.6" y="36" width="4.8" height="13" rx="2.4" fill="#d9bc6b"/>
-  <line x1="15" y1="52.5" x2="49" y2="52.5" stroke="#d9bc6b" stroke-width="3" stroke-linecap="round"/>
-</svg>

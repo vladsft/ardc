@@ -13,27 +13,9 @@ const t = useTranslations(locale);
 ---
 
 <span class:list={["logo", variant]}>
-  <!-- ARDC mark: classical portico — arch over three columns -->
-  <svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">
-    <rect width="64" height="64" rx="15" fill="var(--color-primary)"></rect>
-    <path
-      d="M 15 33 A 17 17 0 0 1 49 33"
-      fill="none"
-      stroke="var(--color-accent-light)"
-      stroke-width="3"
-      stroke-linecap="round"></path>
-    <rect x="17.6" y="36" width="4.8" height="13" rx="2.4" fill="var(--color-accent-light)"></rect>
-    <rect x="29.6" y="36" width="4.8" height="13" rx="2.4" fill="var(--color-accent-light)"></rect>
-    <rect x="41.6" y="36" width="4.8" height="13" rx="2.4" fill="var(--color-accent-light)"></rect>
-    <line
-      x1="15"
-      y1="52.5"
-      x2="49"
-      y2="52.5"
-      stroke="var(--color-accent-light)"
-      stroke-width="3"
-      stroke-linecap="round"></line>
-  </svg>
+  <span class="emblem">
+    <img src="/logo.png" alt="" width="272" height="191" loading="eager" />
+  </span>
   <span class="wordmark">
     <span class="acronym">{t("site.shortName")}</span>
     <span class="name">{t("site.name")}</span>
@@ -47,9 +29,23 @@ const t = useTranslations(locale);
     gap: 0.75rem;
   }
 
-  svg {
-    border-radius: 11px;
-    box-shadow: 0 1px 3px rgb(27 42 74 / 0.25);
+  .emblem img {
+    width: auto;
+    height: 3.1rem;
+    display: block;
+  }
+
+  /* the emblem is dark grey — give it a light tile on dark backgrounds */
+  .dark .emblem {
+    display: grid;
+    place-items: center;
+    background: #fdfcf8;
+    border-radius: 10px;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .dark .emblem img {
+    height: 2.6rem;
   }
 
   .wordmark {

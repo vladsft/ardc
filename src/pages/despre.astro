@@ -15,13 +15,13 @@ import MembershipCTA from "../components/MembershipCTA.astro";
   <Hero
     size="compact"
     eyebrow="Despre noi"
-    title="Cine suntem"
-    subtitle="Povestea, misiunea și oamenii Asociației Române de Drept Constituțional."
+    title="Despre asociație"
+    subtitle="Misiunea, povestea și oamenii Asociației Române de Drept Constituțional."
   />
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="Misiune" title="De ce existăm" id="misiune" />
+      <SectionHeading eyebrow="Misiune" title="Misiunea noastră" id="misiune" />
       <div class="prose">
         <p class="lead">
           Promovăm studiul și cercetarea dreptului constituțional și cultivăm dialogul academic
@@ -54,13 +54,13 @@ import MembershipCTA from "../components/MembershipCTA.astro";
 
   <section class="section section-alt">
     <div class="container">
-      <SectionHeading eyebrow="Istoric" title="O tradiție care ne adună" id="istoric" />
+      <SectionHeading eyebrow="Istoric" title="O tradiție a dezbaterii constituționale" id="istoric" />
       <div class="prose">
         <p>
           Comunitatea constituționaliștilor români s-a închegat de-a lungul anilor în
-          jurul <strong>Mesei rotunde anuale de drept constituțional</strong> — o tradiție academică
-          ajunsă în 2025 la cea de-a XXVI-a ediție. Asociația continuă și dezvoltă această
-          tradiție, oferindu-i un cadru instituțional permanent.
+          jurul <strong>Mesei rotunde anuale de drept constituțional</strong> — o tradiție
+          academică ajunsă în 2025 la cea de-a XXVI-a ediție. Asociația continuă și dezvoltă
+          această tradiție, oferindu-i un cadru instituțional permanent.
         </p>
         <p>
           Astăzi, ARDC este prezentă și pe scena internațională: ca asociație națională
@@ -78,14 +78,40 @@ import MembershipCTA from "../components/MembershipCTA.astro";
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="Conducere" title="Oamenii asociației" id="conducere" />
+      <SectionHeading eyebrow="Conducere" title="Conducerea asociației" id="conducere" />
+
+      <h3 class="group-title">Consiliul Director</h3>
       <div class="people-grid">
         <PersonCard
           locale="ro"
           name="Prof. univ. dr. Marieta Safta"
-          role="Președinta Consiliului Director"
+          role="Președinte"
           affiliation="Universitatea Titu Maiorescu din București"
         />
+        <PersonCard
+          locale="ro"
+          name="Prof. univ. dr. Dan Claudiu Dănișor"
+          role="Vicepreședinte"
+        />
+        <PersonCard
+          locale="ro"
+          name="Conf. univ. dr. Cătălin Andruș"
+          role="Vicepreședinte"
+        />
+        <PersonCard
+          locale="ro"
+          name="Asist. univ. dr. Flavius-Alexandru Boar"
+          role="Secretar"
+        />
+        <PersonCard
+          locale="ro"
+          name="Drd. Alexandru Bajdechi"
+          role="Secretar"
+        />
+      </div>
+
+      <h3 class="group-title">Membri de onoare</h3>
+      <div class="people-grid">
         <PersonCard
           locale="ro"
           name="Prof. univ. dr. Elena-Simina Tănăsescu"
@@ -124,9 +150,22 @@ import MembershipCTA from "../components/MembershipCTA.astro";
 </BaseLayout>
 
 <style>
+  .group-title {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: var(--space-2);
+  }
+
+  .people-grid + .group-title {
+    margin-top: var(--space-4);
+  }
+
   .people-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
     gap: var(--space-3);
   }
 </style>

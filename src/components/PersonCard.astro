@@ -6,7 +6,7 @@ interface Props {
   locale: Locale;
   name: string;
   role: string;
-  affiliation: string;
+  affiliation?: string;
   /** shows a discreet "to be confirmed" note until the client validates the data */
   verified?: boolean;
 }
@@ -38,7 +38,7 @@ const initials = name
   <div>
     <h3>{name}</h3>
     <p class="role">{role}</p>
-    <p class="affiliation">{affiliation}</p>
+    {affiliation && <p class="affiliation">{affiliation}</p>}
     {!verified && <p class="note-unconfirmed">{t("misc.toConfirm")}</p>}
   </div>
 </article>
