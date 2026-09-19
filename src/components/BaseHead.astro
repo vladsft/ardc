@@ -14,8 +14,8 @@ const { locale, title, description, alternateUrl } = Astro.props;
 const t = useTranslations(locale);
 
 const fullTitle = title
-  ? `${title} — ${t("site.shortName")}`
-  : `${t("site.shortName")} — ${t("site.name")}`;
+  ? `${title} | ${t("site.shortName")}`
+  : `${t("site.shortName")} - ${t("site.name")}`;
 
 const site = Astro.site ?? new URL("https://www.ardc.ro");
 const canonical = new URL(Astro.url.pathname, site);

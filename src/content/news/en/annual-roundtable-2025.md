@@ -11,6 +11,6 @@ Partner messages were delivered by Prof. Elena-Simina Tănăsescu, President of 
 
 > "Security without liberty is tyranny, and liberty without security is chaos."
 
-The debates unfolded in two sections — *Security and the Constitutional Order* and *Dimensions of Security* — addressing topics such as the defence of the constitutional order, the frontiers of security, the neutrality of the Republic of Moldova, governmental continuity and the competences of constitutional courts.
+The debates unfolded in two sections, *Security and the Constitutional Order* and *Dimensions of Security*, addressing topics such as the defence of the constitutional order, the frontiers of security, the neutrality of the Republic of Moldova, governmental continuity and the competences of constitutional courts.
 
 The closing session featured an address by special guest Prof. Gonzalo Ramírez Cleves (Universidad Externado de Colombia), a preview of the IACL 2026 World Congress in Bogotá, and the association's General Assembly.

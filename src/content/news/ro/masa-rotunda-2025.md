@@ -11,6 +11,6 @@ Mesajele partenerilor au fost transmise de doamna prof. univ. dr. Elena-Simina T
 
 > „Securitatea fără libertate este tiranie, iar libertatea fără securitate este haos.”
 
-Dezbaterile s-au desfășurat în două secțiuni — *Securitatea și ordinea constituțională* și *Dimensiunile securității* — și au abordat teme precum apărarea ordinii constituționale, frontierele securității, neutralitatea Republicii Moldova, continuitatea guvernamentală și competențele instanțelor constituționale.
+Dezbaterile s-au desfășurat în două secțiuni, *Securitatea și ordinea constituțională* și *Dimensiunile securității*, și au abordat teme precum apărarea ordinii constituționale, frontierele securității, neutralitatea Republicii Moldova, continuitatea guvernamentală și competențele instanțelor constituționale.
 
 Sesiunea de închidere a inclus intervenția invitatului special, prof. Gonzalo Ramírez Cleves (Universidad Externado de Colombia), o prezentare a Congresului Mondial IACL 2026 de la Bogotá, precum și Adunarea Generală a asociației.
