@@ -17,6 +17,10 @@ const news = (await getCollection("news", ({ id, data }) => id.startsWith("en/")
   .slice(0, 3);
 
 const newsHref = (id: string) => `/en/news/${id.replace(/^en\//, "")}/`;
+
+// the 27th Annual Roundtable; the label flips from "upcoming" to "latest" after the event
+const roundtableDate = new Date("2026-09-25");
+const roundtableUpcoming = Date.now() < new Date("2026-09-26").valueOf();
 ---
 
 <BaseLayout
@@ -28,7 +32,7 @@ const newsHref = (id: string) => `/en/news/${id.replace(/^en\//, "")}/`;
   <Hero
     eyebrow="ARDC"
     title="Romanian Association of Constitutional Law"
-    subtitle="An academic community of professors, judges, researchers and practitioners who share a passion for constitutional law, in Romania and beyond."
+    subtitle="An academic community of professors, judges, researchers and practitioners who share a passion for constitutional law, in Romania and beyond, with a tradition of 27 editions of the Annual Roundtable."
   >
     <ButtonLink href={routes.membership.en} variant="gold">Become a member</ButtonLink>
     <ButtonLink href={routes.about.en} variant="outline">Get to know us</ButtonLink>
@@ -47,16 +51,17 @@ const newsHref = (id: string) => `/en/news/${id.replace(/^en\//, "")}/`;
         <p>
           As the Romanian national association affiliated with the International Association of
           Constitutional Law (IACL-AIDC), we carry the voice of the Romanian school of public
-          law into the world's great debates, from the Bucharest roundtables to the world
-          congresses.
+          law into the world's great debates: from the roundtables at Villa Noël to the World
+          Congress in Bogotá, from the conferences in Chișinău to World Constitution Day in
+          Lugano.
         </p>
       </div>
       <div class="stats-wrap">
         <Stats
           items={[
-            { value: "XXVI", label: "editions of the Annual Roundtable of constitutional law" },
+            { value: "XXVII", label: "editions of the Annual Roundtable of constitutional law" },
             { value: "IACL-AIDC", label: "the Romanian national association in the worldwide network" },
-            { value: "3", label: "partner institutions in Romania and the Republic of Moldova" },
+            { value: "3", label: "academic partners: CDCIP, CEREFREA Villa Noël and Moldova State University" },
           ]}
         />
       </div>
@@ -70,20 +75,22 @@ const newsHref = (id: string) => `/en/news/${id.replace(/^en\//, "")}/`;
         <Card title="The Annual Roundtable" href={routes.activity.en} icon="column">
           <p>
             Our flagship event: every autumn, a major constitutional theme is debated in
-            Bucharest, in an academic tradition now at its 26th edition.
+            Bucharest together with the CDCIP and CEREFREA Villa Noël. Security and the
+            Constitution in 2025; democracy and demagoguery in 2026.
           </p>
         </Card>
         <Card title="International cooperation" href={routes.activity.en} icon="globe">
           <p>
-            We represent Romania in the IACL-AIDC and take part in the world congresses of
-            constitutional law, most recently in Bogotá in July 2026.
+            We represent Romania in the IACL-AIDC, took part in the World Congress in Bogotá and
+            in World Constitution Day in Lugano, and partner the constitutional law conferences
+            held in Chișinău.
           </p>
         </Card>
-        <Card title="Community and debate" href={routes.activity.en} icon="people">
+        <Card title="Research and publications" href={`${routes.activity.en}#publications`} icon="book">
           <p>
-            Conferences, seminars and publications through which we support research, the
-            training of young constitutionalists and dialogue with the institutions of the rule
-            of law.
+            We support research and young constitutionalists, promote the Constitutional Law
+            Review and relay the case law of the Constitutional Court and the debates of the
+            worldwide constitutional community.
           </p>
         </Card>
       </div>
@@ -92,16 +99,31 @@ const newsHref = (id: string) => `/en/news/${id.replace(/^en\//, "")}/`;
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="Latest activity" title="Romania at the World Congress" />
+      <SectionHeading
+        eyebrow={roundtableUpcoming ? "Next event" : "Latest edition"}
+        title="The Annual Roundtable, 27th edition"
+      />
       <EventHighlight
         locale="en"
-        eyebrow="World Congress of Constitutional Law · 12th edition"
-        title="Sustainable Constitutionalism: Answers for a Changing World"
-        date={new Date("2026-07-06")}
-        venue="Universidad Externado de Colombia, Bogotá"
-        href="/en/news/world-congress-bogota-2026/"
-        linkLabel="How it went in Bogotá"
-      />
+        eyebrow="ARDC Annual Roundtable · 27th edition"
+        title="Democracy and Demagoguery: Contemporary Challenges to Constitutionalism"
+        date={roundtableDate}
+        venue="CEREFREA Villa Noël, 6 Émile Zola Street, Bucharest"
+        href="/en/news/annual-roundtable-2026/"
+        linkLabel="Programme and details"
+        image="/images/masa-rotunda-2026-afis.jpg"
+        imageAlt="Poster of the 2026 ARDC Annual Roundtable"
+      >
+        <p>
+          Two panels with speakers from Romania, Hungary and the Republic of Moldova, opening
+          remarks by the President of the Constitutional Court and by the partners, followed by
+          the association's General Assembly. Organised with the CDCIP (University of Bucharest
+          Faculty of Law) and CEREFREA Villa Noël.
+        </p>
+        <p>
+          <a href="/documents/program-masa-rotunda-2026.pdf">Download the programme (PDF)</a>
+        </p>
+      </EventHighlight>
     </div>
   </section>
 
@@ -126,6 +148,8 @@ const newsHref = (id: string) => `/en/news/${id.replace(/^en\//, "")}/`;
               title={entry.data.title}
               date={entry.data.date}
               summary={entry.data.summary}
+              image={entry.data.image}
+              imageAlt={entry.data.imageAlt}
               href={newsHref(entry.id)}
             />
           ))

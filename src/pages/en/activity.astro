@@ -5,19 +5,21 @@ import SectionHeading from "../../components/SectionHeading.astro";
 import Card from "../../components/Card.astro";
 import EventHighlight from "../../components/EventHighlight.astro";
 import MembershipCTA from "../../components/MembershipCTA.astro";
+
+const roundtableUpcoming = Date.now() < new Date("2026-09-26").valueOf();
 ---
 
 <BaseLayout
   locale="en"
   routeKey="activity"
   title="Activity"
-  description="The Annual Roundtable, participation in IACL world congresses and the academic partnerships of the Romanian Association of Constitutional Law."
+  description="The Annual Roundtable, participation in the World Congress of Constitutional Law, academic partnerships and the publications promoted by the Romanian Association of Constitutional Law."
 >
   <Hero
     size="compact"
     eyebrow="Activity"
     title="What we do"
-    subtitle="Debate, research and cooperation in constitutional law, from the Bucharest roundtable to the world congresses."
+    subtitle="Debate, research and cooperation in constitutional law, from the Roundtable at Villa Noël to the World Congress in Bogotá."
   />
 
   <section class="section">
@@ -26,9 +28,36 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
       <div class="prose">
         <p class="lead">
           Every autumn, the community of constitutionalists gathers in Bucharest around a major
-          theme. Professors, judges, researchers and doctoral students debate face to face, in
-          an academic tradition now at its 26th edition.
+          theme. Professors, judges, researchers, lawyers and doctoral students debate face to
+          face, in an academic tradition now at its 27th edition. The Roundtable is organised
+          together with the Centre for Constitutional Law and Political Institutions (CDCIP)
+          of the University of Bucharest Faculty of Law and hosted by CEREFREA Villa Noël, and
+          it closes with the association's General Assembly.
         </p>
+      </div>
+      <div class="event-wrap">
+        <EventHighlight
+          locale="en"
+          eyebrow={roundtableUpcoming ? "27th edition · upcoming" : "27th edition"}
+          title="Democracy and Demagoguery: Contemporary Challenges to Constitutionalism"
+          date={new Date("2026-09-25")}
+          venue="CEREFREA Villa Noël, 6 Émile Zola Street, Bucharest"
+          href="/en/news/annual-roundtable-2026/"
+          linkLabel="Full programme of the 2026 edition"
+          image="/images/masa-rotunda-2026-afis.jpg"
+          imageAlt="Poster of the 2026 ARDC Annual Roundtable"
+        >
+          <p>
+            Opened by Prof. Marieta Safta, with remarks by Prof. Elena-Simina Tănăsescu, Prof.
+            Ștefan Deaconu, Prof. Mihai Bădescu and Ionel Leon. Two panels, chaired by Prof.
+            Ștefan Deaconu and Prof. Emilian Ciongaru, on inverse constitutionalism, the crisis
+            of democratic legitimacy, populism and demagoguery, online disinformation and the
+            limits of the people's power. The ARDC General Assembly closes the day.
+          </p>
+          <p>
+            <a href="/documents/program-masa-rotunda-2026.pdf">Download the programme (PDF)</a>
+          </p>
+        </EventHighlight>
       </div>
       <div class="event-wrap">
         <EventHighlight
@@ -39,15 +68,16 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
           venue="CEREFREA Villa Noël, Bucharest"
           href="/en/news/annual-roundtable-2025/"
           linkLabel="How the 2025 edition went"
-        />
-      </div>
-      <div class="prose">
-        <p>
-          The 2025 edition featured two debate sections (<em>Security and the Constitutional
-          Order</em> and <em>Dimensions of Security</em>), an address by special guest Prof.
-          Gonzalo Ramírez Cleves (Universidad Externado de Colombia), a preview of the IACL
-          2026 World Congress and the association's General Assembly.
-        </p>
+          image="/images/masa-rotunda-2025-afis.jpg"
+          imageAlt="Poster of the 2025 ARDC Annual Roundtable"
+        >
+          <p>
+            The address of the President of the Constitutional Court, Prof. Elena-Simina
+            Tănăsescu, two debate sections, a talk by special guest Prof. Gonzalo Ramírez
+            Cleves (Universidad Externado de Colombia) on the 2026 World Congress, and the
+            association's General Assembly.
+          </p>
+        </EventHighlight>
       </div>
     </div>
   </section>
@@ -59,17 +89,29 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
         <p>
           As the national association affiliated with the IACL-AIDC, the ARDC takes part both
           in the institutional life of the worldwide network and in its scientific programme.
-          In July 2026, the association was represented at the <strong>12th World Congress of
+          In July 2026 the association was represented at the <strong>12th World Congress of
           Constitutional Law</strong> in Bogotá, themed "Sustainable Constitutionalism:
-          Answers for a Changing World", which brought together over 2,000 participants from
-          around the world.
+          Answers for a Changing World", which gathered over 2,500 participants from five
+          continents. ARDC President Prof. Marieta Safta and Honorary President Prof.
+          Elena-Simina Tănăsescu took part in the IACL Council Meeting (where the new
+          leadership for 2026-2030, led by Prof. Selin Esen, was elected), in the workshops on
+          judicial independence and constitutional dialogue, in the deliberative "Mini-Public
+          on Democracy as a Human Right", in the panel of women presidents of constitutional
+          courts and in the special session "Ius constitutionale commune in Latin America and
+          Europe". <a href="/en/news/world-congress-bogota-2026/">Read the full report</a>.
         </p>
         <p>
-          The ARDC delegation took part in the IACL Council Meeting, where the new governing
-          bodies were elected for the 2026-2030 mandate, and the President of the Board of
-          Directors joined the deliberative exercise "Mini-Public on Democracy as a Human
-          Right", devoted to the question of whether a genuine right to democracy can be
-          recognised.
+          On 1 August 2026 the ARDC marked <strong>World Constitution Day</strong> in Lugano,
+          where Prof. Marieta Safta spoke on constitutional justice in the face of artificial
+          intelligence and global governance, in a presentation symbolically delivered by an
+          AI-generated avatar. <a href="/en/news/world-constitution-day-2026/">Details</a>.
+        </p>
+        <p>
+          The association's President sits on the Expert Council of the 2025 Book of the Year
+          prize of the International Forum on the Future of Constitutionalism, and the special
+          guest of the 2025 Roundtable was Prof. Gonzalo Ramírez Cleves, one of the architects
+          of the Bogotá Congress. On its Facebook page the association regularly relays calls,
+          seminars and debates from the IACL-AIDC network.
         </p>
       </div>
     </div>
@@ -83,22 +125,71 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
           <p>
             We are the Romanian national association affiliated with the International
             Association of Constitutional Law, the worldwide forum of constitutionalists,
-            present on every continent.
+            present on every continent. We take part in its world congresses and statutory
+            meetings.
           </p>
         </Card>
-        <Card title="Romanian academia" icon="book">
+        <Card title="CDCIP and CEREFREA Villa Noël" icon="column">
           <p>
-            We collaborate with law faculties and with the Centre for Constitutional Law and
-            Political Institutions (CDCIP) of the University of Bucharest, and maintain an
-            ongoing dialogue with the Constitutional Court of Romania.
+            The Annual Roundtable is organised together with the Centre for Constitutional Law
+            and Political Institutions of the University of Bucharest Faculty of Law and hosted
+            by the Regional Francophone Centre for Advanced Research in Social Sciences,
+            CEREFREA Villa Noël.
           </p>
         </Card>
         <Card title="Moldova State University" icon="handshake">
           <p>
-            A collaboration protocol signed in March 2023: joint events, exchange of
-            information and scientific research in partnership, across the Prut.
+            A cooperation protocol signed in March 2023 and a partnership in the conference
+            "The Survival of the Constitutional Tradition in the Patterns of European
+            Constitutionalism" (Chișinău, 2026). Acad. Prof. Ion Guceac, an ARDC member, is one
+            of the bridges of this cooperation.
           </p>
         </Card>
+        <Card title="Dialogue with the Constitutional Court" icon="scale">
+          <p>
+            The President of the Constitutional Court of Romania, Prof. Elena-Simina Tănăsescu,
+            is a founding member and honorary president of the association. The ARDC relays the
+            Court's case law and press releases and brings them into academic debate.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow="Research" title="Publications" id="publications" />
+      <div class="pub">
+        <img
+          class="pub-cover"
+          src="/images/rdc-coperta.jpg"
+          alt="Cover of the Constitutional Law Review, issue 1/2025"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="prose">
+          <h3>Constitutional Law Review</h3>
+          <p>
+            The ARDC promotes the <a href="https://revistadedreptconstitutional.ro/" rel="noopener"
+              >Revista de Drept Constituțional / Constitutional Law Review (RDC)</a
+            >, a biannual publication that provides a scholarly forum for constitutional law
+            issues at national, European and international level, with a focus on the dialogue
+            between constitutional theory and case law. The Review is edited by Prof. Tudorel
+            Toader and Prof. Marieta Safta, has an international scientific board, uses the DOI
+            system and charges no publication fees.
+          </p>
+          <p>
+            Calls for papers are announced on the association's page; articles are published
+            in English, following the <a
+              href="https://revistadedreptconstitutional.ro/authors-guide/"
+              rel="noopener">authors' guide</a
+            >.
+          </p>
+          <p>
+            Papers presented at partner conferences, such as the 2026 Chișinău conference, are
+            published in the conference volumes.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -117,13 +208,39 @@ import MembershipCTA from "../../components/MembershipCTA.astro";
 
   .cards-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-3);
+  }
+
+  .pub {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .pub-cover {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .pub h3 {
+    margin-bottom: var(--space-1);
   }
 
   @media (max-width: 56rem) {
     .cards-grid {
       grid-template-columns: 1fr;
+    }
+
+    .pub {
+      grid-template-columns: 1fr;
+    }
+
+    .pub-cover {
+      max-width: 11rem;
     }
   }
 </style>

@@ -10,6 +10,9 @@ const news = defineCollection({
     summary: z.string(),
     // pairs the ro/en versions of the same item for the language switcher
     translationId: z.string(),
+    // optional cover image (path under public/), shown on cards and at the top of the article
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

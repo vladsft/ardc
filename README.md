@@ -30,35 +30,39 @@ link-uri canonice și `robots.txt` (actualizați și URL-ul din `public/robots.t
 | --- | --- |
 | Texte pagini (RO) | `src/pages/*.astro` (`index`, `despre`, `activitate`, `membri`, `contact`) |
 | Texte pagini (EN) | `src/pages/en/*.astro` |
-| Noutăți / News | `src/content/news/ro/*.md` și `src/content/news/en/*.md` |
+| Noutăți / News | `src/content/news/ro/*.md` și `src/content/news/en/*.md` (imagini în `public/images/`, documente în `public/documents/`) |
 | Etichete de interfață (meniu, butoane) | `src/i18n/ui.ts` |
 | Rute și perechi RO↔EN | `src/i18n/routes.ts` |
 | Culori, fonturi, spațieri | `src/styles/tokens.css` |
-| Logo (placeholder) | `src/components/Logo.astro` + `public/favicon.svg` |
+| Logo | `src/components/Logo.astro` + `public/logo.png`, `public/favicon.png` |
 
 ### Cum se adaugă o știre
 
 1. Creați un fișier `.md` în `src/content/news/ro/` și unul în `src/content/news/en/`.
 2. Folosiți același `translationId` în ambele fișiere — el leagă versiunile RO și EN
    pentru comutatorul de limbă.
-3. Frontmatter obligatoriu: `title`, `date` (AAAA-LL-ZZ), `summary`, `translationId`.
+3. Frontmatter obligatoriu: `title`, `date` (AAAA-LL-ZZ), `summary`, `translationId`;
+   opțional `image` (cale sub `public/`, ex. `/images/afis.jpg`) și `imageAlt`.
 
 ## Conținut de furnizat de către asociație (checklist)
 
 - [ ] **Logo-ul oficial**, dacă asociația are unul — site-ul folosește în prezent un
       simbol propriu (portic clasic, în `Logo.astro` și `favicon.svg`)
-- [ ] **Textul „despre”/istoric** în formularea oficială a asociației (inclusiv textele
-      de pe pagina de Facebook, inaccesibilă automat; conținutul actual este redactat
-      pe baza surselor publice: juridice.ro, ccr.ro, usm.md)
+- [ ] **Textul „despre”/istoric** în formularea oficială a asociației. Conținutul actual
+      (misiune, istoric, conducere, știri) este redactat pe baza paginii oficiale de Facebook
+      (facebook.com/profile.php?id=61581451741701), a programului Mesei rotunde 2026 și a
+      surselor publice (ccr.ro, juridice.ro, revistadedreptconstitutional.ro)
 - [ ] **Statutul asociației** (PDF) pentru secțiunea „Statut”
 - [ ] **Procedura de aderare** + formularul de înscriere
 - [ ] **Cotizațiile** pe categorii + date bancare pentru plată
-- [ ] **Adresa de e-mail oficială** (acum: `contact@ardc.ro`, provizorie) și adresa poștală
-- [ ] **Fotografii** de la evenimente (înlocuiesc fundalurile SVG generate)
+- [ ] **Adresa de e-mail oficială** (acum: `contact@ardc.ro`, provizorie); adresa sediului
+      este cea de pe pagina de Facebook (Facultatea de Drept, Bd. Mihail Kogălniceanu 36-46)
+- [ ] **Fotografii** la rezoluție mare de la evenimente; cele din `public/images/` sunt
+      preluate de pe pagina de Facebook a asociației (afișe, Bogotá 2026, Masa rotundă 2025)
 - [ ] **Lista edițiilor anterioare** ale Mesei rotunde anuale
 - [ ] **Domeniul web** (ex. `ardc.ro`) pentru `astro.config.mjs` și `robots.txt`
-- [ ] **Fotografii de la evenimente** pentru știrile existente (Bogotá 2026, Masa rotundă
-      2025) și materiale pentru știrile viitoare
+- [ ] **Afilierea** conf. univ. dr. Cătălin Andruș (singurul membru al Consiliului Director
+      fără instituție afișată)
 
 ## Structură
 

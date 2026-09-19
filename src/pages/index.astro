@@ -17,6 +17,10 @@ const news = (await getCollection("news", ({ id, data }) => id.startsWith("ro/")
   .slice(0, 3);
 
 const newsHref = (id: string) => `/noutati/${id.replace(/^ro\//, "")}/`;
+
+// the 27th Annual Roundtable; the label flips from "upcoming" to "latest" after the event
+const roundtableDate = new Date("2026-09-25");
+const roundtableUpcoming = Date.now() < new Date("2026-09-26").valueOf();
 ---
 
 <BaseLayout
@@ -28,7 +32,7 @@ const newsHref = (id: string) => `/noutati/${id.replace(/^ro\//, "")}/`;
   <Hero
     eyebrow="ARDC"
     title="Asociația Română de Drept Constituțional"
-    subtitle="O comunitate academică de profesori, judecători, cercetători și practicieni pasionați de dreptul constituțional, din România și din lume."
+    subtitle="O comunitate academică de profesori, judecători, cercetători și practicieni pasionați de dreptul constituțional, din România și din lume, cu o tradiție de 27 de ediții ale Mesei rotunde anuale."
   >
     <ButtonLink href={routes.membership.ro} variant="gold">Devino membru</ButtonLink>
     <ButtonLink href={routes.about.ro} variant="outline">Cunoaște-ne</ButtonLink>
@@ -47,15 +51,16 @@ const newsHref = (id: string) => `/noutati/${id.replace(/^ro\//, "")}/`;
         <p>
           Ca asociație națională afiliată Asociației Internaționale de Drept Constituțional
           (IACL-AIDC), ducem vocea școlii românești de drept public în marile dezbateri ale
-          lumii, de la mesele rotunde bucureștene la congresele mondiale.
+          lumii: de la mesele rotunde de la Villa Noël la Congresul Mondial de la Bogotá, de la
+          conferințele de la Chișinău la World Constitution Day de la Lugano.
         </p>
       </div>
       <div class="stats-wrap">
         <Stats
           items={[
-            { value: "XXVI", label: "ediții ale Mesei rotunde anuale de drept constituțional" },
+            { value: "XXVII", label: "ediții ale Mesei rotunde anuale de drept constituțional" },
             { value: "IACL-AIDC", label: "asociația națională română afiliată rețelei mondiale" },
-            { value: "3", label: "instituții partenere în România și Republica Moldova" },
+            { value: "3", label: "parteneri academici: CDCIP, CEREFREA Villa Noël și Universitatea de Stat din Moldova" },
           ]}
         />
       </div>
@@ -69,19 +74,22 @@ const newsHref = (id: string) => `/noutati/${id.replace(/^ro\//, "")}/`;
         <Card title="Masa rotundă anuală" href={routes.activity.ro} icon="column">
           <p>
             Evenimentul nostru emblematic: în fiecare toamnă, o mare temă constituțională este
-            dezbătută la București, într-o tradiție academică ajunsă la a XXVI-a ediție.
+            dezbătută la București, împreună cu CDCIP și CEREFREA Villa Noël. În 2025, securitatea
+            și Constituția; în 2026, democrația și demagogia.
           </p>
         </Card>
         <Card title="Cooperare internațională" href={routes.activity.ro} icon="globe">
           <p>
-            Reprezentăm România în IACL-AIDC și participăm la congresele mondiale de drept
-            constituțional, cel mai recent la Bogotá, în iulie 2026.
+            Reprezentăm România în IACL-AIDC, am fost prezenți la Congresul Mondial de la Bogotá
+            și la World Constitution Day de la Lugano și suntem parteneri ai conferințelor de
+            drept constituțional de la Chișinău.
           </p>
         </Card>
-        <Card title="Comunitate și dezbatere" href={routes.activity.ro} icon="people">
+        <Card title="Cercetare și publicații" href={`${routes.activity.ro}#publicatii`} icon="book">
           <p>
-            Conferințe, seminarii și publicații prin care susținem cercetarea, formarea
-            tinerilor constituționaliști și dialogul cu instituțiile statului de drept.
+            Susținem cercetarea și tinerii constituționaliști, promovăm Revista de Drept
+            Constituțional și semnalăm jurisprudența Curții Constituționale și dezbaterile din
+            rețeaua mondială a constituționaliștilor.
           </p>
         </Card>
       </div>
@@ -90,16 +98,31 @@ const newsHref = (id: string) => `/noutati/${id.replace(/^ro\//, "")}/`;
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="Cea mai recentă activitate" title="România la Congresul Mondial" />
+      <SectionHeading
+        eyebrow={roundtableUpcoming ? "Următorul eveniment" : "Cea mai recentă ediție"}
+        title="Masa rotundă anuală, ediția a XXVII-a"
+      />
       <EventHighlight
         locale="ro"
-        eyebrow="Congresul Mondial de Drept Constituțional · ediția a XII-a"
-        title="Sustainable Constitutionalism: Answers for a Changing World"
-        date={new Date("2026-07-06")}
-        venue="Universidad Externado de Colombia, Bogotá"
-        href="/noutati/congresul-mondial-bogota-2026/"
-        linkLabel="Cum a fost la Bogotá"
-      />
+        eyebrow="Masa rotundă anuală ARDC · ediția a XXVII-a"
+        title="Democrație și demagogie. Provocări contemporane ale constituționalismului"
+        date={roundtableDate}
+        venue="CEREFREA Villa Noël, str. Émile Zola nr. 6, București"
+        href="/noutati/masa-rotunda-2026/"
+        linkLabel="Programul și detaliile ediției"
+        image="/images/masa-rotunda-2026-afis.jpg"
+        imageAlt="Afișul Mesei rotunde anuale ARDC 2026"
+      >
+        <p>
+          Două paneluri cu invitați din România, Ungaria și Republica Moldova, alocuțiuni ale
+          președintei Curții Constituționale și ale partenerilor, urmate de Adunarea Generală a
+          asociației. Organizată împreună cu CDCIP (Facultatea de Drept, Universitatea din
+          București) și CEREFREA Villa Noël.
+        </p>
+        <p>
+          <a href="/documents/program-masa-rotunda-2026.pdf">Descarcă programul (PDF)</a>
+        </p>
+      </EventHighlight>
     </div>
   </section>
 
@@ -124,6 +147,8 @@ const newsHref = (id: string) => `/noutati/${id.replace(/^ro\//, "")}/`;
               title={entry.data.title}
               date={entry.data.date}
               summary={entry.data.summary}
+              image={entry.data.image}
+              imageAlt={entry.data.imageAlt}
               href={newsHref(entry.id)}
             />
           ))

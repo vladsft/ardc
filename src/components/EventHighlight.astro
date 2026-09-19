@@ -10,12 +10,22 @@ interface Props {
   venue: string;
   href?: string;
   linkLabel?: string;
+  /** optional poster / photo shown beside the details */
+  image?: string;
+  imageAlt?: string;
 }
 
-const { locale, eyebrow, title, date, venue, href, linkLabel } = Astro.props;
+const { locale, eyebrow, title, date, venue, href, linkLabel, image, imageAlt } = Astro.props;
 ---
 
-<article class="event">
+<article class:list={["event", { "has-image": !!image }]}>
+  {
+    image && (
+      <div class="poster">
+        <img src={image} alt={imageAlt ?? ""} loading="lazy" decoding="async" />
+      </div>
+    )
+  }
   <div class="date-block" aria-hidden="true">
     <span class="day">{date.getDate()}</span>
     <span class="month">
@@ -30,6 +40,7 @@ const { locale, eyebrow, title, date, venue, href, linkLabel } = Astro.props;
       <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, locale)}</time>
       <span aria-hidden="true"> · </span>{venue}
     </p>
+    <div class="extra"><slot /></div>
     {
       href && linkLabel && (
         <p class="link">
@@ -55,6 +66,20 @@ const { locale, eyebrow, title, date, venue, href, linkLabel } = Astro.props;
     padding: var(--space-3);
   }
 
+  .poster {
+    flex: 0 0 13rem;
+    align-self: flex-start;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--color-primary-tint);
+  }
+
+  .poster img {
+    width: 100%;
+    height: auto;
+  }
+
   .date-block {
     display: flex;
     flex-direction: column;
@@ -66,6 +91,11 @@ const { locale, eyebrow, title, date, venue, href, linkLabel } = Astro.props;
     border-radius: var(--radius);
     padding: var(--space-2) var(--space-1);
     text-align: center;
+  }
+
+  .has-image .date-block {
+    align-self: flex-start;
+    padding-block: var(--space-3);
   }
 
   .day {
@@ -93,6 +123,7 @@ const { locale, eyebrow, title, date, venue, href, linkLabel } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
+    min-width: 0;
   }
 
   h3 {
@@ -104,6 +135,19 @@ const { locale, eyebrow, title, date, venue, href, linkLabel } = Astro.props;
     color: var(--color-text-muted);
   }
 
+  .extra {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .extra:empty {
+    display: none;
+  }
+
+  .extra :global(p + p) {
+    margin-top: 0.5em;
+  }
+
   .link {
     font-size: var(--text-sm);
     font-weight: 600;
@@ -113,12 +157,18 @@ const { locale, eyebrow, title, date, venue, href, linkLabel } = Astro.props;
     text-decoration: none;
   }
 
-  @media (max-width: 40rem) {
+  @media (max-width: 48rem) {
     .event {
       flex-direction: column;
     }
 
-    .date-block {
+    .poster {
+      flex-basis: auto;
+      max-width: 16rem;
+    }
+
+    .date-block,
+    .has-image .date-block {
       flex-direction: row;
       gap: 0.5rem;
       min-width: 0;

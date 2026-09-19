@@ -31,6 +31,8 @@ const news = (await getCollection("news", ({ id, data }) => id.startsWith("en/")
               title={entry.data.title}
               date={entry.data.date}
               summary={entry.data.summary}
+              image={entry.data.image}
+              imageAlt={entry.data.imageAlt}
               href={`/en/news/${entry.id.replace(/^en\//, "")}/`}
             />
           ))

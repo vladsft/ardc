@@ -5,19 +5,21 @@ import SectionHeading from "../components/SectionHeading.astro";
 import Card from "../components/Card.astro";
 import EventHighlight from "../components/EventHighlight.astro";
 import MembershipCTA from "../components/MembershipCTA.astro";
+
+const roundtableUpcoming = Date.now() < new Date("2026-09-26").valueOf();
 ---
 
 <BaseLayout
   locale="ro"
   routeKey="activity"
   title="Activitate"
-  description="Masa rotundă anuală, participarea la congresele mondiale IACL și parteneriatele academice ale Asociației Române de Drept Constituțional."
+  description="Masa rotundă anuală, participarea la Congresul Mondial de Drept Constituțional, parteneriatele academice și publicațiile promovate de Asociația Română de Drept Constituțional."
 >
   <Hero
     size="compact"
     eyebrow="Activitate"
     title="Ce facem"
-    subtitle="Dezbatere, cercetare și cooperare în dreptul constituțional, de la masa rotundă de la București la congresele mondiale."
+    subtitle="Dezbatere, cercetare și cooperare în dreptul constituțional, de la Masa rotundă de la Villa Noël la Congresul Mondial de la Bogotá."
   />
 
   <section class="section">
@@ -26,9 +28,37 @@ import MembershipCTA from "../components/MembershipCTA.astro";
       <div class="prose">
         <p class="lead">
           În fiecare toamnă, comunitatea constituționaliștilor se adună la București în jurul
-          unei mari teme. Profesori, judecători, cercetători și doctoranzi dezbat față în față,
-          într-o tradiție academică ajunsă la cea de-a XXVI-a ediție.
+          unei mari teme. Profesori, judecători, cercetători, avocați și doctoranzi dezbat față
+          în față, într-o tradiție academică ajunsă la cea de-a XXVII-a ediție. Masa rotundă
+          este organizată împreună cu Centrul de Drept Constituțional și Instituții Politice
+          (CDCIP) al Facultății de Drept a Universității din București și găzduită de CEREFREA
+          Villa Noël, iar în încheierea ei se reunește Adunarea Generală a asociației.
         </p>
+      </div>
+      <div class="event-wrap">
+        <EventHighlight
+          locale="ro"
+          eyebrow={roundtableUpcoming ? "Ediția a XXVII-a · urmează" : "Ediția a XXVII-a"}
+          title="Democrație și demagogie. Provocări contemporane ale constituționalismului"
+          date={new Date("2026-09-25")}
+          venue="CEREFREA Villa Noël, str. Émile Zola nr. 6, București"
+          href="/noutati/masa-rotunda-2026/"
+          linkLabel="Programul complet al ediției 2026"
+          image="/images/masa-rotunda-2026-afis.jpg"
+          imageAlt="Afișul Mesei rotunde anuale ARDC 2026"
+        >
+          <p>
+            Deschidere de prof. Marieta Safta, alocuțiuni ale prof. Elena-Simina Tănăsescu,
+            prof. Ștefan Deaconu, prof. Mihai Bădescu și av. Ionel Leon. Două paneluri,
+            moderate de prof. Ștefan Deaconu și prof. Emilian Ciongaru, cu intervenții despre
+            constituționalismul invers, criza legitimității democratice, populism și
+            demagogie, dezinformarea online și limitele puterii poporului. La final, Adunarea
+            Generală a ARDC.
+          </p>
+          <p>
+            <a href="/documents/program-masa-rotunda-2026.pdf">Descarcă programul (PDF)</a>
+          </p>
+        </EventHighlight>
       </div>
       <div class="event-wrap">
         <EventHighlight
@@ -39,15 +69,16 @@ import MembershipCTA from "../components/MembershipCTA.astro";
           venue="CEREFREA Villa Noël, București"
           href="/noutati/masa-rotunda-2025/"
           linkLabel="Cum a fost ediția 2025"
-        />
-      </div>
-      <div class="prose">
-        <p>
-          Ediția din 2025 a cuprins două secțiuni de dezbateri (<em>Securitatea și ordinea
-          constituțională</em> și <em>Dimensiunile securității</em>), intervenția invitatului
-          special prof. Gonzalo Ramírez Cleves (Universidad Externado de Colombia), o
-          prezentare a Congresului Mondial IACL 2026 și Adunarea Generală a asociației.
-        </p>
+          image="/images/masa-rotunda-2025-afis.jpg"
+          imageAlt="Afișul Mesei rotunde anuale ARDC 2025"
+        >
+          <p>
+            Discursul președintei Curții Constituționale, prof. Elena-Simina Tănăsescu, două
+            secțiuni de dezbateri, intervenția invitatului special prof. Gonzalo Ramírez
+            Cleves (Universidad Externado de Colombia) despre Congresul Mondial 2026 și
+            Adunarea Generală a asociației.
+          </p>
+        </EventHighlight>
       </div>
     </div>
   </section>
@@ -65,14 +96,29 @@ import MembershipCTA from "../components/MembershipCTA.astro";
           a rețelei mondiale, cât și la programul ei științific. În iulie 2026, asociația a
           fost reprezentată la cel de-al <strong>XII-lea Congres Mondial de Drept
           Constituțional</strong> de la Bogotá, cu tema „Sustainable Constitutionalism:
-          Answers for a Changing World”, care a reunit peste 2.000 de participanți din
-          întreaga lume.
+          Answers for a Changing World”, care a reunit peste 2.500 de participanți de pe cinci
+          continente. Președinta ARDC, prof. Marieta Safta, și președinta de onoare, prof.
+          Elena-Simina Tănăsescu, au participat la Council Meeting al IACL (unde a fost aleasă
+          noua conducere pentru mandatul 2026-2030, condusă de prof. Selin Esen), la
+          workshopurile dedicate independenței justiției și dialogului constituțional, la
+          exercițiul deliberativ „Mini-Public on Democracy as a Human Right”, la panelul
+          femeilor președinte ale curților constituționale și la sesiunea specială „Ius
+          constitutionale commune în America Latină și Europa”.
+          <a href="/noutati/congresul-mondial-bogota-2026/">Comunicatul complet</a>.
         </p>
         <p>
-          Delegația ARDC a participat la lucrările Council Meeting al IACL, unde au fost alese
-          noile organe de conducere pentru mandatul 2026-2030, iar președinta Consiliului
-          Director a luat parte la exercițiul deliberativ „Mini-Public on Democracy as a Human
-          Right”, dedicat întrebării dacă poate fi recunoscut un veritabil drept la democrație.
+          La 1 august 2026, ARDC a marcat <strong>World Constitution Day</strong> la Lugano,
+          unde prof. Marieta Safta a vorbit despre justiția constituțională în fața
+          provocărilor inteligenței artificiale și ale guvernanței globale, printr-o
+          prezentare susținută simbolic de un avatar generat cu inteligență artificială.
+          <a href="/noutati/ziua-mondiala-a-constitutiei-2026/">Detalii</a>.
+        </p>
+        <p>
+          Președinta asociației face parte din Consiliul de experți al premiului Book of the
+          Year 2025 al International Forum on the Future of Constitutionalism, iar la Masa
+          rotundă din 2025 invitatul special a fost prof. Gonzalo Ramírez Cleves, unul dintre
+          artizanii Congresului de la Bogotá. Asociația semnalează constant pe pagina sa de
+          Facebook apelurile, seminariile și dezbaterile din rețeaua IACL-AIDC.
         </p>
       </div>
     </div>
@@ -90,22 +136,71 @@ import MembershipCTA from "../components/MembershipCTA.astro";
           <p>
             Suntem asociația națională română afiliată Asociației Internaționale de Drept
             Constituțional, forumul mondial al constituționaliștilor, prezent pe toate
-            continentele.
+            continentele. Participăm la congresele mondiale și la reuniunile statutare ale
+            rețelei.
           </p>
         </Card>
-        <Card title="Mediul academic românesc" icon="book">
+        <Card title="CDCIP și CEREFREA Villa Noël" icon="column">
           <p>
-            Colaborăm cu facultățile de drept și cu Centrul de Drept Constituțional și
-            Instituții Politice (CDCIP) al Universității din București și purtăm un dialog
-            constant cu Curtea Constituțională a României.
+            Masa rotundă anuală este organizată împreună cu Centrul de Drept Constituțional și
+            Instituții Politice al Facultății de Drept a Universității din București și
+            găzduită de Centrul Regional Francofon de Cercetări Avansate în Științe Sociale,
+            CEREFREA Villa Noël.
           </p>
         </Card>
         <Card title="Universitatea de Stat din Moldova" icon="handshake">
           <p>
-            Protocol de colaborare semnat în martie 2023: evenimente comune, schimb de
-            informații și cercetare științifică în parteneriat, peste Prut.
+            Protocol de colaborare semnat în martie 2023 și parteneriat la conferința
+            „Survivanța tradiției constituționale în tiparele constituționalismului european”
+            (Chișinău, 2026). Acad. prof. Ion Guceac, membru al ARDC, este una dintre punțile
+            acestei cooperări.
           </p>
         </Card>
+        <Card title="Dialog cu Curtea Constituțională" icon="scale">
+          <p>
+            Președinta Curții Constituționale a României, prof. Elena-Simina Tănăsescu, este
+            membru fondator și președinte de onoare al asociației. ARDC semnalează
+            jurisprudența și comunicatele Curții și le aduce în dezbaterea academică.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow="Cercetare" title="Publicații" id="publicatii" />
+      <div class="pub">
+        <img
+          class="pub-cover"
+          src="/images/rdc-coperta.jpg"
+          alt="Coperta Revistei de Drept Constituțional, nr. 1/2025"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="prose">
+          <h3>Revista de Drept Constituțional</h3>
+          <p>
+            ARDC promovează <a href="https://revistadedreptconstitutional.ro/" rel="noopener"
+              >Revista de Drept Constituțional / Constitutional Law Review (RDC)</a
+            >, publicație bianuală care oferă un forum academic pentru dezbaterea problemelor
+            de drept constituțional la nivel național, european și internațional, cu accent pe
+            dialogul dintre teoria constituțională și jurisprudență. Revista este coordonată de
+            prof. Tudorel Toader și prof. Marieta Safta, are un consiliu științific
+            internațional, folosește sistemul DOI și nu percepe taxe de publicare.
+          </p>
+          <p>
+            Apelurile la contribuții sunt anunțate pe pagina asociației; articolele se publică
+            în limba engleză, potrivit <a
+              href="https://revistadedreptconstitutional.ro/authors-guide/"
+              rel="noopener">ghidului pentru autori</a
+            >.
+          </p>
+          <p>
+            Lucrările prezentate la conferințele partenere, precum cea de la Chișinău din 2026,
+            sunt valorificate în volumele conferințelor.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -124,13 +219,39 @@ import MembershipCTA from "../components/MembershipCTA.astro";
 
   .cards-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-3);
+  }
+
+  .pub {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .pub-cover {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .pub h3 {
+    margin-bottom: var(--space-1);
   }
 
   @media (max-width: 56rem) {
     .cards-grid {
       grid-template-columns: 1fr;
+    }
+
+    .pub {
+      grid-template-columns: 1fr;
+    }
+
+    .pub-cover {
+      max-width: 11rem;
     }
   }
 </style>
