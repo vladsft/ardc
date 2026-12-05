@@ -1,55 +1,60 @@
 ---
 import type { Locale } from "../i18n/routes";
-import { formatDate } from "../i18n/utils";
+import { formatEventDate, useTranslations } from "../i18n/utils";
+import { eventDate, type EventItem } from "../data/events";
 
 interface Props {
   locale: Locale;
-  eyebrow: string;
-  title: string;
-  date: Date;
-  venue: string;
-  href?: string;
-  linkLabel?: string;
-  /** optional poster / photo shown beside the details */
-  image?: string;
-  imageAlt?: string;
+  event: EventItem;
+  /** replaces the event's own summary when a page wants different wording */
+  showSummary?: boolean;
 }
 
-const { locale, eyebrow, title, date, venue, href, linkLabel, image, imageAlt } = Astro.props;
+const { locale, event, showSummary = true } = Astro.props;
+const t = useTranslations(locale);
+const date = eventDate(event.date);
+const month = new Intl.DateTimeFormat(locale === "ro" ? "ro-RO" : "en-GB", { month: "short" }).format(date);
+const day = event.endDate ? `${date.getDate()}–${eventDate(event.endDate).getDate()}` : String(date.getDate());
 ---
 
-<article class:list={["event", { "has-image": !!image }]}>
+<article
+  class:list={["event", { "has-image": !!event.image }]}
+  data-event-date={event.endDate ?? event.date}
+>
   {
-    image && (
+    event.image && (
       <div class="poster">
-        <img src={image} alt={imageAlt ?? ""} loading="lazy" decoding="async" />
+        <img src={event.image} alt={event.imageAlt?.[locale] ?? ""} loading="lazy" decoding="async" />
       </div>
     )
   }
   <div class="date-block" aria-hidden="true">
-    <span class="day">{date.getDate()}</span>
-    <span class="month">
-      {new Intl.DateTimeFormat(locale === "ro" ? "ro-RO" : "en-GB", { month: "short" }).format(date)}
-    </span>
+    <span class:list={["day", { range: !!event.endDate }]}>{day}</span>
+    <span class="month">{month}</span>
     <span class="year">{date.getFullYear()}</span>
   </div>
   <div class="details">
-    <p class="eyebrow">{eyebrow}</p>
-    <h3>{title}</h3>
+    <p class="eyebrow">{event.kind[locale]}</p>
+    <h3>{event.title[locale]}</h3>
     <p class="meta">
-      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, locale)}</time>
-      <span aria-hidden="true"> · </span>{venue}
+      <time datetime={event.date}>{formatEventDate(event, locale)}</time>
+      <span aria-hidden="true"> · </span>{event.venue[locale]}
     </p>
-    <div class="extra"><slot /></div>
-    {
-      href && linkLabel && (
-        <p class="link">
-          <a href={href}>
-            {linkLabel} <span aria-hidden="true">→</span>
+    <div class="extra">
+      {showSummary && <p>{event.summary[locale]}</p>}
+      <slot />
+    </div>
+    <p class="links">
+      {
+        event.href && (
+          <a href={event.href[locale]}>
+            {t("event.details")} <span aria-hidden="true">→</span>
           </a>
-        </p>
-      )
-    }
+        )
+      }
+      {event.document && <a href={event.document.href}>{event.document.label[locale]}</a>}
+      <a class="ics" href={`/calendar/${locale}/${event.id}.ics`}>{t("event.addToCalendar")}</a>
+    </p>
   </div>
 </article>
 
@@ -67,7 +72,7 @@ const { locale, eyebrow, title, date, venue, href, linkLabel, image, imageAlt } 
   }
 
   .poster {
-    flex: 0 0 13rem;
+    flex: 0 0 11rem;
     align-self: flex-start;
     border-radius: var(--radius);
     overflow: hidden;
@@ -85,17 +90,13 @@ const { locale, eyebrow, title, date, venue, href, linkLabel, image, imageAlt } 
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    align-self: flex-start;
     min-width: 5.2rem;
     background: var(--color-primary);
     color: #fff;
     border-radius: var(--radius);
-    padding: var(--space-2) var(--space-1);
+    padding: var(--space-3) var(--space-1);
     text-align: center;
-  }
-
-  .has-image .date-block {
-    align-self: flex-start;
-    padding-block: var(--space-3);
   }
 
   .day {
@@ -103,6 +104,10 @@ const { locale, eyebrow, title, date, venue, href, linkLabel, image, imageAlt } 
     font-size: 2rem;
     font-weight: 700;
     line-height: 1;
+  }
+
+  .day.range {
+    font-size: 1.35rem;
   }
 
   .month {
@@ -140,21 +145,26 @@ const { locale, eyebrow, title, date, venue, href, linkLabel, image, imageAlt } 
     color: var(--color-text-muted);
   }
 
-  .extra:empty {
-    display: none;
-  }
-
   .extra :global(p + p) {
     margin-top: 0.5em;
   }
 
-  .link {
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
     font-size: var(--text-sm);
     font-weight: 600;
+    margin-top: 0.2rem;
   }
 
-  .link a {
+  .links a {
     text-decoration: none;
+  }
+
+  /* the calendar download only makes sense before the event; see the script below */
+  .is-past .ics {
+    display: none;
   }
 
   @media (max-width: 48rem) {
@@ -164,20 +174,34 @@ const { locale, eyebrow, title, date, venue, href, linkLabel, image, imageAlt } 
 
     .poster {
       flex-basis: auto;
-      max-width: 16rem;
+      max-width: 14rem;
     }
 
-    .date-block,
-    .has-image .date-block {
+    .date-block {
       flex-direction: row;
       gap: 0.5rem;
       min-width: 0;
-      align-self: flex-start;
       padding: 0.5rem 0.9rem;
     }
 
-    .day {
+    .day,
+    .day.range {
       font-size: 1.3rem;
+    }
+
+    .month {
+      margin-top: 0;
     }
   }
 </style>
+
+<script>
+  // Decided in the visitor's browser, so a past event never needs a rebuild to look past.
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map((part) => String(part).padStart(2, "0"))
+    .join("-");
+  document.querySelectorAll<HTMLElement>("[data-event-date]").forEach((element) => {
+    if ((element.dataset.eventDate ?? "") < today) element.classList.add("is-past");
+  });
+</script>

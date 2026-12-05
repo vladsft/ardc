@@ -4,6 +4,7 @@ import { useTranslations } from "../i18n/utils";
 import Logo from "./Logo.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import TricolorBar from "./TricolorBar.astro";
+import { sections } from "../i18n/sections";
 
 interface Props {
   locale: Locale;
@@ -24,7 +25,7 @@ const navItems: { key: RouteKey; label: string }[] = [
 ---
 
 <header class="header">
-  <TricolorBar />
+  <TricolorBar progress />
   <div class="container bar">
     <a class="home-link" href={routes.home[locale]} aria-label={t("site.name")}>
       <Logo locale={locale} />
@@ -43,18 +44,34 @@ const navItems: { key: RouteKey; label: string }[] = [
     </button>
 
     <nav class="nav" id="site-nav" aria-label={t("footer.navTitle")}>
-      <ul>
+      <ul class="menu">
         {
-          navItems.map(({ key, label }) => (
-            <li>
-              <a
-                href={routes[key][locale]}
-                aria-current={key === routeKey ? "page" : undefined}
-              >
-                {label}
-              </a>
-            </li>
-          ))
+          navItems.map(({ key, label }) => {
+            const subs = sections[key];
+            return (
+              <li class:list={{ "has-sub": !!subs }}>
+                <a
+                  class="top"
+                  href={routes[key][locale]}
+                  aria-current={key === routeKey ? "page" : undefined}
+                >
+                  {label}
+                  {subs && <span class="caret" aria-hidden="true" />}
+                </a>
+                {subs && (
+                  <ul class="sub">
+                    {subs.map((section) => (
+                      <li>
+                        <a href={`${routes[key][locale]}#${section.id[locale]}`}>
+                          {section.label[locale]}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })
         }
       </ul>
       <LanguageSwitcher locale={locale} routeKey={routeKey} alternateUrl={alternateUrl} />
@@ -90,7 +107,7 @@ const navItems: { key: RouteKey; label: string }[] = [
     gap: var(--space-3);
   }
 
-  .nav ul {
+  .menu {
     display: flex;
     align-items: center;
     gap: clamp(0.9rem, 2vw, 1.6rem);
@@ -99,7 +116,14 @@ const navItems: { key: RouteKey; label: string }[] = [
     padding: 0;
   }
 
-  .nav ul a {
+  .menu > li {
+    position: relative;
+  }
+
+  .top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     font-size: var(--text-sm);
     font-weight: 500;
     text-decoration: none;
@@ -108,13 +132,64 @@ const navItems: { key: RouteKey; label: string }[] = [
     border-bottom: 2px solid transparent;
   }
 
-  .nav ul a:hover {
+  .top:hover {
     color: var(--color-accent);
   }
 
-  .nav ul a[aria-current="page"] {
+  .top[aria-current="page"] {
     color: var(--color-primary);
     border-bottom-color: var(--color-accent);
+  }
+
+  .caret {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    opacity: 0.6;
+  }
+
+  /* dropdown with the sections of each page */
+  .sub {
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    position: absolute;
+    top: 100%;
+    left: -0.9rem;
+    min-width: 14rem;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-accent);
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow-card-hover);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  }
+
+  .has-sub:hover .sub,
+  .has-sub:focus-within .sub {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .sub a {
+    display: block;
+    font-size: var(--text-sm);
+    text-decoration: none;
+    color: var(--color-text);
+    padding: 0.45rem 0.7rem;
+    border-radius: 6px;
+  }
+
+  .sub a:hover,
+  .sub a:focus-visible {
+    background: var(--color-accent-tint);
+    color: var(--color-primary);
   }
 
   .menu-toggle {
@@ -191,17 +266,45 @@ const navItems: { key: RouteKey; label: string }[] = [
       display: flex;
     }
 
-    .nav ul {
+    .nav {
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+    }
+
+    .menu {
       flex-direction: column;
       align-items: flex-start;
       gap: 0.35rem;
       width: 100%;
     }
 
-    .nav ul a {
-      display: block;
+    .top {
       font-size: var(--text-base);
       padding-block: 0.5rem;
+    }
+
+    .caret {
+      display: none;
+    }
+
+    /* on small screens the sections are listed under each page, always open */
+    .sub {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      min-width: 0;
+      padding: 0 0 0.3rem 0.9rem;
+      border: 0;
+      border-left: 2px solid var(--color-border);
+      border-radius: 0;
+      box-shadow: none;
+      background: none;
+    }
+
+    .sub a {
+      padding: 0.3rem 0.5rem;
+      color: var(--color-text-muted);
     }
   }
 </style>
@@ -214,5 +317,14 @@ const navItems: { key: RouteKey; label: string }[] = [
     toggle.setAttribute("aria-expanded", String(open));
     const label = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
     if (label) toggle.setAttribute("aria-label", label);
+  });
+
+  // a section link on the current page should close the open mobile menu
+  header?.querySelectorAll<HTMLAnchorElement>(".sub a").forEach((link) => {
+    link.addEventListener("click", () => {
+      header.classList.remove("open");
+      toggle?.setAttribute("aria-expanded", "false");
+      (document.activeElement as HTMLElement | null)?.blur();
+    });
   });
 </script>

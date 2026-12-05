@@ -7,6 +7,8 @@ image: /images/masa-rotunda-2026-afis.jpg
 imageAlt: "Afișul celei de-a XXVII-a ediții a Mesei rotunde anuale ARDC: Democrație și demagogie, 25 septembrie 2026, CEREFREA Villa Noël"
 ---
 
+> **Actualizare:** evenimentul a avut loc la 25 septembrie 2026. Vezi [cum a fost](/noutati/masa-rotunda-2026-raport/). Textul de mai jos este anunțul publicat înaintea evenimentului.
+
 Asociația Română de Drept Constituțional, în parteneriat cu **Centrul de Drept Constituțional și Instituții Politice (CDCIP)** al Facultății de Drept a Universității din București și cu **CEREFREA Villa Noël** (Centre Régional Francophone d'Études Avancées en Sciences Sociales, Universitatea din București), organizează vineri, **25 septembrie 2026**, cea de-a **XXVII-a ediție a Mesei rotunde anuale**, cu tema **„Democrație și demagogie. Provocări contemporane ale constituționalismului”**.
 
 Lucrările au loc la CEREFREA Villa Noël (str. Émile Zola nr. 6, București), începând cu ora 09:00. Programul complet poate fi consultat aici: [Programul Mesei rotunde 2026 (PDF)](/documents/program-masa-rotunda-2026.pdf).

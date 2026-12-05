@@ -1,8 +1,24 @@
-<div class="tricolor" aria-hidden="true"></div>
+---
+interface Props {
+  /** fills from left to right as the page is scrolled (used in the sticky header) */
+  progress?: boolean;
+}
+
+const { progress = false } = Astro.props;
+---
+
+<div class:list={["tricolor", { progress }]} aria-hidden="true" data-scroll-flag={progress ? "" : undefined}>
+  <div class="fill"></div>
+</div>
 
 <style>
   .tricolor {
-    height: 3px;
+    height: 4px;
+    background: var(--color-border);
+  }
+
+  .fill {
+    height: 100%;
     background: linear-gradient(
       to right,
       var(--tricolor-blue) 0 33.4%,
@@ -10,4 +26,33 @@
       var(--tricolor-red) 66.7% 100%
     );
   }
+
+  /* --flag is set by the script below: 0% at the top of the page, 100% at the bottom */
+  .progress .fill {
+    clip-path: inset(0 calc(100% - var(--flag, 100%)) 0 0);
+  }
 </style>
+
+<script>
+  const flag = document.querySelector<HTMLElement>("[data-scroll-flag]");
+  if (flag) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      // a page too short to scroll shows the whole flag
+      const done = max > 4 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
+      flag.style.setProperty("--flag", `${(done * 100).toFixed(2)}%`);
+    };
+    const request = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    window.addEventListener("load", request);
+    update();
+  }
+</script>

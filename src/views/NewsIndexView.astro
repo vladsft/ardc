@@ -1,0 +1,84 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import NewsCard from "../components/NewsCard.astro";
+import { routes, type Locale } from "../i18n/routes";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const copy = {
+  ro: {
+    title: "Noutăți",
+    description: "Anunțuri și noutăți din activitatea Asociației Române de Drept Constituțional.",
+    heroTitle: "Din viața asociației",
+    heroSubtitle: "Evenimente, congrese și parteneriate: ce s-a mai întâmplat în comunitatea noastră.",
+  },
+  en: {
+    title: "News",
+    description: "Announcements and news from the activity of the Romanian Association of Constitutional Law.",
+    heroTitle: "From the life of the association",
+    heroSubtitle: "Events, congresses and partnerships: what's been happening in our community.",
+  },
+}[locale];
+
+// plain concatenation: a template literal ending in "/" trips the Astro compiler
+const prefix = locale + "/";
+const news = (await getCollection("news", ({ id, data }) => id.startsWith(prefix) && !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout locale={locale} routeKey="news" title={copy.title} description={copy.description}>
+  <Hero size="compact" eyebrow={copy.title} title={copy.heroTitle} subtitle={copy.heroSubtitle} />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        {
+          news.map((entry) => (
+            <NewsCard
+              locale={locale}
+              title={entry.data.title}
+              date={entry.data.date}
+              summary={entry.data.summary}
+              image={entry.data.image}
+              imageAlt={entry.data.imageAlt}
+              href={`${routes.news[locale]}${entry.id.replace(prefix, "")}/`}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 75rem) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

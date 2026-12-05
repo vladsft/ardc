@@ -3,6 +3,7 @@ import { routes, type Locale, type RouteKey } from "../i18n/routes";
 import { useTranslations } from "../i18n/utils";
 import Logo from "./Logo.astro";
 import TricolorBar from "./TricolorBar.astro";
+import { email, facebookUrl } from "../data/place";
 
 interface Props {
   locale: Locale;
@@ -20,7 +21,6 @@ const navItems: { key: RouteKey; label: string }[] = [
 ];
 
 const year = new Date().getFullYear();
-const facebookUrl = "https://www.facebook.com/profile.php?id=61581451741701";
 ---
 
 <footer class="footer">
@@ -49,7 +49,7 @@ const facebookUrl = "https://www.facebook.com/profile.php?id=61581451741701";
     <div>
       <h2>{t("footer.contactTitle")}</h2>
       <ul>
-        <li><a href="mailto:contact@ardc.ro">contact@ardc.ro</a></li>
+        <li><a href={`mailto:${email}`}>{email}</a></li>
         <li>Bd. Mihail Kogălniceanu nr. 36-46, București</li>
         <li><a href={facebookUrl} rel="noopener">Facebook</a></li>
       </ul>

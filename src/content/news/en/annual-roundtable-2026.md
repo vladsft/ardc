@@ -7,6 +7,8 @@ image: /images/masa-rotunda-2026-afis.jpg
 imageAlt: "Poster of the 27th ARDC Annual Roundtable: Democracy and Demagoguery, 25 September 2026, CEREFREA Villa Noël"
 ---
 
+> **Update:** the event took place on 25 September 2026. See [how it went](/en/news/annual-roundtable-2026-report/). The text below is the announcement published before the event.
+
 The Romanian Association of Constitutional Law, in partnership with the **Centre for Constitutional Law and Political Institutions (CDCIP)** of the University of Bucharest Faculty of Law and with **CEREFREA Villa Noël** (Centre Régional Francophone d'Études Avancées en Sciences Sociales, University of Bucharest), is holding the **27th edition of its Annual Roundtable** on Friday, **25 September 2026**, under the theme **"Democracy and Demagoguery: Contemporary Challenges to Constitutionalism"**.
 
 The event takes place at CEREFREA Villa Noël (6 Émile Zola Street, Bucharest), starting at 09:00. The full programme is available here: [2026 Roundtable programme (PDF, trilingual)](/documents/program-masa-rotunda-2026.pdf).

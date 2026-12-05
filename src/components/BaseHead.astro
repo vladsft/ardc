@@ -8,9 +8,11 @@ interface Props {
   description: string;
   /** URL path of this page in the other locale, e.g. "/en/about/" */
   alternateUrl?: string;
+  /** picture shown when the page is shared; defaults to the site-wide one */
+  image?: string;
 }
 
-const { locale, title, description, alternateUrl } = Astro.props;
+const { locale, title, description, alternateUrl, image = "/og-image.jpg" } = Astro.props;
 const t = useTranslations(locale);
 
 const fullTitle = title
@@ -19,6 +21,7 @@ const fullTitle = title
 
 const site = Astro.site ?? new URL("https://www.ardc.ro");
 const canonical = new URL(Astro.url.pathname, site);
+const shareImage = new URL(image, site);
 const alternate = alternateUrl ? new URL(alternateUrl, site) : undefined;
 const roUrl = locale === "ro" ? canonical : alternate;
 const enUrl = locale === "en" ? canonical : alternate;
@@ -39,5 +42,7 @@ const enUrl = locale === "en" ? canonical : alternate;
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
+<meta property="og:image" content={shareImage} />
+<meta name="twitter:card" content="summary_large_image" />
 <meta property="og:locale" content={locale === "ro" ? "ro_RO" : "en_US"} />
 <meta name="generator" content={Astro.generator} />

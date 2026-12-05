@@ -1,0 +1,304 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+import Card from "../components/Card.astro";
+import NewsCard from "../components/NewsCard.astro";
+import EventHighlight from "../components/EventHighlight.astro";
+import EventCalendar from "../components/EventCalendar.astro";
+import MembershipCTA from "../components/MembershipCTA.astro";
+import Stats from "../components/Stats.astro";
+import { routes, type Locale } from "../i18n/routes";
+import { sectionId } from "../i18n/sections";
+import { eventsByDate } from "../data/events";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const copy = {
+  ro: {
+    description:
+      "Asociația Română de Drept Constituțional (ARDC) reunește profesori, judecători, cercetători și practicieni în jurul dreptului constituțional, în România și în dialogul academic internațional.",
+    heroTitle: "Asociația Română de Drept Constituțional",
+    heroSubtitle:
+      "O comunitate academică de profesori, judecători, cercetători și practicieni pasionați de dreptul constituțional, din România și din lume, cu o tradiție de 27 de ediții ale Mesei rotunde anuale.",
+    join: "Devino membru",
+    meet: "Cunoaște-ne",
+    whoEyebrow: "Cine suntem",
+    whoTitle: "Un forum viu al constituționalismului românesc",
+    whoLead:
+      "Credem că o cultură constituțională solidă se construiește prin dialog. De aceea adunăm la aceeași masă profesori, judecători, cercetători, practicieni și studenți pasionați de dreptul constituțional. Dezbatem, cercetăm și încercăm să înțelegem împreună felul în care Constituția modelează viața cetății.",
+    whoText:
+      "Ca asociație națională afiliată Asociației Internaționale de Drept Constituțional (IACL-AIDC), ducem vocea școlii românești de drept public în marile dezbateri ale lumii: de la mesele rotunde de la Villa Noël la Congresul Mondial de la Bogotá, de la conferințele de la Chișinău la World Constitution Day de la Lugano.",
+    stats: [
+      { value: "XXVII", label: "ediții ale Mesei rotunde anuale de drept constituțional" },
+      { value: "IACL-AIDC", label: "asociația națională română afiliată rețelei mondiale" },
+      { value: "3", label: "parteneri academici: CDCIP, CEREFREA Villa Noël și Universitatea de Stat din Moldova" },
+    ],
+    doEyebrow: "Ce facem",
+    doTitle: "Direcțiile noastre de activitate",
+    cards: [
+      {
+        title: "Masa rotundă anuală",
+        text: "Evenimentul nostru emblematic: în fiecare toamnă, o mare temă constituțională este dezbătută la București, împreună cu CDCIP și CEREFREA Villa Noël. În 2025, securitatea și Constituția; în 2026, democrația și demagogia.",
+      },
+      {
+        title: "Cooperare internațională",
+        text: "Reprezentăm România în IACL-AIDC, am fost prezenți la Congresul Mondial de la Bogotá și la World Constitution Day de la Lugano și suntem parteneri ai conferințelor de drept constituțional de la Chișinău.",
+      },
+      {
+        title: "Cercetare și publicații",
+        text: "Susținem cercetarea și tinerii constituționaliști, promovăm Revista de Drept Constituțional și semnalăm jurisprudența Curții Constituționale și dezbaterile din rețeaua mondială a constituționaliștilor.",
+      },
+    ],
+    eventUpcoming: "Următorul eveniment",
+    eventPast: "Cel mai recent eveniment",
+    eventTitle: "Agenda asociației",
+    allEvents: "Toate evenimentele",
+    newsEyebrow: "Noutăți",
+    newsTitle: "Din viața asociației",
+    allNews: "Toate noutățile",
+    affiliation:
+      'Membră a <a href="https://www.iacl-aidc.org/" rel="noopener">Asociației Internaționale de Drept Constituțional (IACL-AIDC)</a>, rețeaua mondială a asociațiilor naționale de drept constituțional.',
+    ctaTitle: "Ți-ar plăcea să faci parte?",
+    ctaText:
+      "Dacă dreptul constituțional te pasionează, locul tău e alături de noi, fie că predai, cercetezi sau abia îți începi doctoratul.",
+  },
+  en: {
+    description:
+      "The Romanian Association of Constitutional Law (ARDC) brings professors, judges, researchers and practitioners together around constitutional law, in Romania and in international academic dialogue.",
+    heroTitle: "Romanian Association of Constitutional Law",
+    heroSubtitle:
+      "An academic community of professors, judges, researchers and practitioners who share a passion for constitutional law, in Romania and beyond, with a tradition of 27 editions of the Annual Roundtable.",
+    join: "Become a member",
+    meet: "Get to know us",
+    whoEyebrow: "Who we are",
+    whoTitle: "A living forum for Romanian constitutionalism",
+    whoLead:
+      "We believe a strong constitutional culture is built through dialogue. That is why we gather professors, judges, researchers, practitioners and students around the same table. We debate, do research and try to understand together how the Constitution shapes public life.",
+    whoText:
+      "As the Romanian national association affiliated with the International Association of Constitutional Law (IACL-AIDC), we carry the voice of the Romanian school of public law into the world's great debates: from the roundtables at Villa Noël to the World Congress in Bogotá, from the conferences in Chișinău to World Constitution Day in Lugano.",
+    stats: [
+      { value: "XXVII", label: "editions of the Annual Roundtable of constitutional law" },
+      { value: "IACL-AIDC", label: "the Romanian national association in the worldwide network" },
+      { value: "3", label: "academic partners: CDCIP, CEREFREA Villa Noël and Moldova State University" },
+    ],
+    doEyebrow: "What we do",
+    doTitle: "Our areas of activity",
+    cards: [
+      {
+        title: "The Annual Roundtable",
+        text: "Our flagship event: every autumn, a major constitutional theme is debated in Bucharest together with the CDCIP and CEREFREA Villa Noël. Security and the Constitution in 2025; democracy and demagoguery in 2026.",
+      },
+      {
+        title: "International cooperation",
+        text: "We represent Romania in the IACL-AIDC, took part in the World Congress in Bogotá and in World Constitution Day in Lugano, and partner the constitutional law conferences held in Chișinău.",
+      },
+      {
+        title: "Research and publications",
+        text: "We support research and young constitutionalists, promote the Constitutional Law Review and relay the case law of the Constitutional Court and the debates of the worldwide constitutional community.",
+      },
+    ],
+    eventUpcoming: "Next event",
+    eventPast: "Latest event",
+    eventTitle: "The association's agenda",
+    allEvents: "All events",
+    newsEyebrow: "News",
+    newsTitle: "From the life of the association",
+    allNews: "All news",
+    affiliation:
+      'Member of the <a href="https://www.iacl-aidc.org/" rel="noopener">International Association of Constitutional Law (IACL-AIDC)</a>, the worldwide network of national constitutional law associations.',
+    ctaTitle: "Would you like to be part of it?",
+    ctaText:
+      "If constitutional law is your passion, your place is with us, whether you teach, do research or are just starting your doctorate.",
+  },
+}[locale];
+
+const cardLinks = [
+  { href: `${routes.activity[locale]}#${sectionId("activity", "roundtable", locale)}`, icon: "column" },
+  { href: `${routes.activity[locale]}#${sectionId("activity", "international", locale)}`, icon: "globe" },
+  { href: `${routes.activity[locale]}#${sectionId("activity", "publications", locale)}`, icon: "book" },
+] as const;
+
+// plain concatenation: a template literal ending in "/" trips the Astro compiler
+const prefix = locale + "/";
+const news = (await getCollection("news", ({ id, data }) => id.startsWith(prefix) && !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const newsHref = (id: string) => `${routes.news[locale]}${id.replace(prefix, "")}/`;
+
+// The box shows the next event, or the latest one when nothing is planned. Every event that
+// could take that place is rendered and the script below picks one by the current date, so the
+// page stays right without a rebuild.
+const buildDay = new Date().toISOString().slice(0, 10);
+const lastDay = (event: (typeof eventsByDate)[number]) => event.endDate ?? event.date;
+const isUpcoming = (event: (typeof eventsByDate)[number]) => lastDay(event).localeCompare(buildDay) >= 0;
+const upcoming = eventsByDate.filter(isUpcoming);
+const latest = eventsByDate.filter((event) => !isUpcoming(event)).at(-1);
+const candidates = [...(latest ? [latest] : []), ...upcoming];
+const shown = upcoming[0] ?? latest;
+const calendarHref = `${routes.activity[locale]}#${sectionId("activity", "calendar", locale)}`;
+---
+
+<BaseLayout locale={locale} routeKey="home" title="" description={copy.description}>
+  <Hero eyebrow="ARDC" title={copy.heroTitle} subtitle={copy.heroSubtitle}>
+    <ButtonLink href={routes.membership[locale]} variant="gold">{copy.join}</ButtonLink>
+    <ButtonLink href={routes.about[locale]} variant="gold">{copy.meet}</ButtonLink>
+  </Hero>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow={copy.whoEyebrow} title={copy.whoTitle} />
+      <div class="who-grid">
+        <p class="lead">{copy.whoLead}</p>
+        <p>{copy.whoText}</p>
+      </div>
+      <div class="stats-wrap">
+        <Stats items={copy.stats} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow={copy.doEyebrow} title={copy.doTitle} />
+      <div class="grid-3 tri-row">
+        {
+          copy.cards.map((card, index) => (
+            <Card title={card.title} href={cardLinks[index].href} icon={cardLinks[index].icon}>
+              <p>{card.text}</p>
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="section"
+    data-next-event
+    data-label-upcoming={copy.eventUpcoming}
+    data-label-past={copy.eventPast}
+  >
+    <div class="container">
+      <SectionHeading eyebrow={upcoming.length ? copy.eventUpcoming : copy.eventPast} title={copy.eventTitle} />
+      <div class="agenda">
+        <div class="agenda-event">
+          {
+            candidates.map((event) => (
+              <div data-candidate={lastDay(event)} hidden={event !== shown}>
+                <EventHighlight locale={locale} event={event} />
+              </div>
+            ))
+          }
+          <p class="all-events">
+            <ButtonLink href={calendarHref} variant="outline">{copy.allEvents}</ButtonLink>
+          </p>
+        </div>
+        <EventCalendar locale={locale} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow={copy.newsEyebrow} title={copy.newsTitle} />
+      <div class="grid-3 tri-row">
+        {
+          news.map((entry) => (
+            <NewsCard
+              locale={locale}
+              title={entry.data.title}
+              date={entry.data.date}
+              summary={entry.data.summary}
+              image={entry.data.image}
+              imageAlt={entry.data.imageAlt}
+              href={newsHref(entry.id)}
+            />
+          ))
+        }
+      </div>
+      <p class="all-news">
+        <ButtonLink href={routes.news[locale]} variant="outline">{copy.allNews}</ButtonLink>
+      </p>
+    </div>
+  </section>
+
+  <section class="affiliation">
+    <div class="container">
+      <p set:html={copy.affiliation} />
+    </div>
+  </section>
+
+  <MembershipCTA locale={locale} title={copy.ctaTitle} text={copy.ctaText} />
+</BaseLayout>
+
+<style>
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .who-grid p:not(.lead) {
+    color: var(--color-text-muted);
+  }
+
+  .stats-wrap {
+    margin-top: var(--space-4);
+  }
+
+  /* the event on the left, the calendar on the right */
+  .agenda {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  .all-events,
+  .all-news {
+    margin-top: var(--space-3);
+  }
+
+  .affiliation {
+    background: var(--color-primary);
+    color: var(--color-text-on-dark);
+    padding-block: var(--space-3);
+    font-size: var(--text-sm);
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  .affiliation :global(a) {
+    color: var(--color-accent-light);
+  }
+
+  @media (max-width: 60rem) {
+    .who-grid,
+    .agenda {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>("[data-next-event]");
+  if (section) {
+    const now = new Date();
+    const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+      .map((part) => String(part).padStart(2, "0"))
+      .join("-");
+    const candidates = [...section.querySelectorAll<HTMLElement>("[data-candidate]")];
+    const next = candidates.find((candidate) => (candidate.dataset.candidate ?? "") >= today);
+    const chosen = next ?? candidates[candidates.length - 1];
+    candidates.forEach((candidate) => (candidate.hidden = candidate !== chosen));
+    const eyebrow = section.querySelector(".eyebrow");
+    const label = next ? section.dataset.labelUpcoming : section.dataset.labelPast;
+    if (eyebrow && label) eyebrow.textContent = label;
+  }
+</script>

@@ -1,0 +1,112 @@
+---
+import type { Locale } from "../i18n/routes";
+import { useTranslations } from "../i18n/utils";
+import { mapsEmbedUrl } from "../data/place";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+---
+
+<!-- The Google map is only requested after the visitor asks for it: no third-party
+     requests or cookies on page load. -->
+<div class="map" data-map data-src={mapsEmbedUrl(locale)} data-title={t("map.title")}>
+  <div class="preview">
+    <svg class="pin" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">
+      <path
+        d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"
+        fill="var(--color-accent)"
+        stroke="var(--color-primary)"
+        stroke-width="1.2"></path>
+      <circle cx="12" cy="10" r="2.6" fill="#fff"></circle>
+    </svg>
+    <button type="button" class="show">{t("map.show")}</button>
+    <p class="note">{t("map.note")}</p>
+  </div>
+</div>
+
+<style>
+  .map {
+    position: relative;
+    min-height: 22rem;
+    height: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    background: var(--color-bg-alt);
+  }
+
+  /* a drawn street grid stands in for the map until it is loaded */
+  .preview {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: var(--space-3);
+    text-align: center;
+    background:
+      linear-gradient(115deg, transparent 47%, #fff 47% 53%, transparent 53%) 0 0 / 100% 100%,
+      repeating-linear-gradient(0deg, transparent 0 4.4rem, #fff 4.4rem 4.9rem),
+      repeating-linear-gradient(90deg, transparent 0 6.2rem, #fff 6.2rem 6.7rem),
+      var(--color-primary-tint);
+  }
+
+  .pin {
+    filter: drop-shadow(0 4px 6px rgb(27 42 74 / 0.25));
+  }
+
+  .show {
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: #fff;
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius);
+    padding: 0.7rem 1.5rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .show:hover {
+    background: var(--color-primary-soft);
+  }
+
+  .note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    background: rgb(255 255 255 / 0.85);
+    border-radius: 999px;
+    padding: 0.2rem 0.8rem;
+  }
+
+  .map :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-map]").forEach((map) => {
+    map.querySelector("button")?.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.src = map.dataset.src ?? "";
+      frame.title = map.dataset.title ?? "";
+      frame.loading = "lazy";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "no-referrer-when-downgrade";
+      map.replaceChildren(frame);
+    });
+  });
+</script>

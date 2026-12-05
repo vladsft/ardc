@@ -1,0 +1,348 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Card from "../components/Card.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+import Icon from "../components/Icon.astro";
+import { routes, type Locale } from "../i18n/routes";
+import { sectionId } from "../i18n/sections";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const id = (key: string) => sectionId("membership", key, locale);
+
+const benefitIcons = ["people", "column", "globe", "scale"] as const;
+const categoryIcons = ["people", "column"] as const;
+
+const copy = {
+  ro: {
+    title: "Membri",
+    description:
+      "Cum poți deveni membru al Asociației Române de Drept Constituțional: categorii de membri, procedura de aderare și cotizații.",
+    heroTitle: "Locul tău e la masă",
+    heroSubtitle:
+      "O comunitate deschisă profesorilor, cercetătorilor, doctoranzilor și practicienilor care iubesc dreptul constituțional.",
+    benefitsEyebrow: "De ce",
+    benefitsTitle: "Ce îți oferă comunitatea",
+    benefits: [
+      { title: "Oameni care vorbesc aceeași limbă", text: "Profesori, judecători, cercetători și practicieni din toată țara: o comunitate în care ideile tale găsesc interlocutori." },
+      { title: "Un loc la Masa rotundă", text: "Participi la evenimentele asociației, iar temele și panelurile pe care le propui pot ajunge în program." },
+      { title: "O rețea care trece granițele", text: "Prin afilierea la IACL-AIDC te conectezi la comunitatea mondială a constituționaliștilor și la congresele ei, de la București la Bogotá." },
+      { title: "O contribuție reală", text: "Contribui la cercetare, la educația constituțională și la consolidarea statului de drept în România." },
+    ],
+    categoriesEyebrow: "Categorii",
+    categoriesTitle: "Categorii de membri",
+    categories: [
+      { title: "Membri individuali", text: "Cadre didactice universitare, cercetători, doctoranzi și practicieni ai dreptului cu preocupări în domeniul dreptului constituțional." },
+      { title: "Membri instituționali", text: "Facultăți de drept, centre de cercetare și alte instituții academice care doresc să susțină obiectivele asociației." },
+    ],
+    criteria: "Criteriile detaliate de admitere vor fi publicate conform statutului.",
+    joiningEyebrow: "Aderare",
+    joiningTitle: "Cum devii membru",
+    steps: [
+      { title: "Trimiți cererea de aderare", text: "Completezi cererea de aderare și o transmiți asociației. <em>(Formularul va fi publicat în curând.)</em>" },
+      { title: "Consiliul Director analizează cererea", text: "Cererea este analizată potrivit procedurii prevăzute de statut." },
+      { title: "Achiți cotizația anuală", text: "După aprobare, calitatea de membru se dobândește prin plata cotizației." },
+    ],
+    assembly:
+      'Adunarea Generală a asociației se reunește anual, în cadrul Mesei rotunde. Cea mai recentă a avut loc vineri, 25 septembrie 2026, la CEREFREA Villa Noël, în încheierea ediției a XXVII-a. <a href="/noutati/masa-rotunda-2026-raport/">Cum a fost</a>.',
+    feesEyebrow: "Cotizații",
+    feesTitle: "Cotizații anuale",
+    feesHead: ["Categorie", "Cotizație anuală"],
+    fees: ["Membri individuali", "Doctoranzi și tineri cercetători", "Membri instituționali"],
+    feePending: "de stabilit",
+    feesPlaceholder:
+      "Valorile cotizațiilor și datele de plată vor fi publicate după aprobarea lor de către organele asociației.",
+    questionTitle: "Ai întrebări despre aderare?",
+    questionText: "Scrie-ne și îți răspundem cu drag.",
+    questionButton: "Contactează-ne",
+  },
+  en: {
+    title: "Membership",
+    description:
+      "How to become a member of the Romanian Association of Constitutional Law: membership categories, application procedure and fees.",
+    heroTitle: "There's a seat at the table for you",
+    heroSubtitle:
+      "A community open to professors, researchers, doctoral students and practitioners who love constitutional law.",
+    benefitsEyebrow: "Why",
+    benefitsTitle: "What the community offers you",
+    benefits: [
+      { title: "People who speak your language", text: "Professors, judges, researchers and practitioners from across the country: a community where your ideas find interlocutors." },
+      { title: "A seat at the Roundtable", text: "Take part in the association's events. The themes and panels you propose can make it onto the programme." },
+      { title: "A network beyond borders", text: "Through the IACL-AIDC affiliation you connect to the worldwide community of constitutionalists and its congresses, from Bucharest to Bogotá." },
+      { title: "A real contribution", text: "Contribute to research, constitutional education and the strengthening of the rule of law in Romania." },
+    ],
+    categoriesEyebrow: "Categories",
+    categoriesTitle: "Membership categories",
+    categories: [
+      { title: "Individual members", text: "University professors, researchers, doctoral students and legal practitioners with an interest in constitutional law." },
+      { title: "Institutional members", text: "Law faculties, research centres and other academic institutions wishing to support the association's objectives." },
+    ],
+    criteria: "Detailed admission criteria will be published in line with the statute.",
+    joiningEyebrow: "Joining",
+    joiningTitle: "How to join",
+    steps: [
+      { title: "Submit your application", text: "Fill in the membership application and send it to the association. <em>(The form will be published soon.)</em>" },
+      { title: "The Board reviews the application", text: "Applications are reviewed according to the procedure set out in the statute." },
+      { title: "Pay the annual fee", text: "Once approved, membership takes effect upon payment of the annual fee." },
+    ],
+    assembly:
+      'The association\'s General Assembly meets every year during the Annual Roundtable. The most recent one took place on Friday, 25 September 2026, at CEREFREA Villa Noël, at the close of the 27th edition. <a href="/en/news/annual-roundtable-2026-report/">How it went</a>.',
+    feesEyebrow: "Fees",
+    feesTitle: "Annual fees",
+    feesHead: ["Category", "Annual fee"],
+    fees: ["Individual members", "Doctoral students and young researchers", "Institutional members"],
+    feePending: "to be determined",
+    feesPlaceholder:
+      "Fee amounts and payment details will be published once approved by the association's governing bodies.",
+    questionTitle: "Questions about joining?",
+    questionText: "Write to us and we'll be glad to answer.",
+    questionButton: "Get in touch",
+  },
+}[locale];
+---
+
+<BaseLayout locale={locale} routeKey="membership" title={copy.title} description={copy.description}>
+  <Hero size="compact" eyebrow={copy.title} title={copy.heroTitle} subtitle={copy.heroSubtitle} />
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow={copy.benefitsEyebrow} title={copy.benefitsTitle} id={id("benefits")} />
+      <div class="benefits">
+        {
+          copy.benefits.map((benefit, index) => (
+            <div class="box benefit">
+              <span class="chip" aria-hidden="true">
+                <Icon name={benefitIcons[index]} />
+              </span>
+              <h3>{benefit.title}</h3>
+              <p>{benefit.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow={copy.categoriesEyebrow} title={copy.categoriesTitle} id={id("categories")} />
+      <div class="categories">
+        {
+          copy.categories.map((category, index) => (
+            <Card title={category.title} icon={categoryIcons[index]}>
+              <p>{category.text}</p>
+              <p>
+                <em>{copy.criteria}</em>
+              </p>
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow={copy.joiningEyebrow} title={copy.joiningTitle} id={id("joining")} />
+      <ol class="steps grid-3 tri-row">
+        {
+          copy.steps.map((step, index) => (
+            <li class="box">
+              <span class="step-number" aria-hidden="true">
+                {index + 1}
+              </span>
+              <h3>{step.title}</h3>
+              <p set:html={step.text} />
+            </li>
+          ))
+        }
+      </ol>
+      <p class="assembly" set:html={copy.assembly} />
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow={copy.feesEyebrow} title={copy.feesTitle} id={id("fees")} />
+      <div class="fees-grid">
+        <div class="fees-wrap">
+          <table class="fees">
+            <thead>
+              <tr>
+                {copy.feesHead.map((heading) => <th scope="col">{heading}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {
+                copy.fees.map((category) => (
+                  <tr>
+                    <td>{category}</td>
+                    <td>{copy.feePending}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="placeholder-banner">{copy.feesPlaceholder}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container join-cta">
+      <h2>{copy.questionTitle}</h2>
+      <p>{copy.questionText}</p>
+      <ButtonLink href={routes.contact[locale]} variant="solid">{copy.questionButton}</ButtonLink>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .benefits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+  }
+
+  .chip {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 12px;
+    background: var(--color-primary-tint);
+    color: var(--color-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .benefit h3,
+  .steps h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.4rem;
+  }
+
+  .benefit p,
+  .steps p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* the three steps carry the three colours of the flag */
+  .step-number {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    background: var(--tri);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  .steps li:nth-child(3n + 2) .step-number {
+    color: var(--color-primary-dark);
+  }
+
+  .assembly {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    border-left: 3px solid var(--color-accent);
+    padding-left: var(--space-2);
+  }
+
+  .fees-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .fees-wrap {
+    overflow-x: auto;
+  }
+
+  .fees {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .fees th,
+  .fees td {
+    text-align: left;
+    padding: 0.8rem 1.2rem;
+    font-size: var(--text-sm);
+  }
+
+  .fees thead th {
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .fees tbody tr + tr {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .fees td:last-child {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .join-cta {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .join-cta p {
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 70rem) {
+    .benefits {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .fees-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .benefits,
+    .categories {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

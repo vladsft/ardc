@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+import MapBox from "../components/MapBox.astro";
+import type { Locale } from "../i18n/routes";
+import { useTranslations } from "../i18n/utils";
+import { email, facebookUrl, mapsUrl } from "../data/place";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const copy = {
+  ro: {
+    description: "Datele de contact ale Asociației Române de Drept Constituțional.",
+    heroTitle: "Hai să vorbim",
+    heroSubtitle:
+      "Ai o întrebare despre evenimente, o propunere de colaborare sau vrei să devii membru? Ne bucurăm de fiecare mesaj.",
+    eyebrow: "Date de contact",
+    title: "Cum ne găsești",
+    emailNote: "(adresă provizorie, va fi actualizată)",
+    seat: "Sediu",
+    address: ["Facultatea de Drept, Universitatea din București", "Bd. Mihail Kogălniceanu nr. 36-46", "București, România"],
+    facebookTitle: "Facebook și Messenger",
+    facebookLink: "Pagina oficială a asociației",
+    facebookNote: "Aici publicăm anunțurile evenimentelor; ne puteți scrie și prin Messenger.",
+    write: "Scrie-ne",
+    mapEyebrow: "Pe hartă",
+    mapTitle: "Unde ne găsești",
+    mapText:
+      "Sediul asociației este la Facultatea de Drept a Universității din București, pe Bulevardul Mihail Kogălniceanu, aproape de Opera Națională.",
+  },
+  en: {
+    description: "Contact details of the Romanian Association of Constitutional Law.",
+    heroTitle: "Let's talk",
+    heroSubtitle:
+      "A question about events, an idea for collaboration or the wish to become a member? We're glad to hear from you.",
+    eyebrow: "Contact details",
+    title: "How to reach us",
+    emailNote: "(provisional address, to be updated)",
+    seat: "Seat",
+    address: ["Faculty of Law, University of Bucharest", "36-46 Mihail Kogălniceanu Blvd", "Bucharest, Romania"],
+    facebookTitle: "Facebook and Messenger",
+    facebookLink: "The association's official page",
+    facebookNote: "Event announcements are published there; you can also reach us via Messenger.",
+    write: "Write to us",
+    mapEyebrow: "On the map",
+    mapTitle: "Where to find us",
+    mapText:
+      "The association's seat is at the University of Bucharest Faculty of Law, on Mihail Kogălniceanu Boulevard, close to the National Opera.",
+  },
+}[locale];
+---
+
+<BaseLayout locale={locale} routeKey="contact" title="Contact" description={copy.description}>
+  <Hero size="compact" eyebrow="Contact" title={copy.heroTitle} subtitle={copy.heroSubtitle} />
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow={copy.eyebrow} title={copy.title} />
+      <div class="grid-3 tri-row">
+        <div class="box item">
+          <h3>E-mail</h3>
+          <p><a href={`mailto:${email}`}>{email}</a></p>
+          <p class="note">{copy.emailNote}</p>
+        </div>
+        <div class="box item">
+          <h3>{copy.seat}</h3>
+          <p>{copy.address.map((line, index) => <>{index > 0 && <br />}{line}</>)}</p>
+        </div>
+        <div class="box item">
+          <h3>{copy.facebookTitle}</h3>
+          <p><a href={facebookUrl} rel="noopener">{copy.facebookLink}</a></p>
+          <p class="note">{copy.facebookNote}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHeading eyebrow={copy.mapEyebrow} title={copy.mapTitle} />
+      <div class="where">
+        <div class="where-text">
+          <address>{copy.address.map((line, index) => <>{index > 0 && <br />}{line}</>)}</address>
+          <p>{copy.mapText}</p>
+          <div class="actions">
+            <ButtonLink href={mapsUrl} variant="solid">{t("map.open")}</ButtonLink>
+            <ButtonLink href={`mailto:${email}`} variant="outline">{copy.write}</ButtonLink>
+          </div>
+        </div>
+        <MapBox locale={locale} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .item h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.4rem;
+  }
+
+  .note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin-top: 0.25rem;
+  }
+
+  /* address on the left, map on the right */
+  .where {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+
+  .where-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  address {
+    font-style: normal;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: 1.45;
+    color: var(--color-primary);
+  }
+
+  .where-text p {
+    color: var(--color-text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+  }
+
+  @media (max-width: 60rem) {
+    .where {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -22,20 +22,21 @@
   /* Typography */
   --font-display: "Playfair Display Variable", Georgia, "Times New Roman", serif;
   --font-body: "Inter Variable", system-ui, -apple-system, sans-serif;
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.625rem;
-  --text-2xl: clamp(1.85rem, 3.2vw, 2.25rem);
-  --text-3xl: clamp(2.4rem, 5.5vw, 3.6rem);
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.45rem;
+  --text-2xl: clamp(1.7rem, 2.6vw, 2rem);
+  --text-3xl: clamp(2.2rem, 4.4vw, 3.1rem);
 
   /* Layout */
-  --container: 72rem;
-  --container-narrow: 46rem;
+  --container: 80rem;
+  --container-narrow: 50rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
   --space-1: 0.5rem;
   --space-2: 1rem;
-  --space-3: 1.5rem;
+  --space-3: 1.75rem;
   --space-4: 2.5rem;
   --space-5: 4rem;
   --space-6: 6.5rem;
@@ -43,4 +44,8 @@
   --radius-lg: 18px;
   --shadow-card: 0 1px 2px rgb(27 42 74 / 0.06), 0 10px 28px rgb(27 42 74 / 0.07);
   --shadow-card-hover: 0 2px 6px rgb(27 42 74 / 0.08), 0 18px 44px rgb(27 42 74 / 0.12);
+
+  /* hover look of boxed elements; .tri-row overrides these per column */
+  --card-hover-shadow: var(--shadow-card-hover);
+  --card-hover-border: var(--color-border);
 }

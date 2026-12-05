@@ -14,9 +14,11 @@ interface Props {
   description: string;
   /** URL path of this page in the other locale; falls back to the route map */
   alternateUrl?: string;
+  /** picture shown when the page is shared */
+  image?: string;
 }
 
-const { locale, routeKey, title, description, alternateUrl } = Astro.props;
+const { locale, routeKey, title, description, alternateUrl, image } = Astro.props;
 const alternate = alternateUrl ?? routes[routeKey][otherLocale(locale)];
 ---
 
@@ -28,6 +30,7 @@ const alternate = alternateUrl ?? routes[routeKey][otherLocale(locale)];
       title={title}
       description={description}
       alternateUrl={alternate}
+      image={image}
     />
   </head>
   <body>
