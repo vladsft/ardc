@@ -31,11 +31,11 @@ link-uri canonice și `robots.txt` (actualizați și URL-ul din `public/robots.t
 | --- | --- |
 | Texte pagini (RO și EN) | `src/views/*.astro`: fiecare pagină are un singur fișier, cu textele ambelor limbi în obiectul `copy` de la început (`ro: {…}`, `en: {…}`). Fișierele din `src/pages/` doar aleg limba |
 | Evenimente (calendar, „următorul eveniment”, agendă) | `src/data/events.ts` |
-| Secțiunile din meniurile derulante | `src/i18n/sections.ts` |
+| Meniul principal, submeniurile și linkurile din subsol | `src/i18n/sections.ts` |
 | E-mail, Facebook, adresa de pe hartă | `src/data/place.ts` |
 | Noutăți / News | `src/content/news/ro/*.md` și `src/content/news/en/*.md` (imagini în `public/images/`, documente în `public/documents/`) |
 | Etichete de interfață (meniu, butoane) | `src/i18n/ui.ts` |
-| Rute și perechi RO↔EN | `src/i18n/routes.ts` |
+| Rute și perechi RO↔EN | `src/i18n/routes.ts` (o pagină nouă are nevoie de o cheie aici și de câte un fișier în `src/pages/` pentru fiecare limbă) |
 | Culori, fonturi, spațieri | `src/styles/tokens.css` |
 | Logo | `src/components/Logo.astro` + `public/logo.png`, `public/favicon.png`, `public/apple-touch-icon.png` (sursa: `src/assets/brand/logo-source.jpg`) |
 
@@ -55,28 +55,35 @@ Pentru fiecare eveniment se generează și un fișier `.ics` („Adaugă în cal
 3. Frontmatter obligatoriu: `title`, `date` (AAAA-LL-ZZ), `summary`, `translationId`;
    opțional `image` (cale sub `public/`, ex. `/images/afis.jpg`) și `imageAlt`.
 
+## Direcție editorială
+
+Textele și structura urmează documentul „ARDC – Propunere de rescriere și reorganizare
+website” (decembrie 2026), bazat pe statutul asociației: ton instituțional, navigația
+Asociația · Activitate științifică · Membri · Actualitate · Contact, paleta bleumarin
+`#142638`, ivoriu `#F2EDE3`, burgund `#8A343C`, bronz `#B49A6A` și titluri în Source Serif 4.
+Accentele tricolore (bara de progres din antet, marginea colorată a casetelor așezate câte
+trei) au fost păstrate la cererea asociației.
+
+Norme de redactare: „Adunarea generală”, „Consiliul director”, date complete („25 septembrie
+2026”), „ediția a XXVII-a”, „Asociația Internațională de Drept Constituțional (IACL-AIDC)” la
+prima mențiune. Data publicării unei știri nu se confundă cu data evenimentului.
+
 ## Conținut de furnizat de către asociație (checklist)
 
 - [x] **Logo-ul oficial** este folosit pe site (`public/logo.png`, `public/favicon.png`,
       `public/apple-touch-icon.png`). Sursa disponibilă are doar 500×500 px; o versiune
       vectorială sau la rezoluție mai mare ar fi binevenită
-- [ ] **Textul „despre”/istoric** în formularea oficială a asociației. Conținutul actual
-      (misiune, istoric, conducere, știri) este redactat pe baza paginii oficiale de Facebook
-      (facebook.com/profile.php?id=61581451741701), a programului Mesei rotunde 2026 și a
-      surselor publice (ccr.ro, juridice.ro, revistadedreptconstitutional.ro)
-- [ ] **Statutul asociației** (PDF) pentru secțiunea „Statut”
-- [ ] **Procedura de aderare** + formularul de înscriere
-- [ ] **Cotizațiile** pe categorii + date bancare pentru plată
-- [ ] **Adresa de e-mail oficială** (acum: `contact@ardc.ro`, provizorie); adresa sediului
-      este cea de pe pagina de Facebook (Facultatea de Drept, Bd. Mihail Kogălniceanu 36-46)
-- [ ] **Fotografii** la rezoluție mare de la evenimente; cele din `public/images/` sunt
-      preluate de pe pagina de Facebook a asociației (afișe, Bogotá 2026, Masa rotundă 2025).
-      Lipsesc: afișul conferinței din 8 decembrie 2026, fotografii de la Masa rotundă 2026 și
-      de la Conferința de Filosofie a Dreptului (știrile respective nu au încă imagine)
-- [ ] **Lista edițiilor anterioare** ale Mesei rotunde anuale
-- [ ] **Domeniul web** (ex. `ardc.ro`) pentru `astro.config.mjs` și `robots.txt`
-- [ ] **Afilierea** conf. univ. dr. Cătălin Andruș (singurul membru al Consiliului Director
-      fără instituție afișată)
+- [ ] **Statutul asociației** (PDF, versiunea din 17 aprilie 2026, fără anexele cu date
+      personale) pentru secțiunea „Statut și reglementare” și linkurile „Consultă Statutul”
+- [ ] **Lista membrilor asociați și a membrilor de onoare** (nume, titlu științific,
+      afiliere), cu acordul fiecărui membru, pentru pagina „Membrii actuali”
+- [ ] **Arhiva edițiilor anterioare** ale Mesei rotunde anuale (teme, date, programe)
+- [ ] **Fotografii autentice** de la evenimente, la rezoluție mare, inclusiv una pentru
+      primul ecran. Lipsesc și: afișul conferinței din 8 decembrie 2026, fotografii de la
+      Masa rotundă 2026 și de la Conferința de Filosofie a Dreptului
+- [ ] **Adresa de e-mail oficială**: de confirmat că `contact@ardc.ro` funcționează
+- [ ] **Domeniul web** (ex. `ardc.ro`) pentru `astro.config.mjs` și `robots.txt`; după
+      aceea se poate cere IACL înlocuirea legăturii către pagina de Facebook cu adresa site-ului
 
 ## Structură
 

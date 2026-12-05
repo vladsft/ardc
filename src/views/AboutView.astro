@@ -3,12 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import PersonCard from "../components/PersonCard.astro";
-import Card from "../components/Card.astro";
-import Icon from "../components/Icon.astro";
-import MembershipCTA from "../components/MembershipCTA.astro";
-import type { Locale } from "../i18n/routes";
+import { routes, type Locale } from "../i18n/routes";
 import { sectionId } from "../i18n/sections";
-import { facebookUrl } from "../data/place";
 
 interface Props {
   locale: Locale;
@@ -17,294 +13,195 @@ interface Props {
 const { locale } = Astro.props;
 const id = (key: string) => sectionId("about", key, locale);
 
-const icons = ["column", "people", "handshake", "book", "globe"] as const;
-
 const copy = {
   ro: {
-    title: "Despre asociație",
-    description: "Misiunea, istoricul și conducerea Asociației Române de Drept Constituțional (ARDC).",
-    heroEyebrow: "Despre noi",
-    heroSubtitle: "Misiunea, povestea și oamenii Asociației Române de Drept Constituțional.",
-    missionEyebrow: "Misiune",
-    missionTitle: "Misiunea noastră",
-    missionLead:
-      "Promovăm studiul și cercetarea dreptului constituțional și cultivăm dialogul academic între generații, între discipline și între țări. Credem că o cultură constituțională vie este temelia statului de drept, iar cooperarea academică, susținerea cercetării și parteneriatele instituționale din spațiul constituțional european sunt drumul către ea.",
-    missionIntro: "Pentru aceasta:",
-    objectives: [
-      "organizăm conferințe, mese rotunde și seminarii dedicate marilor teme ale dreptului constituțional;",
-      "sprijinim cercetarea și formarea tinerilor constituționaliști, doctoranzi și cercetători aflați la început de drum;",
-      "dezvoltăm cooperarea academică cu universități și instituții din țară și din străinătate, de la Facultatea de Drept a Universității din București și CEREFREA Villa Noël până la Universitatea de Stat din Moldova;",
-      "promovăm publicațiile de specialitate, în primul rând Revista de Drept Constituțional, și semnalăm jurisprudența Curții Constituționale și dezbaterile din comunitatea internațională a constituționaliștilor;",
-      "reprezentăm comunitatea constituționaliștilor români în Asociația Internațională de Drept Constituțional (IACL-AIDC) și participăm la manifestările organizate de aceasta, un angajament asumat prin însuși statutul asociației.",
+    title: "Despre Asociație",
+    description:
+      "Scopul, obiectivele, organizarea și conducerea Asociației Române de Drept Constituțional (ARDC).",
+    heroEyebrow: "Asociația",
+    introTitle: "Asociație științifică dedicată studiului dreptului constituțional",
+    intro: [
+      "Asociația Română de Drept Constituțional (ARDC) este o persoană juridică de drept privat, fără scop lucrativ și cu caracter apolitic, constituită potrivit Ordonanței Guvernului nr. 26/2000 cu privire la asociații și fundații.",
+      "Asociația are drept scop promovarea, dezvoltarea și aprofundarea studiului dreptului constituțional, precum și inițierea unor activități științifice, educaționale și civice consacrate cunoașterii, analizei critice și perfecționării sistemului politic și constituțional al României.",
     ],
-    historyEyebrow: "Istoric",
-    historyTitle: "O tradiție a dezbaterii constituționale",
-    history: [
-      {
-        meta: "27 de ediții",
-        title: "Masa rotundă anuală",
-        text: "Comunitatea constituționaliștilor români s-a închegat de-a lungul anilor în jurul <strong>Mesei rotunde anuale de drept constituțional</strong>. Ediția a XXVI-a (10 octombrie 2025) a fost dedicată temei „Securitatea și Constituția”, iar ediția a XXVII-a (25 septembrie 2026) temei „Democrație și demagogie”. Ambele au avut loc la CEREFREA Villa Noël, împreună cu Centrul de Drept Constituțional și Instituții Politice (CDCIP) al Facultății de Drept a Universității din București.",
-      },
-      {
-        meta: "Bogotá · Lugano · Chișinău",
-        title: "Pe scena internațională",
-        text: "Ca asociație națională afiliată IACL-AIDC, ARDC a reprezentat România la cel de-al XII-lea Congres Mondial de Drept Constituțional (Bogotá, iulie 2026) și la World Constitution Day (Lugano, august 2026). Peste Prut este partener al conferințelor de drept constituțional organizate de Universitatea de Stat din Moldova, cu care are un protocol de colaborare din 2023.",
-      },
-      {
-        meta: "Toamna 2026",
-        title: "Parteneriate noi",
-        text: "În octombrie 2026 asociația a fost prezentă la Conferința Națională de Filosofie a Dreptului, la aniversarea de 35 de ani a ARFD. La 8 decembrie 2026 organizează, împreună cu Institutul de Cercetări Juridice al Academiei Române și CDCIP, conferința „35 de ani de la adoptarea Constituției României”, la care este prevăzută semnarea unui acord de colaborare științifică între cele trei instituții.",
-      },
+    missionTitle: "Misiune și obiective",
+    missionSub: "O perspectivă academică asupra ordinii constituționale",
+    mission: [
+      "Dreptul constituțional cuprinde fundamentele ordinii juridice și politice: principiile democrației și ale statului de drept, drepturile și libertățile fundamentale, organizarea și funcționarea autorităților publice, justiția constituțională, precum și raporturile dintre ordinea constituțională națională, dreptul Uniunii Europene și dreptul internațional.",
+      "În acest cadru, asociația urmărește aprofundarea cercetării juridice și dezvoltarea dialogului de specialitate, atât în plan național, cât și internațional.",
+      "Obiectivele sale includ organizarea de conferințe și reuniuni științifice, elaborarea de studii și puncte de vedere asupra problemelor constituționale, promovarea publicațiilor de specialitate și participarea la proiecte dedicate culturii constituționale și educației civice.",
+      "Un loc distinct îl ocupă cooperarea cu instituțiile universitare, asociațiile de profil și organismele academice internaționale.",
+      "ARDC este membră a Asociației Internaționale de Drept Constituțional (IACL-AIDC), în calitate de asociație națională a României.",
     ],
-    historyNote: `Asociația își face cunoscută activitatea prin <a href="${facebookUrl}" rel="noopener">pagina oficială de Facebook</a>, unde publică anunțurile și rapoartele evenimentelor și semnalează apelurile la contribuții, jurisprudența Curții Constituționale și dezbaterile din rețeaua IACL.`,
-    historyPlaceholder:
-      "Istoricul complet al celor 27 de ediții ale Mesei rotunde va fi adăugat pe baza arhivei asociației.",
-    leadershipEyebrow: "Conducere",
-    leadershipTitle: "Conducerea asociației",
-    boardTitle: "Consiliul Director",
+    affiliationLink: "Afiliere internațională",
+    traditionTitle: "Tradiție și continuitate",
+    traditionSub: "Masa rotundă anuală de drept constituțional",
+    tradition: [
+      "Ajunsă în anul 2026 la cea de-a XXVII-a ediție, Masa rotundă anuală constituie un reper al dezbaterii academice în domeniul dreptului constituțional.",
+      "Reuniunea aduce în discuție teme relevante pentru evoluția ordinii constituționale, prin contribuții doctrinare, analize jurisprudențiale și perspective comparative.",
+      "Printre temele recente figurează „Securitatea și Constituția. Dimensiuni juridice naționale, europene și internaționale” (2025) și „Democrație și demagogie. Provocări contemporane ale constituționalismului” (2026).",
+    ],
+    archiveLink: "Arhiva edițiilor",
+    orgTitle: "Organizare și conducere",
+    org: [
+      "Potrivit statutului, organele asociației sunt Adunarea generală, Consiliul director și cenzorul sau, după caz, Comisia de cenzori.",
+      "Adunarea generală, alcătuită din membrii fondatori și membrii asociați, este organul de conducere al asociației. Aceasta stabilește strategia și obiectivele generale, aprobă bugetul și exercită celelalte atribuții prevăzute de lege și de statut.",
+      "Consiliul director este organul de administrare care asigură punerea în executare a hotărârilor Adunării generale.",
+    ],
+    boardTitle: "Consiliul director",
     board: [
-      { title: "Prof. univ. dr.", name: "Marieta Safta", role: "Președinte al Consiliului Director", affiliation: "Universitatea Titu Maiorescu din București, Facultatea de Drept" },
-      { title: "Prof. univ. dr.", name: "Dan Claudiu Dănișor", role: "Vicepreședinte", affiliation: "Universitatea din Craiova, Facultatea de Drept" },
+      { title: "Prof. univ. dr.", name: "Marieta Safta", role: "Președinte" },
+      { title: "Prof. univ. dr.", name: "Dan Claudiu Dănișor", role: "Vicepreședinte" },
       { title: "Conf. univ. dr.", name: "Cătălin Andruș", role: "Vicepreședinte" },
-      { title: "Asist. univ. dr.", name: "Flavius-Alexandru Boar", role: "Secretar", affiliation: "Universitatea din București, Facultatea de Drept · notar public" },
-      { title: "Av. drd.", name: "Alexandru Bajdechi", role: "Secretar", affiliation: "Avocat, doctorand" },
+      { title: "Asist. univ. dr.", name: "Flavius-Alexandru Boar", role: "Secretar" },
+      { title: "Drd.", name: "Alexandru Bajdechi", role: "Secretar" },
     ],
-    honoraryTitle: "Membri de onoare",
+    honoraryTitle: "Președinți de onoare",
     honorary: [
-      { title: "Prof. univ. dr.", name: "Elena-Simina Tănăsescu", role: "Membru fondator · Președinte de onoare", affiliation: "Președinta Curții Constituționale a României · Universitatea din București, Facultatea de Drept" },
-      { title: "Prof. univ. dr.", name: "Mihai Bădescu", role: "Membru de onoare", affiliation: "Academia de Studii Economice din București, Facultatea de Drept · Președinte al Asociației Române de Filosofie a Dreptului" },
+      { title: "Prof. univ. dr.", name: "Elena-Simina Tănăsescu", role: "Președinte de onoare" },
+      { title: "Prof. univ. dr.", name: "Mihai Bădescu", role: "Președinte de onoare" },
     ],
-    statuteEyebrow: "Statut",
-    statuteTitle: "Statutul asociației",
-    statuteText:
-      "Statutul Asociației Române de Drept Constituțional stabilește scopul, obiectivele, categoriile de membri și organele de conducere ale asociației, inclusiv angajamentul de cooperare cu Asociația Internațională de Drept Constituțional. Adunarea Generală se reunește anual, în cadrul Mesei rotunde. Sediul asociației se află la Facultatea de Drept a Universității din București (Bd. Mihail Kogălniceanu nr. 36-46).",
-    statutePlaceholder: "Documentul va fi disponibil în curând.",
-    ctaTitle: "Vino alături de noi",
-    ctaText: "Dezbaterile și proiectele asociației trăiesc prin membrii ei. Te așteptăm printre noi.",
+    statuteTitle: "Statut și reglementare",
+    statute:
+      "Organizarea și funcționarea Asociației Române de Drept Constituțional sunt reglementate prin statutul adoptat de Adunarea generală la 17 aprilie 2026, în conformitate cu dispozițiile legale aplicabile asociațiilor și fundațiilor.",
+    statutePending: "Textul statutului va fi publicat aici.",
   },
   en: {
-    title: "About the association",
-    description: "The mission, history and leadership of the Romanian Association of Constitutional Law (ARDC).",
-    heroEyebrow: "About us",
-    heroSubtitle: "The mission, story and people of the Romanian Association of Constitutional Law.",
-    missionEyebrow: "Mission",
-    missionTitle: "Our mission",
-    missionLead:
-      "We promote the study and research of constitutional law and cultivate academic dialogue between generations, disciplines and countries. We believe a living constitutional culture is the foundation of the rule of law, and that academic cooperation, support for research and institutional partnerships across the European constitutional space are the way to build it.",
-    missionIntro: "To that end, we:",
-    objectives: [
-      "organise conferences, roundtables and seminars dedicated to the great themes of constitutional law;",
-      "support research and the training of young constitutionalists, doctoral students and early-career researchers;",
-      "develop academic cooperation with universities and institutions in Romania and abroad, from the University of Bucharest Faculty of Law and CEREFREA Villa Noël to Moldova State University;",
-      "promote scholarly publications, first of all the Constitutional Law Review, and relay the case law of the Constitutional Court and the debates of the international constitutional community;",
-      "represent the Romanian community of constitutionalists in the International Association of Constitutional Law (IACL-AIDC) and take part in its events, a commitment written into the association's own statute.",
+    title: "About the Association",
+    description:
+      "The purpose, objectives, organisation and leadership of the Romanian Association of Constitutional Law (ARDC).",
+    heroEyebrow: "The Association",
+    introTitle: "A scientific association devoted to the study of constitutional law",
+    intro: [
+      "The Romanian Association of Constitutional Law (ARDC) is a private-law legal person, non-profit and non-political, established under Government Ordinance no. 26/2000 on associations and foundations.",
+      "The association's purpose is to promote, develop and deepen the study of constitutional law, and to initiate scientific, educational and civic activities devoted to the knowledge, critical analysis and improvement of Romania's political and constitutional system.",
     ],
-    historyEyebrow: "History",
-    historyTitle: "A tradition of constitutional debate",
-    history: [
-      {
-        meta: "27 editions",
-        title: "The Annual Roundtable",
-        text: "The community of Romanian constitutionalists has grown over the years around the <strong>Annual Roundtable of constitutional law</strong>. The 26th edition (10 October 2025) was devoted to \"Security and the Constitution\", and the 27th (25 September 2026) to \"Democracy and Demagoguery\". Both were held at CEREFREA Villa Noël together with the Centre for Constitutional Law and Political Institutions (CDCIP) of the University of Bucharest Faculty of Law.",
-      },
-      {
-        meta: "Bogotá · Lugano · Chișinău",
-        title: "On the international stage",
-        text: "As the national association affiliated with the IACL-AIDC, the ARDC represented Romania at the 12th World Congress of Constitutional Law (Bogotá, July 2026) and at World Constitution Day (Lugano, August 2026). Across the Prut it partners the constitutional law conferences organised by Moldova State University, with which it has had a cooperation protocol since 2023.",
-      },
-      {
-        meta: "Autumn 2026",
-        title: "New partnerships",
-        text: "In October 2026 the association took part in the National Conference on the Philosophy of Law, on the 35th anniversary of the ARFD. On 8 December 2026 it organises, with the Legal Research Institute of the Romanian Academy and the CDCIP, the conference \"35 Years since the Adoption of the Constitution of Romania\", where a scientific cooperation agreement between the three institutions is due to be signed.",
-      },
+    missionTitle: "Mission and objectives",
+    missionSub: "An academic perspective on the constitutional order",
+    mission: [
+      "Constitutional law comprises the foundations of the legal and political order: the principles of democracy and the rule of law, fundamental rights and freedoms, the organisation and functioning of public authorities, constitutional justice, and the relations between the national constitutional order, European Union law and international law.",
+      "Within this framework, the association seeks to deepen legal research and to develop specialist dialogue, both nationally and internationally.",
+      "Its objectives include organising conferences and scientific meetings, drafting studies and opinions on constitutional issues, promoting specialist publications and taking part in projects devoted to constitutional culture and civic education.",
+      "Cooperation with universities, kindred associations and international academic bodies holds a distinct place.",
+      "The ARDC is a member of the International Association of Constitutional Law (IACL-AIDC), as the national association of Romania.",
     ],
-    historyNote: `The association shares its activity on its <a href="${facebookUrl}" rel="noopener">official Facebook page</a>, where it publishes event announcements and reports and relays calls for papers, Constitutional Court case law and debates from the IACL network.`,
-    historyPlaceholder:
-      "The full history of the 27 Roundtable editions will be added from the association's archive.",
-    leadershipEyebrow: "Leadership",
-    leadershipTitle: "The association's leadership",
-    boardTitle: "The Board of Directors",
+    affiliationLink: "International affiliation",
+    traditionTitle: "Tradition and continuity",
+    traditionSub: "The Annual Roundtable of constitutional law",
+    tradition: [
+      "Having reached its 27th edition in 2026, the Annual Roundtable is a landmark of academic debate in the field of constitutional law.",
+      "The meeting brings up themes relevant to the evolution of the constitutional order, through scholarly contributions, analyses of case law and comparative perspectives.",
+      "Recent themes include \"Security and the Constitution: National, European and International Legal Dimensions\" (2025) and \"Democracy and Demagoguery: Contemporary Challenges to Constitutionalism\" (2026).",
+    ],
+    archiveLink: "Archive of editions",
+    orgTitle: "Organisation and leadership",
+    org: [
+      "Under the statute, the bodies of the association are the General Assembly, the Board of Directors and the auditor or, as the case may be, the Board of Auditors.",
+      "The General Assembly, made up of the founding members and the associate members, is the governing body of the association. It sets the general strategy and objectives, approves the budget and exercises the other powers provided by law and by the statute.",
+      "The Board of Directors is the administrative body that carries out the decisions of the General Assembly.",
+    ],
+    boardTitle: "Board of Directors",
     board: [
-      { title: "Prof.", name: "Marieta Safta", role: "President of the Board of Directors", affiliation: "Titu Maiorescu University of Bucharest, Faculty of Law" },
-      { title: "Prof.", name: "Dan Claudiu Dănișor", role: "Vice-President", affiliation: "University of Craiova, Faculty of Law" },
+      { title: "Prof.", name: "Marieta Safta", role: "President" },
+      { title: "Prof.", name: "Dan Claudiu Dănișor", role: "Vice-President" },
       { title: "Assoc. Prof.", name: "Cătălin Andruș", role: "Vice-President" },
-      { title: "Dr.", name: "Flavius-Alexandru Boar", role: "Secretary", affiliation: "University of Bucharest, Faculty of Law · notary public" },
-      { name: "Alexandru Bajdechi", role: "Secretary", affiliation: "Attorney, doctoral candidate" },
+      { title: "Dr.", name: "Flavius-Alexandru Boar", role: "Secretary" },
+      { title: "PhD candidate", name: "Alexandru Bajdechi", role: "Secretary" },
     ],
-    honoraryTitle: "Honorary members",
+    honoraryTitle: "Honorary presidents",
     honorary: [
-      { title: "Prof.", name: "Elena-Simina Tănăsescu", role: "Founding member · Honorary president", affiliation: "President of the Constitutional Court of Romania · University of Bucharest, Faculty of Law" },
-      { title: "Prof.", name: "Mihai Bădescu", role: "Honorary member", affiliation: "Bucharest University of Economic Studies, Faculty of Law · President of the Romanian Association for the Philosophy of Law" },
+      { title: "Prof.", name: "Elena-Simina Tănăsescu", role: "Honorary president" },
+      { title: "Prof.", name: "Mihai Bădescu", role: "Honorary president" },
     ],
-    statuteEyebrow: "Statute",
-    statuteTitle: "The association's statute",
-    statuteText:
-      "The statute of the Romanian Association of Constitutional Law sets out the purpose, objectives, membership categories and governing bodies of the association, including its commitment to cooperation with the International Association of Constitutional Law. The General Assembly meets every year during the Annual Roundtable. The association is seated at the University of Bucharest Faculty of Law (36-46 Mihail Kogălniceanu Blvd).",
-    statutePlaceholder: "The document will be available soon.",
-    ctaTitle: "Come join us",
-    ctaText: "The association's debates and projects live through its members. We'd be glad to have you.",
+    statuteTitle: "Statute and regulation",
+    statute:
+      "The organisation and functioning of the Romanian Association of Constitutional Law are governed by the statute adopted by the General Assembly on 17 April 2026, in accordance with the legal provisions applicable to associations and foundations.",
+    statutePending: "The text of the statute will be published here.",
   },
 }[locale];
-
-type Person = { title?: string; name: string; role: string; affiliation?: string };
-const board: Person[] = copy.board;
-const honorary: Person[] = copy.honorary;
 ---
 
 <BaseLayout locale={locale} routeKey="about" title={copy.title} description={copy.description}>
-  <Hero size="compact" eyebrow={copy.heroEyebrow} title={copy.title} subtitle={copy.heroSubtitle} />
+  <Hero size="compact" eyebrow={copy.heroEyebrow} title={copy.title} />
 
   <section class="section">
-    <div class="container">
-      <SectionHeading eyebrow={copy.missionEyebrow} title={copy.missionTitle} id={id("mission")} />
-      <p class="mission-lead">{copy.missionLead}</p>
-      <p class="mission-intro">{copy.missionIntro}</p>
-      <ul class="objectives">
-        {
-          copy.objectives.map((objective, index) => (
-            <li class="box">
-              <span class="chip" aria-hidden="true">
-                <Icon name={icons[index]} size={22} />
-              </span>
-              <p>{objective}</p>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="container split">
+      <SectionHeading title={copy.introTitle} />
+      <div class="text">
+        <p class="lead">{copy.intro[0]}</p>
+        <p>{copy.intro[1]}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container split">
+      <SectionHeading title={copy.missionTitle} id={id("mission")} />
+      <div class="text">
+        <h3 class="subheading">{copy.missionSub}</h3>
+        {copy.mission.map((paragraph) => <p>{paragraph}</p>)}
+        <p><a class="more-link" href={routes.affiliation[locale]}>{copy.affiliationLink}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <SectionHeading title={copy.traditionTitle} id={id("tradition")} />
+      <div class="text">
+        <h3 class="subheading">{copy.traditionSub}</h3>
+        {copy.tradition.map((paragraph) => <p>{paragraph}</p>)}
+        <p><a class="more-link" href={routes.archive[locale]}>{copy.archiveLink}</a></p>
+      </div>
     </div>
   </section>
 
   <section class="section section-alt">
     <div class="container">
-      <SectionHeading eyebrow={copy.historyEyebrow} title={copy.historyTitle} id={id("history")} />
-      <div class="grid-3 tri-row">
-        {
-          copy.history.map((item) => (
-            <Card title={item.title} meta={item.meta}>
-              <p set:html={item.text} />
-            </Card>
-          ))
-        }
+      <div class="split">
+        <SectionHeading title={copy.orgTitle} id={id("organisation")} />
+        <div class="text">
+          {copy.org.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
       </div>
-      <div class="history-foot">
-        <p set:html={copy.historyNote} />
-        <p class="placeholder-banner">{copy.historyPlaceholder}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <SectionHeading eyebrow={copy.leadershipEyebrow} title={copy.leadershipTitle} id={id("leadership")} />
 
       <h3 class="group-title">{copy.boardTitle}</h3>
       <div class="people-grid">
-        {board.map((person) => <PersonCard locale={locale} {...person} />)}
+        {copy.board.map((person) => <PersonCard locale={locale} {...person} />)}
       </div>
 
       <h3 class="group-title">{copy.honoraryTitle}</h3>
       <div class="people-grid">
-        {honorary.map((person) => <PersonCard locale={locale} {...person} />)}
+        {copy.honorary.map((person) => <PersonCard locale={locale} {...person} />)}
       </div>
     </div>
   </section>
 
-  <section class="section section-alt">
-    <div class="container">
-      <SectionHeading eyebrow={copy.statuteEyebrow} title={copy.statuteTitle} id={id("statute")} />
-      <div class="statute">
-        <p>{copy.statuteText}</p>
-        <p class="placeholder-banner">{copy.statutePlaceholder}</p>
+  <section class="section">
+    <div class="container split">
+      <SectionHeading title={copy.statuteTitle} id={id("statute")} />
+      <div class="text">
+        <p>{copy.statute}</p>
+        <p class="placeholder-banner">{copy.statutePending}</p>
       </div>
     </div>
   </section>
-
-  <MembershipCTA locale={locale} title={copy.ctaTitle} text={copy.ctaText} />
 </BaseLayout>
 
 <style>
-  /* the mission statement runs the full width of the page */
-  .mission-lead {
-    font-family: var(--font-display);
-    font-size: clamp(1.2rem, 1.9vw, 1.55rem);
-    line-height: 1.5;
-    color: var(--color-primary);
-    text-wrap: pretty;
-  }
-
-  .mission-intro {
-    margin-top: var(--space-3);
-    margin-bottom: var(--space-2);
-    font-weight: 600;
-    color: var(--color-text-muted);
-  }
-
-  .objectives {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: var(--space-2);
-  }
-
-  .objectives li {
-    padding: var(--space-2);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
-  .chip {
-    display: inline-grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 10px;
-    background: var(--color-primary-tint);
-    color: var(--color-primary);
-    margin-bottom: 0.7rem;
-  }
-
-  .history-foot {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: var(--space-3);
-    align-items: center;
-    margin-top: var(--space-3);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
   .group-title {
-    font-size: var(--text-lg);
-    color: var(--color-text-muted);
     font-family: var(--font-body);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    margin-bottom: var(--space-2);
-  }
-
-  .people-grid + .group-title {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--color-primary);
     margin-top: var(--space-4);
+    margin-bottom: var(--space-2);
   }
 
   .people-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-2);
-  }
-
-  .statute {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: var(--space-3);
-    align-items: center;
-  }
-
-  @media (max-width: 75rem) {
-    .objectives {
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    }
   }
 
   @media (max-width: 70rem) {
@@ -315,13 +212,6 @@ const honorary: Person[] = copy.honorary;
 
   @media (max-width: 44rem) {
     .people-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 60rem) {
-    .history-foot,
-    .statute {
       grid-template-columns: 1fr;
     }
   }

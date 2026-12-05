@@ -1,40 +1,75 @@
-import type { Locale, RouteKey } from "./routes";
+import { routes, type Locale, type RouteKey } from "./routes";
+
+type Localized = Record<Locale, string>;
 
 /**
- * In-page sections of each page. One list feeds both the dropdowns in the
- * header and the `id` attributes of the section headings, so they cannot drift.
+ * Anchors of the in-page sections that other pages link to. The same list feeds
+ * the `id` attributes of the headings, so links and headings cannot drift.
  */
-interface Section {
-  key: string;
-  id: Record<Locale, string>;
-  label: Record<Locale, string>;
-}
-
-export const sections: Partial<Record<RouteKey, Section[]>> = {
-  about: [
-    { key: "mission", id: { ro: "misiune", en: "mission" }, label: { ro: "Misiune", en: "Mission" } },
-    { key: "history", id: { ro: "istoric", en: "history" }, label: { ro: "Istoric", en: "History" } },
-    { key: "leadership", id: { ro: "conducere", en: "leadership" }, label: { ro: "Conducere", en: "Leadership" } },
-    { key: "statute", id: { ro: "statut", en: "statute" }, label: { ro: "Statut", en: "Statute" } },
-  ],
-  activity: [
-    { key: "calendar", id: { ro: "calendar", en: "calendar" }, label: { ro: "Calendarul evenimentelor", en: "Events calendar" } },
-    { key: "roundtable", id: { ro: "masa-rotunda", en: "roundtable" }, label: { ro: "Masa rotundă anuală", en: "Annual Roundtable" } },
-    { key: "international", id: { ro: "international", en: "international" }, label: { ro: "Prezența internațională", en: "International presence" } },
-    { key: "partnerships", id: { ro: "parteneriate", en: "partnerships" }, label: { ro: "Parteneriate", en: "Partnerships" } },
-    { key: "publications", id: { ro: "publicatii", en: "publications" }, label: { ro: "Publicații", en: "Publications" } },
-  ],
-  membership: [
-    { key: "benefits", id: { ro: "beneficii", en: "benefits" }, label: { ro: "Ce îți oferă", en: "What you get" } },
-    { key: "categories", id: { ro: "categorii", en: "categories" }, label: { ro: "Categorii de membri", en: "Membership categories" } },
-    { key: "joining", id: { ro: "aderare", en: "joining" }, label: { ro: "Cum devii membru", en: "How to join" } },
-    { key: "fees", id: { ro: "cotizatii", en: "fees" }, label: { ro: "Cotizații", en: "Fees" } },
-  ],
+const sectionIds: Partial<Record<RouteKey, Record<string, Localized>>> = {
+  about: {
+    mission: { ro: "misiune", en: "mission" },
+    tradition: { ro: "traditie", en: "tradition" },
+    organisation: { ro: "organizare", en: "organisation" },
+    statute: { ro: "statut", en: "statute" },
+  },
+  activity: {
+    events: { ro: "manifestari", en: "events" },
+    calendar: { ro: "calendar", en: "calendar" },
+    international: { ro: "cooperare-internationala", en: "international-cooperation" },
+    partnerships: { ro: "parteneriate", en: "partnerships" },
+    publications: { ro: "publicatii", en: "publications" },
+  },
 };
 
 /** The `id` of a section, e.g. sectionId("about", "mission", "ro") -> "misiune" */
 export function sectionId(route: RouteKey, key: string, locale: Locale): string {
-  const found = sections[route]?.find((section) => section.key === key);
+  const found = sectionIds[route]?.[key];
   if (!found) throw new Error(`Unknown section ${route}/${key}`);
-  return found.id[locale];
+  return found[locale];
 }
+
+/** Link to a section of a page, e.g. sectionHref("about", "statute", "ro") -> "/despre/#statut" */
+export const sectionHref = (route: RouteKey, key: string, locale: Locale) =>
+  `${routes[route][locale]}#${sectionId(route, key, locale)}`;
+
+interface MenuItem {
+  key: RouteKey;
+  label: Localized;
+  /** entries of the dropdown; `section` points at a part of the page named by `route` */
+  items?: { route: RouteKey; section?: string; label: Localized }[];
+}
+
+/** The main menu, in the order proposed by the association. */
+export const menu: MenuItem[] = [
+  {
+    key: "about",
+    label: { ro: "Asociația", en: "The Association" },
+    items: [
+      { route: "about", label: { ro: "Despre asociație", en: "About the association" } },
+      { route: "about", section: "organisation", label: { ro: "Organizare și conducere", en: "Organisation and leadership" } },
+      { route: "about", section: "statute", label: { ro: "Statut", en: "Statute" } },
+      { route: "affiliation", label: { ro: "Afiliere internațională", en: "International affiliation" } },
+      { route: "partners", label: { ro: "Parteneriate", en: "Partnerships" } },
+    ],
+  },
+  { key: "activity", label: { ro: "Activitate științifică", en: "Scientific activity" } },
+  {
+    key: "membership",
+    label: { ro: "Membri", en: "Members" },
+    items: [
+      { route: "members", label: { ro: "Membrii actuali", en: "Current members" } },
+      { route: "joining", label: { ro: "Cum devii membru", en: "How to become a member" } },
+    ],
+  },
+  { key: "news", label: { ro: "Actualitate", en: "News" } },
+  { key: "contact", label: { ro: "Contact", en: "Contact" } },
+];
+
+/** Links of the footer. */
+export const footerLinks = (locale: Locale) => [
+  { label: { ro: "Statut", en: "Statute" }[locale], href: sectionHref("about", "statute", locale) },
+  { label: { ro: "Publicații", en: "Publications" }[locale], href: sectionHref("activity", "publications", locale) },
+  { label: { ro: "Arhivă", en: "Archive" }[locale], href: routes.archive[locale] },
+  { label: { ro: "Date de contact", en: "Contact details" }[locale], href: routes.contact[locale] },
+];

@@ -1,6 +1,7 @@
 ---
-import { routes, type Locale, type RouteKey } from "../i18n/routes";
+import type { Locale } from "../i18n/routes";
 import { useTranslations } from "../i18n/utils";
+import { footerLinks } from "../i18n/sections";
 import Logo from "./Logo.astro";
 import TricolorBar from "./TricolorBar.astro";
 import { email, facebookUrl } from "../data/place";
@@ -11,15 +12,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-
-const navItems: { key: RouteKey; label: string }[] = [
-  { key: "about", label: t("nav.about") },
-  { key: "activity", label: t("nav.activity") },
-  { key: "membership", label: t("nav.membership") },
-  { key: "news", label: t("nav.news") },
-  { key: "contact", label: t("nav.contact") },
-];
-
 const year = new Date().getFullYear();
 ---
 
@@ -28,6 +20,8 @@ const year = new Date().getFullYear();
   <div class="container grid">
     <div class="identity">
       <Logo locale={locale} variant="dark" />
+      <p class="motto">{t("footer.motto")}</p>
+      <p class="place">{t("footer.place")}</p>
       <p class="affiliation">
         <a href="https://www.iacl-aidc.org/" rel="noopener">{t("footer.affiliationLong")}</a>
       </p>
@@ -37,9 +31,9 @@ const year = new Date().getFullYear();
       <h2>{t("footer.navTitle")}</h2>
       <ul>
         {
-          navItems.map(({ key, label }) => (
+          footerLinks(locale).map(({ label, href }) => (
             <li>
-              <a href={routes[key][locale]}>{label}</a>
+              <a href={href}>{label}</a>
             </li>
           ))
         }
@@ -50,7 +44,7 @@ const year = new Date().getFullYear();
       <h2>{t("footer.contactTitle")}</h2>
       <ul>
         <li><a href={`mailto:${email}`}>{email}</a></li>
-        <li>Bd. Mihail Kogălniceanu nr. 36-46, București</li>
+        <li>{t("footer.address")}</li>
         <li><a href={facebookUrl} rel="noopener">Facebook</a></li>
       </ul>
     </div>
@@ -78,10 +72,17 @@ const year = new Date().getFullYear();
   .identity {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
-    max-width: 24rem;
+    gap: 0.6rem;
+    max-width: 26rem;
   }
 
+  .motto {
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+    color: var(--color-accent-light);
+  }
+
+  .place,
   .affiliation {
     font-size: var(--text-sm);
     color: var(--color-text-muted-on-dark);

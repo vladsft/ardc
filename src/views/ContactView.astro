@@ -17,66 +17,58 @@ const t = useTranslations(locale);
 
 const copy = {
   ro: {
-    description: "Datele de contact ale Asociației Române de Drept Constituțional.",
-    heroTitle: "Hai să vorbim",
-    heroSubtitle:
-      "Ai o întrebare despre evenimente, o propunere de colaborare sau vrei să devii membru? Ne bucurăm de fiecare mesaj.",
-    eyebrow: "Date de contact",
-    title: "Cum ne găsești",
-    emailNote: "(adresă provizorie, va fi actualizată)",
-    seat: "Sediu",
-    address: ["Facultatea de Drept, Universitatea din București", "Bd. Mihail Kogălniceanu nr. 36-46", "București, România"],
-    facebookTitle: "Facebook și Messenger",
-    facebookLink: "Pagina oficială a asociației",
-    facebookNote: "Aici publicăm anunțurile evenimentelor; ne puteți scrie și prin Messenger.",
-    write: "Scrie-ne",
-    mapEyebrow: "Pe hartă",
-    mapTitle: "Unde ne găsești",
-    mapText:
-      "Sediul asociației este la Facultatea de Drept a Universității din București, pe Bulevardul Mihail Kogălniceanu, aproape de Opera Națională.",
+    description: "Datele oficiale de contact ale Asociației Române de Drept Constituțional.",
+    title: "Corespondență instituțională",
+    intro:
+      "Pentru informații privind activitatea Asociației Române de Drept Constituțional, manifestările științifice, cooperarea academică sau procedura de dobândire a calității de membru, corespondența poate fi transmisă prin intermediul datelor oficiale de contact.",
+    seat: "Sediul asociației",
+    address: ["Bulevardul Mihail Kogălniceanu nr. 36–46", "sectorul 5, București, România"],
+    emailTitle: "Corespondență electronică",
+    publicTitle: "Comunicare publică",
+    publicText:
+      "Informațiile privind activitățile și evenimentele asociației sunt disponibile și pe pagina sa oficială de Facebook.",
+    publicLink: "Pagina oficială",
+    mapTitle: "Sediul pe hartă",
+    mapText: "Sediul asociației se află la Facultatea de Drept a Universității din București.",
   },
   en: {
-    description: "Contact details of the Romanian Association of Constitutional Law.",
-    heroTitle: "Let's talk",
-    heroSubtitle:
-      "A question about events, an idea for collaboration or the wish to become a member? We're glad to hear from you.",
-    eyebrow: "Contact details",
-    title: "How to reach us",
-    emailNote: "(provisional address, to be updated)",
-    seat: "Seat",
-    address: ["Faculty of Law, University of Bucharest", "36-46 Mihail Kogălniceanu Blvd", "Bucharest, Romania"],
-    facebookTitle: "Facebook and Messenger",
-    facebookLink: "The association's official page",
-    facebookNote: "Event announcements are published there; you can also reach us via Messenger.",
-    write: "Write to us",
-    mapEyebrow: "On the map",
-    mapTitle: "Where to find us",
-    mapText:
-      "The association's seat is at the University of Bucharest Faculty of Law, on Mihail Kogălniceanu Boulevard, close to the National Opera.",
+    description: "Official contact details of the Romanian Association of Constitutional Law.",
+    title: "Institutional correspondence",
+    intro:
+      "For information on the activity of the Romanian Association of Constitutional Law, its scientific events, academic cooperation or the procedure for acquiring membership, correspondence may be sent using the official contact details.",
+    seat: "Seat of the association",
+    address: ["36–46 Mihail Kogălniceanu Boulevard", "Sector 5, Bucharest, Romania"],
+    emailTitle: "Electronic correspondence",
+    publicTitle: "Public communication",
+    publicText:
+      "Information on the association's activities and events is also available on its official Facebook page.",
+    publicLink: "Official page",
+    mapTitle: "The seat on the map",
+    mapText: "The association's seat is at the Faculty of Law of the University of Bucharest.",
   },
 }[locale];
 ---
 
 <BaseLayout locale={locale} routeKey="contact" title="Contact" description={copy.description}>
-  <Hero size="compact" eyebrow="Contact" title={copy.heroTitle} subtitle={copy.heroSubtitle} />
+  <Hero size="compact" eyebrow="ARDC" title="Contact" />
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow={copy.eyebrow} title={copy.title} />
+      <SectionHeading title={copy.title} />
+      <p class="intro">{copy.intro}</p>
       <div class="grid-3 tri-row">
-        <div class="box item">
-          <h3>E-mail</h3>
-          <p><a href={`mailto:${email}`}>{email}</a></p>
-          <p class="note">{copy.emailNote}</p>
-        </div>
         <div class="box item">
           <h3>{copy.seat}</h3>
           <p>{copy.address.map((line, index) => <>{index > 0 && <br />}{line}</>)}</p>
         </div>
         <div class="box item">
-          <h3>{copy.facebookTitle}</h3>
-          <p><a href={facebookUrl} rel="noopener">{copy.facebookLink}</a></p>
-          <p class="note">{copy.facebookNote}</p>
+          <h3>{copy.emailTitle}</h3>
+          <p><a href={`mailto:${email}`}>{email}</a></p>
+        </div>
+        <div class="box item">
+          <h3>{copy.publicTitle}</h3>
+          <p>{copy.publicText}</p>
+          <p><a class="more-link" href={facebookUrl} rel="noopener">{copy.publicLink}</a></p>
         </div>
       </div>
     </div>
@@ -84,14 +76,13 @@ const copy = {
 
   <section class="section section-alt">
     <div class="container">
-      <SectionHeading eyebrow={copy.mapEyebrow} title={copy.mapTitle} />
+      <SectionHeading title={copy.mapTitle} />
       <div class="where">
         <div class="where-text">
           <address>{copy.address.map((line, index) => <>{index > 0 && <br />}{line}</>)}</address>
           <p>{copy.mapText}</p>
           <div class="actions">
             <ButtonLink href={mapsUrl} variant="solid">{t("map.open")}</ButtonLink>
-            <ButtonLink href={`mailto:${email}`} variant="outline">{copy.write}</ButtonLink>
           </div>
         </div>
         <MapBox locale={locale} />
@@ -102,15 +93,20 @@ const copy = {
 
 <style>
   .item h3 {
-    font-size: var(--text-lg);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--text-base);
     margin-bottom: 0.4rem;
   }
 
-  .note {
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-    font-style: italic;
-    margin-top: 0.25rem;
+  .intro {
+    max-width: 52rem;
+    margin-top: calc(-1 * var(--space-2));
+    margin-bottom: var(--space-3);
+  }
+
+  .item p + p {
+    margin-top: 0.5rem;
   }
 
   /* address on the left, map on the right */

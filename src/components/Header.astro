@@ -1,10 +1,10 @@
 ---
-import { routes, type Locale, type RouteKey } from "../i18n/routes";
+import { routes, menuParent, type Locale, type RouteKey } from "../i18n/routes";
 import { useTranslations } from "../i18n/utils";
+import { menu, sectionHref } from "../i18n/sections";
 import Logo from "./Logo.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import TricolorBar from "./TricolorBar.astro";
-import { sections } from "../i18n/sections";
 
 interface Props {
   locale: Locale;
@@ -14,14 +14,7 @@ interface Props {
 
 const { locale, routeKey, alternateUrl } = Astro.props;
 const t = useTranslations(locale);
-
-const navItems: { key: RouteKey; label: string }[] = [
-  { key: "about", label: t("nav.about") },
-  { key: "activity", label: t("nav.activity") },
-  { key: "membership", label: t("nav.membership") },
-  { key: "news", label: t("nav.news") },
-  { key: "contact", label: t("nav.contact") },
-];
+const current = menuParent[routeKey] ?? routeKey;
 ---
 
 <header class="header">
@@ -46,32 +39,29 @@ const navItems: { key: RouteKey; label: string }[] = [
     <nav class="nav" id="site-nav" aria-label={t("footer.navTitle")}>
       <ul class="menu">
         {
-          navItems.map(({ key, label }) => {
-            const subs = sections[key];
-            return (
-              <li class:list={{ "has-sub": !!subs }}>
-                <a
-                  class="top"
-                  href={routes[key][locale]}
-                  aria-current={key === routeKey ? "page" : undefined}
-                >
-                  {label}
-                  {subs && <span class="caret" aria-hidden="true" />}
-                </a>
-                {subs && (
-                  <ul class="sub">
-                    {subs.map((section) => (
-                      <li>
-                        <a href={`${routes[key][locale]}#${section.id[locale]}`}>
-                          {section.label[locale]}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            );
-          })
+          menu.map(({ key, label, items }) => (
+            <li class:list={{ "has-sub": !!items }}>
+              <a class="top" href={routes[key][locale]} aria-current={key === current ? "page" : undefined}>
+                {label[locale]}
+                {items && <span class="caret" aria-hidden="true" />}
+              </a>
+              {items && (
+                <ul class="sub">
+                  {items.map((item) => (
+                    <li>
+                      <a
+                        href={
+                          item.section ? sectionHref(item.route, item.section, locale) : routes[item.route][locale]
+                        }
+                      >
+                        {item.label[locale]}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
         }
       </ul>
       <LanguageSwitcher locale={locale} routeKey={routeKey} alternateUrl={alternateUrl} />
@@ -84,7 +74,7 @@ const navItems: { key: RouteKey; label: string }[] = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(255 255 255 / 0.94);
+    background: rgb(251 248 241 / 0.95);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--color-border);
   }
@@ -159,9 +149,9 @@ const navItems: { key: RouteKey; label: string }[] = [
     top: 100%;
     left: -0.9rem;
     min-width: 14rem;
-    background: #fff;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-top: 2px solid var(--color-accent);
+    border-top: 2px solid var(--color-line);
     border-radius: 0 0 var(--radius) var(--radius);
     box-shadow: var(--shadow-card-hover);
     opacity: 0;
@@ -256,7 +246,7 @@ const navItems: { key: RouteKey; label: string }[] = [
       flex-direction: column;
       align-items: flex-start;
       gap: var(--space-2);
-      background: #fff;
+      background: var(--color-surface);
       border-bottom: 1px solid var(--color-border);
       box-shadow: var(--shadow-card);
       padding: var(--space-3) clamp(1.25rem, 4vw, 2.5rem);

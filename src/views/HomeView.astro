@@ -3,15 +3,11 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import ButtonLink from "../components/ButtonLink.astro";
-import Card from "../components/Card.astro";
 import NewsCard from "../components/NewsCard.astro";
 import EventHighlight from "../components/EventHighlight.astro";
 import EventCalendar from "../components/EventCalendar.astro";
-import MembershipCTA from "../components/MembershipCTA.astro";
-import Stats from "../components/Stats.astro";
 import { routes, type Locale } from "../i18n/routes";
-import { sectionId } from "../i18n/sections";
+import { sectionHref } from "../i18n/sections";
 import { eventsByDate } from "../data/events";
 
 interface Props {
@@ -23,118 +19,116 @@ const { locale } = Astro.props;
 const copy = {
   ro: {
     description:
-      "Asociația Română de Drept Constituțional (ARDC) reunește profesori, judecători, cercetători și practicieni în jurul dreptului constituțional, în România și în dialogul academic internațional.",
-    heroTitle: "Asociația Română de Drept Constituțional",
+      "Asociația Română de Drept Constituțional (ARDC) reunește cadre didactice universitare, magistrați, cercetători și practicieni ai dreptului preocupați de studiul dreptului constituțional.",
+    heroEyebrow: "ARDC / Asociația Română de Drept Constituțional",
+    heroTitle: "Studiul dreptului constituțional, în dialog național și internațional",
     heroSubtitle:
-      "O comunitate academică de profesori, judecători, cercetători și practicieni pasionați de dreptul constituțional, din România și din lume, cu o tradiție de 27 de ediții ale Mesei rotunde anuale.",
-    join: "Devino membru",
-    meet: "Cunoaște-ne",
-    whoEyebrow: "Cine suntem",
-    whoTitle: "Un forum viu al constituționalismului românesc",
-    whoLead:
-      "Credem că o cultură constituțională solidă se construiește prin dialog. De aceea adunăm la aceeași masă profesori, judecători, cercetători, practicieni și studenți pasionați de dreptul constituțional. Dezbatem, cercetăm și încercăm să înțelegem împreună felul în care Constituția modelează viața cetății.",
-    whoText:
-      "Ca asociație națională afiliată Asociației Internaționale de Drept Constituțional (IACL-AIDC), ducem vocea școlii românești de drept public în marile dezbateri ale lumii: de la mesele rotunde de la Villa Noël la Congresul Mondial de la Bogotá, de la conferințele de la Chișinău la World Constitution Day de la Lugano.",
-    stats: [
-      { value: "XXVII", label: "ediții ale Mesei rotunde anuale de drept constituțional" },
-      { value: "IACL-AIDC", label: "asociația națională română afiliată rețelei mondiale" },
-      { value: "3", label: "parteneri academici: CDCIP, CEREFREA Villa Noël și Universitatea de Stat din Moldova" },
+      "Cercetare și dezbatere asupra ordinii constituționale, instituțiilor fundamentale ale statului și drepturilor și libertăților fundamentale.",
+    aboutLink: "Despre asociație",
+    affiliation:
+      'Membră a <a href="https://www.iacl-aidc.org/" rel="noopener">Asociației Internaționale de Drept Constituțional (IACL-AIDC)</a>, în calitate de asociație națională a României.',
+    introLead:
+      "Asociația Română de Drept Constituțional reunește cadre didactice universitare, magistrați, cercetători și practicieni ai dreptului preocupați de fundamentele ordinii constituționale, de organizarea și exercitarea puterii publice și de garantarea drepturilor și libertăților fundamentale.",
+    introText:
+      "Activitatea asociației contribuie la dezvoltarea doctrinei constituționale și la consolidarea culturii constituționale.",
+    profileTitle: "Profil științific",
+    profile: [
+      "Semnificația normelor constituționale se conturează nu numai prin text, ci și prin interpretare, jurisprudență și practică instituțională.",
+      "În acord cu scopul său statutar, ARDC promovează analiza critică a sistemului politic și constituțional al României prin reuniuni academice, cercetare de specialitate, cooperare instituțională și inițiative consacrate cunoașterii drepturilor și libertăților fundamentale.",
     ],
-    doEyebrow: "Ce facem",
-    doTitle: "Direcțiile noastre de activitate",
-    cards: [
-      {
-        title: "Masa rotundă anuală",
-        text: "Evenimentul nostru emblematic: în fiecare toamnă, o mare temă constituțională este dezbătută la București, împreună cu CDCIP și CEREFREA Villa Noël. În 2025, securitatea și Constituția; în 2026, democrația și demagogia.",
-      },
-      {
-        title: "Cooperare internațională",
-        text: "Reprezentăm România în IACL-AIDC, am fost prezenți la Congresul Mondial de la Bogotá și la World Constitution Day de la Lugano și suntem parteneri ai conferințelor de drept constituțional de la Chișinău.",
-      },
-      {
-        title: "Cercetare și publicații",
-        text: "Susținem cercetarea și tinerii constituționaliști, promovăm Revista de Drept Constituțional și semnalăm jurisprudența Curții Constituționale și dezbaterile din rețeaua mondială a constituționaliștilor.",
-      },
+    profileLink: "Profil și obiective",
+    traditionTitle: "Tradiție academică",
+    traditionSub: "XXVII de ediții ale Mesei rotunde anuale de drept constituțional",
+    tradition: [
+      "Masa rotundă anuală este unul dintre reperele activității științifice a asociației. Edițiile sale oferă un cadru de dezbatere asupra problemelor care privesc ordinea constituțională, exercitarea puterii și protecția libertăților.",
+      "Ediția a XXVII-a, programată pentru 25 septembrie 2026, a avut ca temă „Democrație și demagogie. Provocări contemporane ale constituționalismului”.",
     ],
+    traditionLink: "Arhiva edițiilor",
+    traditionPhoto: "Participanți la ediția a XXVII-a, CEREFREA Villa Noël, 25 septembrie 2026",
+    editions: "ediții",
+    iaclTitle: "Membră a Asociației Internaționale de Drept Constituțional",
+    iacl: "ARDC este membră a Asociației Internaționale de Drept Constituțional (IACL-AIDC), în calitate de asociație națională a României. Prin delegații săi, asociația participă la lucrările Consiliului IACL – adunarea generală a delegaților asociațiilor naționale – și la congresele mondiale de drept constituțional.",
+    iaclLink: "Cooperare internațională",
+    directionsTitle: "Direcții de activitate",
+    directions: [
+      { title: "Cercetare și reflecție constituțională", text: "Studii, publicații și analize dedicate evoluțiilor doctrinare, legislative și jurisprudențiale din domeniul dreptului constituțional." },
+      { title: "Conferințe și dezbateri", text: "Manifestări științifice naționale și internaționale dedicate teoriei și practicii dreptului constituțional." },
+      { title: "Cooperare academică", text: "Relații de colaborare cu universități, centre de cercetare și asociații de profil, din țară și din străinătate." },
+      { title: "Drept constituțional comparat și european", text: "Metoda comparată și raportarea la dreptul Uniunii Europene, ca instrumente de analiză a soluțiilor constituționale naționale." },
+      { title: "Cultură constituțională și educație civică", text: "Inițiative pentru cunoașterea drepturilor și libertăților fundamentale și a mecanismelor de garantare a acestora." },
+    ],
+    directionsLink: "Activitate științifică",
+    newsTitle: "Actualitate academică",
+    newsText: "Evenimente, cercetare, publicații și participări la manifestări științifice din România și din străinătate.",
     eventUpcoming: "Următorul eveniment",
     eventPast: "Cel mai recent eveniment",
-    eventTitle: "Agenda asociației",
-    allEvents: "Toate evenimentele",
-    newsEyebrow: "Noutăți",
-    newsTitle: "Din viața asociației",
-    allNews: "Toate noutățile",
-    affiliation:
-      'Membră a <a href="https://www.iacl-aidc.org/" rel="noopener">Asociației Internaționale de Drept Constituțional (IACL-AIDC)</a>, rețeaua mondială a asociațiilor naționale de drept constituțional.',
-    ctaTitle: "Ți-ar plăcea să faci parte?",
-    ctaText:
-      "Dacă dreptul constituțional te pasionează, locul tău e alături de noi, fie că predai, cercetezi sau abia îți începi doctoratul.",
+    newsLink: "Noutăți și evenimente",
+    pubTitle: "Publicații",
+    pub: "Asociația susține elaborarea și diseminarea lucrărilor de specialitate, contribuind la circulația ideilor și la dialogul dintre doctrină, jurisprudență și practica instituțională.",
+    pubLink: "Cercetare și publicații",
   },
   en: {
     description:
-      "The Romanian Association of Constitutional Law (ARDC) brings professors, judges, researchers and practitioners together around constitutional law, in Romania and in international academic dialogue.",
-    heroTitle: "Romanian Association of Constitutional Law",
+      "The Romanian Association of Constitutional Law (ARDC) brings together university teachers, judges and prosecutors, researchers and legal practitioners devoted to the study of constitutional law.",
+    heroEyebrow: "ARDC / Romanian Association of Constitutional Law",
+    heroTitle: "The study of constitutional law, in national and international dialogue",
     heroSubtitle:
-      "An academic community of professors, judges, researchers and practitioners who share a passion for constitutional law, in Romania and beyond, with a tradition of 27 editions of the Annual Roundtable.",
-    join: "Become a member",
-    meet: "Get to know us",
-    whoEyebrow: "Who we are",
-    whoTitle: "A living forum for Romanian constitutionalism",
-    whoLead:
-      "We believe a strong constitutional culture is built through dialogue. That is why we gather professors, judges, researchers, practitioners and students around the same table. We debate, do research and try to understand together how the Constitution shapes public life.",
-    whoText:
-      "As the Romanian national association affiliated with the International Association of Constitutional Law (IACL-AIDC), we carry the voice of the Romanian school of public law into the world's great debates: from the roundtables at Villa Noël to the World Congress in Bogotá, from the conferences in Chișinău to World Constitution Day in Lugano.",
-    stats: [
-      { value: "XXVII", label: "editions of the Annual Roundtable of constitutional law" },
-      { value: "IACL-AIDC", label: "the Romanian national association in the worldwide network" },
-      { value: "3", label: "academic partners: CDCIP, CEREFREA Villa Noël and Moldova State University" },
+      "Research and debate on the constitutional order, the fundamental institutions of the state and fundamental rights and freedoms.",
+    aboutLink: "About the association",
+    affiliation:
+      'Member of the <a href="https://www.iacl-aidc.org/" rel="noopener">International Association of Constitutional Law (IACL-AIDC)</a>, as the national association of Romania.',
+    introLead:
+      "The Romanian Association of Constitutional Law brings together university teachers, judges and prosecutors, researchers and legal practitioners concerned with the foundations of the constitutional order, the organisation and exercise of public power, and the safeguarding of fundamental rights and freedoms.",
+    introText:
+      "The association's activity contributes to the development of constitutional scholarship and to the strengthening of constitutional culture.",
+    profileTitle: "Scientific profile",
+    profile: [
+      "The meaning of constitutional norms takes shape not only through the text, but also through interpretation, case law and institutional practice.",
+      "In keeping with its statutory purpose, the ARDC promotes the critical analysis of Romania's political and constitutional system through academic meetings, specialist research, institutional cooperation and initiatives devoted to the knowledge of fundamental rights and freedoms.",
     ],
-    doEyebrow: "What we do",
-    doTitle: "Our areas of activity",
-    cards: [
-      {
-        title: "The Annual Roundtable",
-        text: "Our flagship event: every autumn, a major constitutional theme is debated in Bucharest together with the CDCIP and CEREFREA Villa Noël. Security and the Constitution in 2025; democracy and demagoguery in 2026.",
-      },
-      {
-        title: "International cooperation",
-        text: "We represent Romania in the IACL-AIDC, took part in the World Congress in Bogotá and in World Constitution Day in Lugano, and partner the constitutional law conferences held in Chișinău.",
-      },
-      {
-        title: "Research and publications",
-        text: "We support research and young constitutionalists, promote the Constitutional Law Review and relay the case law of the Constitutional Court and the debates of the worldwide constitutional community.",
-      },
+    profileLink: "Profile and objectives",
+    traditionTitle: "Academic tradition",
+    traditionSub: "XXVII editions of the Annual Roundtable of constitutional law",
+    tradition: [
+      "The Annual Roundtable is one of the landmarks of the association's scientific activity. Its editions offer a setting for debate on issues concerning the constitutional order, the exercise of power and the protection of freedoms.",
+      "The 27th edition, scheduled for 25 September 2026, had as its theme \"Democracy and Demagoguery: Contemporary Challenges to Constitutionalism\".",
     ],
+    traditionLink: "Archive of editions",
+    traditionPhoto: "Participants in the 27th edition, CEREFREA Villa Noël, 25 September 2026",
+    editions: "editions",
+    iaclTitle: "Member of the International Association of Constitutional Law",
+    iacl: "The ARDC is a member of the International Association of Constitutional Law (IACL-AIDC), as the national association of Romania. Through its delegates, the association takes part in the proceedings of the IACL Council, the general assembly of the delegates of national associations, and in the world congresses of constitutional law.",
+    iaclLink: "International cooperation",
+    directionsTitle: "Areas of activity",
+    directions: [
+      { title: "Constitutional research and reflection", text: "Studies, publications and analyses devoted to developments in scholarship, legislation and case law in the field of constitutional law." },
+      { title: "Conferences and debates", text: "National and international scientific events devoted to the theory and practice of constitutional law." },
+      { title: "Academic cooperation", text: "Working relations with universities, research centres and kindred associations, in Romania and abroad." },
+      { title: "Comparative and European constitutional law", text: "The comparative method and reference to European Union law, as tools for analysing national constitutional solutions." },
+      { title: "Constitutional culture and civic education", text: "Initiatives for the knowledge of fundamental rights and freedoms and of the mechanisms that guarantee them." },
+    ],
+    directionsLink: "Scientific activity",
+    newsTitle: "Academic news",
+    newsText: "Events, research, publications and participation in scientific events in Romania and abroad.",
     eventUpcoming: "Next event",
     eventPast: "Latest event",
-    eventTitle: "The association's agenda",
-    allEvents: "All events",
-    newsEyebrow: "News",
-    newsTitle: "From the life of the association",
-    allNews: "All news",
-    affiliation:
-      'Member of the <a href="https://www.iacl-aidc.org/" rel="noopener">International Association of Constitutional Law (IACL-AIDC)</a>, the worldwide network of national constitutional law associations.',
-    ctaTitle: "Would you like to be part of it?",
-    ctaText:
-      "If constitutional law is your passion, your place is with us, whether you teach, do research or are just starting your doctorate.",
+    newsLink: "News and events",
+    pubTitle: "Publications",
+    pub: "The association supports the writing and dissemination of specialist works, contributing to the circulation of ideas and to the dialogue between scholarship, case law and institutional practice.",
+    pubLink: "Research and publications",
   },
 }[locale];
-
-const cardLinks = [
-  { href: `${routes.activity[locale]}#${sectionId("activity", "roundtable", locale)}`, icon: "column" },
-  { href: `${routes.activity[locale]}#${sectionId("activity", "international", locale)}`, icon: "globe" },
-  { href: `${routes.activity[locale]}#${sectionId("activity", "publications", locale)}`, icon: "book" },
-] as const;
 
 // plain concatenation: a template literal ending in "/" trips the Astro compiler
 const prefix = locale + "/";
 const news = (await getCollection("news", ({ id, data }) => id.startsWith(prefix) && !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
-const newsHref = (id: string) => `${routes.news[locale]}${id.replace(prefix, "")}/`;
+const newsHref = (id: string) => routes.news[locale] + id.replace(prefix, "") + "/";
 
 // The box shows the next event, or the latest one when nothing is planned. Every event that
-// could take that place is rendered and the script below picks one by the current date, so the
-// page stays right without a rebuild.
+// could take that place is rendered and the script below picks one by the current date, so
+// the page stays right without a rebuild.
 const buildDay = new Date().toISOString().slice(0, 10);
 const lastDay = (event: (typeof eventsByDate)[number]) => event.endDate ?? event.date;
 const isUpcoming = (event: (typeof eventsByDate)[number]) => lastDay(event).localeCompare(buildDay) >= 0;
@@ -142,53 +136,102 @@ const upcoming = eventsByDate.filter(isUpcoming);
 const latest = eventsByDate.filter((event) => !isUpcoming(event)).at(-1);
 const candidates = [...(latest ? [latest] : []), ...upcoming];
 const shown = upcoming[0] ?? latest;
-const calendarHref = `${routes.activity[locale]}#${sectionId("activity", "calendar", locale)}`;
 ---
 
 <BaseLayout locale={locale} routeKey="home" title="" description={copy.description}>
-  <Hero eyebrow="ARDC" title={copy.heroTitle} subtitle={copy.heroSubtitle}>
-    <ButtonLink href={routes.membership[locale]} variant="gold">{copy.join}</ButtonLink>
-    <ButtonLink href={routes.about[locale]} variant="gold">{copy.meet}</ButtonLink>
+  <Hero eyebrow={copy.heroEyebrow} title={copy.heroTitle} subtitle={copy.heroSubtitle}>
+    <a class="text-link" href={routes.about[locale]}>{copy.aboutLink} →</a>
   </Hero>
 
-  <section class="section">
+  <section class="affiliation">
     <div class="container">
-      <SectionHeading eyebrow={copy.whoEyebrow} title={copy.whoTitle} />
-      <div class="who-grid">
-        <p class="lead">{copy.whoLead}</p>
-        <p>{copy.whoText}</p>
+      <p set:html={copy.affiliation} />
+    </div>
+  </section>
+
+  <section class="section intro">
+    <div class="container intro-grid">
+      <p class="lead">{copy.introLead}</p>
+      <p class="muted">{copy.introText}</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container split">
+      <SectionHeading eyebrow="I" title={copy.profileTitle} />
+      <div class="text">
+        {copy.profile.map((paragraph) => <p>{paragraph}</p>)}
+        <p><a class="more-link" href={sectionHref("about", "mission", locale)}>{copy.profileLink}</a></p>
       </div>
-      <div class="stats-wrap">
-        <Stats items={copy.stats} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <SectionHeading eyebrow="II" title={copy.traditionTitle} />
+        <p class="numeral" aria-hidden="true">XXVII <span>{copy.editions}</span></p>
+        <figure class="tradition-photo">
+          <img
+            src="/images/masa-rotunda-2026-grup.jpg"
+            alt={copy.traditionPhoto}
+            width="470"
+            height="330"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{copy.traditionPhoto}</figcaption>
+        </figure>
+      </div>
+      <div class="text">
+        <h3 class="subheading">{copy.traditionSub}</h3>
+        {copy.tradition.map((paragraph) => <p>{paragraph}</p>)}
+        <p><a class="more-link" href={routes.archive[locale]}>{copy.traditionLink}</a></p>
       </div>
     </div>
   </section>
 
   <section class="section section-alt">
-    <div class="container">
-      <SectionHeading eyebrow={copy.doEyebrow} title={copy.doTitle} />
-      <div class="grid-3 tri-row">
-        {
-          copy.cards.map((card, index) => (
-            <Card title={card.title} href={cardLinks[index].href} icon={cardLinks[index].icon}>
-              <p>{card.text}</p>
-            </Card>
-          ))
-        }
+    <div class="container split">
+      <SectionHeading eyebrow="III" title={copy.iaclTitle} />
+      <div class="text">
+        <p>{copy.iacl}</p>
+        <p><a class="more-link" href={sectionHref("activity", "international", locale)}>{copy.iaclLink}</a></p>
       </div>
     </div>
   </section>
 
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="IV" title={copy.directionsTitle} />
+      <ul class="directions">
+        {
+          copy.directions.map((direction) => (
+            <li class="box">
+              <h3>{direction.title}</h3>
+              <p>{direction.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="after"><a class="more-link" href={routes.activity[locale]}>{copy.directionsLink}</a></p>
+    </div>
+  </section>
+
   <section
-    class="section"
+    class="section section-alt"
     data-next-event
     data-label-upcoming={copy.eventUpcoming}
     data-label-past={copy.eventPast}
   >
     <div class="container">
-      <SectionHeading eyebrow={upcoming.length ? copy.eventUpcoming : copy.eventPast} title={copy.eventTitle} />
+      <SectionHeading eyebrow="V" title={copy.newsTitle} />
+      <p class="lead news-lead">{copy.newsText}</p>
       <div class="agenda">
-        <div class="agenda-event">
+        <div>
+          <p class="eyebrow agenda-label" data-next-label>
+            {upcoming.length ? copy.eventUpcoming : copy.eventPast}
+          </p>
           {
             candidates.map((event) => (
               <div data-candidate={lastDay(event)} hidden={event !== shown}>
@@ -196,19 +239,10 @@ const calendarHref = `${routes.activity[locale]}#${sectionId("activity", "calend
               </div>
             ))
           }
-          <p class="all-events">
-            <ButtonLink href={calendarHref} variant="outline">{copy.allEvents}</ButtonLink>
-          </p>
         </div>
         <EventCalendar locale={locale} />
       </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
-    <div class="container">
-      <SectionHeading eyebrow={copy.newsEyebrow} title={copy.newsTitle} />
-      <div class="grid-3 tri-row">
+      <div class="grid-3 tri-row news-grid">
         {
           news.map((entry) => (
             <NewsCard
@@ -218,39 +252,120 @@ const calendarHref = `${routes.activity[locale]}#${sectionId("activity", "calend
               summary={entry.data.summary}
               image={entry.data.image}
               imageAlt={entry.data.imageAlt}
+              imagePosition={entry.data.imagePosition}
               href={newsHref(entry.id)}
             />
           ))
         }
       </div>
-      <p class="all-news">
-        <ButtonLink href={routes.news[locale]} variant="outline">{copy.allNews}</ButtonLink>
-      </p>
+      <p class="after"><a class="more-link" href={routes.news[locale]}>{copy.newsLink}</a></p>
     </div>
   </section>
 
-  <section class="affiliation">
-    <div class="container">
-      <p set:html={copy.affiliation} />
+  <section class="section">
+    <div class="container split">
+      <SectionHeading eyebrow="VI" title={copy.pubTitle} />
+      <div class="text">
+        <p>{copy.pub}</p>
+        <p><a class="more-link" href={sectionHref("activity", "publications", locale)}>{copy.pubLink}</a></p>
+      </div>
     </div>
   </section>
-
-  <MembershipCTA locale={locale} title={copy.ctaTitle} text={copy.ctaText} />
 </BaseLayout>
 
 <style>
-  .who-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: var(--space-4);
-  }
-
-  .who-grid p:not(.lead) {
+  /* IACL membership, visible right under the first screen */
+  .affiliation {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
     color: var(--color-text-muted);
   }
 
-  .stats-wrap {
-    margin-top: var(--space-4);
+  .intro {
+    padding-block: var(--space-5);
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  .numeral {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-line);
+    margin-top: var(--space-3);
+  }
+
+  .numeral span {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-top: 0.5rem;
+  }
+
+  /* shown at about its real size: the file is small */
+  .tradition-photo {
+    margin: var(--space-3) 0 0;
+    max-width: 22rem;
+  }
+
+  .tradition-photo img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+  }
+
+  .tradition-photo figcaption {
+    margin-top: 0.4rem;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .directions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-2);
+  }
+
+  .directions li {
+    padding: 1.4rem;
+    border-top: 2px solid var(--color-line);
+  }
+
+  .directions h3 {
+    font-size: var(--text-base);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+
+  .directions p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .after {
+    margin-top: var(--space-3);
+  }
+
+  .news-lead {
+    max-width: 46rem;
+    margin-top: calc(-1 * var(--space-2));
+    margin-bottom: var(--space-3);
   }
 
   /* the event on the left, the calendar on the right */
@@ -261,25 +376,22 @@ const calendarHref = `${routes.activity[locale]}#${sectionId("activity", "calend
     align-items: start;
   }
 
-  .all-events,
-  .all-news {
-    margin-top: var(--space-3);
+  .agenda-label {
+    margin-bottom: 0.7rem;
   }
 
-  .affiliation {
-    background: var(--color-primary);
-    color: var(--color-text-on-dark);
-    padding-block: var(--space-3);
-    font-size: var(--text-sm);
-    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  .news-grid {
+    margin-top: var(--space-4);
   }
 
-  .affiliation :global(a) {
-    color: var(--color-accent-light);
+  @media (max-width: 75rem) {
+    .directions {
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    }
   }
 
   @media (max-width: 60rem) {
-    .who-grid,
+    .intro-grid,
     .agenda {
       grid-template-columns: 1fr;
     }
@@ -297,7 +409,7 @@ const calendarHref = `${routes.activity[locale]}#${sectionId("activity", "calend
     const next = candidates.find((candidate) => (candidate.dataset.candidate ?? "") >= today);
     const chosen = next ?? candidates[candidates.length - 1];
     candidates.forEach((candidate) => (candidate.hidden = candidate !== chosen));
-    const eyebrow = section.querySelector(".eyebrow");
+    const eyebrow = section.querySelector("[data-next-label]");
     const label = next ? section.dataset.labelUpcoming : section.dataset.labelPast;
     if (eyebrow && label) eyebrow.textContent = label;
   }

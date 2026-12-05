@@ -1,0 +1,93 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import { type Locale } from "../i18n/routes";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const copy = {
+  ro: {
+    title: "Parteneri",
+    description:
+      "Instituțiile universitare, centrele de cercetare și organizațiile de profil cu care colaborează Asociația Română de Drept Constituțional.",
+    eyebrow: "Asociația",
+    intro:
+      "ARDC colaborează cu instituții universitare, centre de cercetare și organizații de profil din țară și din străinătate.",
+    partners: [
+      {
+        name: "Centrul de Drept Constituțional și Instituții Politice (CDCIP), Facultatea de Drept, Universitatea din București",
+        link: "cdcip.ro",
+        href: "https://cdcip.ro/",
+      },
+      { name: "CEREFREA Villa Noël, București", link: "villanoel.unibuc.ro", href: "https://villanoel.unibuc.ro/" },
+      { name: "Universitatea de Stat din Moldova", link: "usm.md", href: "https://usm.md/" },
+    ],
+  },
+  en: {
+    title: "Partners",
+    description:
+      "The universities, research centres and kindred organisations the Romanian Association of Constitutional Law works with.",
+    eyebrow: "The Association",
+    intro:
+      "The ARDC works with universities, research centres and kindred organisations in Romania and abroad.",
+    partners: [
+      {
+        name: "Centre for Constitutional Law and Political Institutions (CDCIP), Faculty of Law, University of Bucharest",
+        link: "cdcip.ro",
+        href: "https://en.cdcip.ro/",
+      },
+      { name: "CEREFREA Villa Noël, Bucharest", link: "villanoel.unibuc.ro", href: "https://villanoel.unibuc.ro/" },
+      { name: "Moldova State University", link: "usm.md", href: "https://usm.md/" },
+    ],
+  },
+}[locale];
+---
+
+<BaseLayout locale={locale} routeKey="partners" title={copy.title} description={copy.description}>
+  <Hero size="compact" eyebrow={copy.eyebrow} title={copy.title} />
+
+  <section class="section">
+    <div class="container">
+      <p class="lead intro">{copy.intro}</p>
+      <div class="grid-3 tri-row">
+        {
+          copy.partners.map((partner) => (
+            <div class="box partner">
+              <h2>{partner.name}</h2>
+              <p>
+                <a class="more-link" href={partner.href} rel="noopener">
+                  {partner.link}
+                </a>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: 46rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .partner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .partner h2 {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+</style>

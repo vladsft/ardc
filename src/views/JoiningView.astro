@@ -1,0 +1,156 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { routes, type Locale } from "../i18n/routes";
+import { sectionHref } from "../i18n/sections";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const copy = {
+  ro: {
+    title: "Cum devii membru",
+    description:
+      "Calitatea de membru al Asociației Române de Drept Constituțional, drepturile și obligațiile membrilor și procedura de aderare, potrivit statutului.",
+    eyebrow: "Membri",
+    qualityTitle: "Calitatea de membru",
+    quality: [
+      "Potrivit statutului, persoanele fizice pot dobândi calitatea de membru asociat în urma unei solicitări scrise de aderare la statut și a unei hotărâri a Adunării generale.",
+      "Adunarea generală poate acorda, la propunerea Consiliului director, calitatea de membru de onoare persoanelor care, prin activitatea și contribuția lor, au sprijinit sau sprijină în mod deosebit acțiunile asociației.",
+    ],
+    rightsTitle: "Drepturile și obligațiile membrilor",
+    rights: [
+      "Membrii au drepturile prevăzute de statut, inclusiv dreptul de a participa, cu drept de vot, la Adunarea generală, de a alege și de a fi aleși în organele de administrare și control și dreptul la informare cu privire la activitatea acestora.",
+      "Exercitarea acestor drepturi este însoțită de obligația respectării statutului și a hotărârilor organelor de conducere și administrare, a plății cotizației stabilite de Adunarea generală și a protejării intereselor și reputației asociației.",
+      "Membrii de onoare nu au drept de vot și nu plătesc cotizație, potrivit statutului.",
+    ],
+    procedureTitle: "Dobândirea calității de membru asociat",
+    steps: [
+      { title: "Solicitarea scrisă", text: "Procedura de aderare presupune transmiterea unei solicitări scrise prin care persoana interesată își exprimă voința de a adera la statutul asociației." },
+      { title: "Hotărârea Adunării generale", text: "Dobândirea calității de membru asociat se face prin hotărârea Adunării generale, conform art. 7 din statut." },
+      { title: "Cotizația", text: "Membrii asociați plătesc cotizația stabilită de Adunarea generală." },
+    ],
+    info: "Informațiile privind depunerea solicitărilor și cotizația stabilită de Adunarea generală pot fi obținute prin intermediul datelor oficiale de contact ale asociației.",
+    statuteLink: "Consultă Statutul",
+    contactLink: "Date de contact",
+  },
+  en: {
+    title: "How to become a member",
+    description:
+      "Membership of the Romanian Association of Constitutional Law, the rights and obligations of members and the admission procedure, as set out in the statute.",
+    eyebrow: "Members",
+    qualityTitle: "Membership",
+    quality: [
+      "Under the statute, natural persons may become associate members following a written request to adhere to the statute and a decision of the General Assembly.",
+      "On a proposal from the Board of Directors, the General Assembly may grant honorary membership to persons who, through their activity and contribution, have given or give outstanding support to the association's work.",
+    ],
+    rightsTitle: "Rights and obligations of members",
+    rights: [
+      "Members have the rights provided by the statute, including the right to take part, with a vote, in the General Assembly, to elect and be elected to the administrative and supervisory bodies, and the right to be informed about their activity.",
+      "The exercise of these rights goes together with the obligation to observe the statute and the decisions of the governing and administrative bodies, to pay the membership fee set by the General Assembly and to protect the association's interests and reputation.",
+      "Honorary members have no vote and pay no fee, in accordance with the statute.",
+    ],
+    procedureTitle: "Becoming an associate member",
+    steps: [
+      { title: "The written request", text: "The admission procedure involves sending a written request in which the person concerned expresses the wish to adhere to the association's statute." },
+      { title: "The decision of the General Assembly", text: "Associate membership is acquired by decision of the General Assembly, in accordance with art. 7 of the statute." },
+      { title: "The membership fee", text: "Associate members pay the fee set by the General Assembly." },
+    ],
+    info: "Information on submitting requests and on the fee set by the General Assembly can be obtained through the association's official contact details.",
+    statuteLink: "Read the Statute",
+    contactLink: "Contact details",
+  },
+}[locale];
+---
+
+<BaseLayout locale={locale} routeKey="joining" title={copy.title} description={copy.description}>
+  <Hero size="compact" eyebrow={copy.eyebrow} title={copy.title} />
+
+  <section class="section">
+    <div class="container split">
+      <SectionHeading title={copy.qualityTitle} />
+      <div class="text">
+        {copy.quality.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container split">
+      <SectionHeading title={copy.rightsTitle} />
+      <div class="text">
+        {copy.rights.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading title={copy.procedureTitle} />
+      <ol class="steps grid-3 tri-row">
+        {
+          copy.steps.map((step, index) => (
+            <li class="box">
+              <span class="step-number" aria-hidden="true">
+                {index + 1}
+              </span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="info">{copy.info}</p>
+      <div class="more-links">
+        <a class="more-link" href={sectionHref("about", "statute", locale)}>{copy.statuteLink}</a>
+        <a class="more-link" href={routes.contact[locale]}>{copy.contactLink}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* the three steps carry the three colours of the flag */
+  .step-number {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--tri);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  .steps li:nth-child(3n + 2) .step-number {
+    color: var(--color-primary-dark);
+  }
+
+  .steps h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0.4rem;
+  }
+
+  .steps p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .info {
+    margin-top: var(--space-3);
+    max-width: 52rem;
+  }
+</style>

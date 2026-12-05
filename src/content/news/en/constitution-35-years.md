@@ -3,6 +3,8 @@ title: "Anniversary conference: 35 years since the adoption of the Constitution 
 date: 2026-11-03
 summary: "On 8 December 2026 at 13:00 the ARDC, together with the Legal Research Institute of the Romanian Academy and the CDCIP, holds the conference \"The Constitution between Stability and Reform\". A cooperation agreement between the three institutions will be signed on the occasion."
 translationId: constitution-35
+image: /images/constitutia-35-afis.jpg
+imageAlt: "Poster of the anniversary scientific conference \"35 Years since the Adoption of the Constitution of Romania: The Constitution between Stability and Reform\", 8 December 2026, 13:00"
 ---
 
 To mark **35 years since the Constitution of Romania of 1991 was approved by referendum**, the Romanian Association of Constitutional Law, in partnership with the **"Acad. Andrei Rădulescu" Legal Research Institute of the Romanian Academy** and the **Centre for Constitutional Law and Political Institutions (CDCIP)** of the University of Bucharest Faculty of Law, is organising the anniversary scientific conference **"35 Years since the Adoption of the Constitution of Romania: The Constitution between Stability and Reform"**.

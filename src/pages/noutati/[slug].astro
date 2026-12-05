@@ -50,7 +50,13 @@ const { Content } = await render(entry);
       {
         entry.data.image && (
           <figure class="cover">
-            <img src={entry.data.image} alt={entry.data.imageAlt ?? ""} loading="eager" decoding="async" />
+            <img
+              src={entry.data.image}
+              alt={entry.data.imageAlt ?? ""}
+              loading="eager"
+              decoding="async"
+              style={entry.data.imagePosition ? `object-position: ${entry.data.imagePosition}` : undefined}
+            />
           </figure>
         )
       }

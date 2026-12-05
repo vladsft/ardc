@@ -1,13 +1,13 @@
 ---
-title: "Masa rotundă anuală 2026: „Democrație și demagogie”"
+title: "Masa rotundă anuală de drept constituțional, ediția a XXVII-a"
 date: 2026-09-14
-summary: "A XXVII-a ediție a Mesei rotunde anuale a ARDC are loc vineri, 25 septembrie 2026, la CEREFREA Villa Noël, cu tema „Democrație și demagogie. Provocări contemporane ale constituționalismului”. Programul complet este disponibil."
+summary: "Ediția a XXVII-a a fost programată pentru 25 septembrie 2026, la CEREFREA Villa Noël, cu tema „Democrație și demagogie. Provocări contemporane ale constituționalismului”. Programul științific al reuniunii este disponibil în arhivă."
 translationId: roundtable-2026
 image: /images/masa-rotunda-2026-afis.jpg
 imageAlt: "Afișul celei de-a XXVII-a ediții a Mesei rotunde anuale ARDC: Democrație și demagogie, 25 septembrie 2026, CEREFREA Villa Noël"
 ---
 
-> **Actualizare:** evenimentul a avut loc la 25 septembrie 2026. Vezi [cum a fost](/noutati/masa-rotunda-2026-raport/). Textul de mai jos este anunțul publicat înaintea evenimentului.
+> **Actualizare:** evenimentul a avut loc la 25 septembrie 2026. Vezi [relatarea ediției](/noutati/masa-rotunda-2026-raport/). Textul de mai jos este anunțul publicat înaintea evenimentului.
 
 Asociația Română de Drept Constituțional, în parteneriat cu **Centrul de Drept Constituțional și Instituții Politice (CDCIP)** al Facultății de Drept a Universității din București și cu **CEREFREA Villa Noël** (Centre Régional Francophone d'Études Avancées en Sciences Sociales, Universitatea din București), organizează vineri, **25 septembrie 2026**, cea de-a **XXVII-a ediție a Mesei rotunde anuale**, cu tema **„Democrație și demagogie. Provocări contemporane ale constituționalismului”**.
 
@@ -15,7 +15,7 @@ Lucrările au loc la CEREFREA Villa Noël (str. Émile Zola nr. 6, București), 
 
 ## Deschiderea
 
-Manifestarea este deschisă de prof. univ. dr. **Marieta Safta** (Universitatea Titu Maiorescu din București), președinta Consiliului Director al ARDC. Alocuțiunile inaugurale sunt susținute de prof. univ. dr. **Elena-Simina Tănăsescu**, președinta Curții Constituționale a României (de confirmat), prof. univ. dr. **Ștefan Deaconu**, directorul CDCIP, prof. univ. dr. **Mihai Bădescu**, președintele Asociației Române de Filosofie a Dreptului, și av. **Ionel Leon** (Baroul Hauts-de-Seine, Franța).
+Manifestarea este deschisă de prof. univ. dr. **Marieta Safta** (Universitatea Titu Maiorescu din București), președinta Consiliului director al ARDC. Alocuțiunile inaugurale sunt susținute de prof. univ. dr. **Elena-Simina Tănăsescu**, președinta Curții Constituționale a României (de confirmat), prof. univ. dr. **Ștefan Deaconu**, directorul CDCIP, prof. univ. dr. **Mihai Bădescu**, președintele Asociației Române de Filosofie a Dreptului, și av. **Ionel Leon** (Baroul Hauts-de-Seine, Franța).
 
 ## Panelul I (09:45 – 11:15)
 
@@ -37,8 +37,6 @@ Moderator: prof. univ. dr. Emilian Ciongaru (Universitatea „Titu Maiorescu” 
 - asist. univ. dr. **Andrei-Răzvan Lupu** (Universitatea din București): *Combaterea dezinformării fără reglementarea adevărului. Noua arhitectură europeană a influenței politice online*
 - prof. univ. dr. **Dan Claudiu Dănișor** (Universitatea din Craiova): *Limitele puterii poporului în democrație*
 
-## Adunarea Generală a ARDC (14:15 – 15:30)
+## Adunarea generală a ARDC (14:15 – 15:30)
 
-Secțiunea de închidere este dedicată **Adunării Generale a Asociației Române de Drept Constituțional**: informarea privind activitatea ARDC și perspectivele asociației (prof. univ. dr. Marieta Safta), aspecte organizatorice și statutare (av. drd. Alexandru Bajdechi, secretar) și diverse.
-
-Membrii asociației și toți cei interesați de dreptul constituțional sunt așteptați cu drag.
+Secțiunea de închidere este dedicată **Adunării generale a Asociației Române de Drept Constituțional**: informarea privind activitatea ARDC și perspectivele asociației (prof. univ. dr. Marieta Safta), aspecte organizatorice și statutare (av. drd. Alexandru Bajdechi, secretar) și diverse.

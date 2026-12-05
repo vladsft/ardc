@@ -13,6 +13,8 @@ const news = defineCollection({
     // optional cover image (path under public/), shown on cards and at the top of the article
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    // which part of the picture stays visible when it is cropped, e.g. "center 70%"
+    imagePosition: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

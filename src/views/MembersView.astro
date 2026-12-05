@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import { type Locale } from "../i18n/routes";
+import { sectionHref } from "../i18n/sections";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const copy = {
+  ro: {
+    title: "Membrii actuali",
+    description: "Componența actuală a Asociației Române de Drept Constituțional.",
+    eyebrow: "Membri",
+    intro:
+      "Componența actuală a asociației, cu titlul științific și afilierea instituțională a fiecărui membru.",
+    boardNote: "Componența Consiliului director este prezentată pe pagina Asociația.",
+    boardLink: "Organizare și conducere",
+    honoraryPresidents: "Președinți de onoare",
+    presidents: ["Prof. univ. dr. Elena-Simina Tănăsescu", "Prof. univ. dr. Mihai Bădescu"],
+    honoraryMembers: "Membri de onoare",
+    associates: "Membri asociați",
+    pending: "Lista va fi publicată după confirmarea ei de către asociație, cu acordul fiecărui membru.",
+  },
+  en: {
+    title: "Current members",
+    description: "The current composition of the Romanian Association of Constitutional Law.",
+    eyebrow: "Members",
+    intro:
+      "The current composition of the association, with each member's academic title and institutional affiliation.",
+    boardNote: "The composition of the Board of Directors is presented on the Association page.",
+    boardLink: "Organisation and leadership",
+    honoraryPresidents: "Honorary presidents",
+    presidents: ["Prof. Elena-Simina Tănăsescu", "Prof. Mihai Bădescu"],
+    honoraryMembers: "Honorary members",
+    associates: "Associate members",
+    pending: "The list will be published once confirmed by the association, with each member's consent.",
+  },
+}[locale];
+---
+
+<BaseLayout locale={locale} routeKey="members" title={copy.title} description={copy.description}>
+  <Hero size="compact" eyebrow={copy.eyebrow} title={copy.title} subtitle={copy.intro} />
+
+  <section class="section">
+    <div class="container">
+      <p class="board-note">
+        {copy.boardNote}
+        <a class="more-link" href={sectionHref("about", "organisation", locale)}>{copy.boardLink}</a>
+      </p>
+
+      <div class="group">
+        <h2>{copy.honoraryPresidents}</h2>
+        <ul>
+          {copy.presidents.map((name) => <li>{name}</li>)}
+        </ul>
+      </div>
+
+      <div class="group">
+        <h2>{copy.honoraryMembers}</h2>
+        <p class="placeholder-banner">{copy.pending}</p>
+      </div>
+
+      <div class="group">
+        <h2>{copy.associates}</h2>
+        <p class="placeholder-banner">{copy.pending}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .board-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    align-items: baseline;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  /* category on the left, names on the right */
+  .group {
+    display: grid;
+    grid-template-columns: minmax(14rem, 1fr) 2fr;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--color-line);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    font-size: var(--text-lg);
+  }
+
+  @media (max-width: 48rem) {
+    .group {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+</style>

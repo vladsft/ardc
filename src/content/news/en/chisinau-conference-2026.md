@@ -1,7 +1,7 @@
 ---
-title: "Partner of the conference \"The Survival of the Constitutional Tradition\", Chișinău 2026"
+title: "Academic cooperation with Moldova State University"
 date: 2026-03-28
-summary: "The ARDC was a partner of the third edition of the scientific conference \"The Survival of the Constitutional Tradition in the Patterns of European Constitutionalism\", held on 27 March 2026 by the Faculty of Law of Moldova State University."
+summary: "The ARDC was among the partners of the scientific conference \"The Survival of the Constitutional Tradition in the Patterns of European Constitutionalism\", held in Chișinău on 27 March 2026."
 translationId: chisinau-2026
 image: /images/chisinau-2026-afis.jpg
 imageAlt: "Cover of the programme of the conference \"The Survival of the Constitutional Tradition in the Patterns of European Constitutionalism\", third edition, Chișinău, 27 March 2026"

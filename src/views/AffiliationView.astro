@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { type Locale } from "../i18n/routes";
+import { sectionHref } from "../i18n/sections";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const copy = {
+  ro: {
+    title: "Afiliere internațională",
+    description:
+      "ARDC este membră a Asociației Internaționale de Drept Constituțional (IACL-AIDC), în calitate de asociație națională a României.",
+    eyebrow: "Asociația",
+    text: "ARDC este membră a Asociației Internaționale de Drept Constituțional (IACL-AIDC), în calitate de asociație națională a României. Cooperarea cu IACL-AIDC și participarea la manifestările organizate de aceasta figurează între obiectivele statutare ale asociației (art. 5 pct. 8 din statut).",
+    iaclTitle: "Asociația Internațională de Drept Constituțional (IACL-AIDC)",
+    more: "Cooperare internațională",
+  },
+  en: {
+    title: "International affiliation",
+    description:
+      "The ARDC is a member of the International Association of Constitutional Law (IACL-AIDC), as the national association of Romania.",
+    eyebrow: "The Association",
+    text: "The ARDC is a member of the International Association of Constitutional Law (IACL-AIDC), as the national association of Romania. Cooperation with the IACL-AIDC and participation in the events it organises are among the association's statutory objectives (art. 5 point 8 of the statute).",
+    iaclTitle: "International Association of Constitutional Law (IACL-AIDC)",
+    more: "International cooperation",
+  },
+}[locale];
+---
+
+<BaseLayout locale={locale} routeKey="affiliation" title={copy.title} description={copy.description}>
+  <Hero size="compact" eyebrow={copy.eyebrow} title={copy.title} />
+
+  <section class="section">
+    <div class="container split">
+      <SectionHeading title={copy.iaclTitle} />
+      <div class="text">
+        <p class="lead">{copy.text}</p>
+        <div class="more-links">
+          <a class="more-link" href="https://www.iacl-aidc.org/" rel="noopener">www.iacl-aidc.org</a>
+          <a class="more-link" href={sectionHref("activity", "international", locale)}>{copy.more}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

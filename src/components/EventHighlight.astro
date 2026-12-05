@@ -18,7 +18,7 @@ const day = event.endDate ? `${date.getDate()}–${eventDate(event.endDate).getD
 ---
 
 <article
-  class:list={["event", { "has-image": !!event.image }]}
+  class:list={["event", { "has-image": !!event.image, wide: !!event.imageWide }]}
   data-event-date={event.endDate ?? event.date}
 >
   {
@@ -63,9 +63,9 @@ const day = event.endDate ? `${date.getDate()}–${eventDate(event.endDate).getD
     display: flex;
     gap: var(--space-3);
     align-items: stretch;
-    background: var(--color-bg);
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-left: 3px solid var(--color-accent);
+    border-left: 3px solid var(--color-line);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
     padding: var(--space-3);
@@ -83,6 +83,19 @@ const day = event.endDate ? `${date.getDate()}–${eventDate(event.endDate).getD
   .poster img {
     width: 100%;
     height: auto;
+  }
+
+  /* landscape picture: a banner across the top, with the date and text below it */
+  .wide {
+    flex-wrap: wrap;
+  }
+
+  .wide .poster {
+    flex: 0 0 100%;
+  }
+
+  .wide .details {
+    flex: 1;
   }
 
   .date-block {

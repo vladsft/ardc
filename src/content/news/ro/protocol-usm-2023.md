@@ -1,7 +1,7 @@
 ---
 title: "Protocol de colaborare cu Universitatea de Stat din Moldova"
 date: 2023-03-27
-summary: "ARDC și Universitatea de Stat din Moldova au semnat un protocol de colaborare privind organizarea de evenimente comune, schimbul de informații și cercetarea științifică în parteneriat."
+summary: "Asociația a anunțat încheierea unui protocol de colaborare cu Universitatea de Stat din Moldova, având ca obiect cooperarea în domeniul manifestărilor științifice și al cercetării."
 translationId: usm-2023
 ---
 

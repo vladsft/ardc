@@ -1,7 +1,7 @@
 ---
 title: "ARDC at the World Congress of Constitutional Law, Bogotá 2026"
 date: 2026-07-16
-summary: "The association was represented at the 12th World Congress of Constitutional Law (WCCL 2026), which gathered over 2,500 participants from five continents in Bogotá, by ARDC President Prof. Marieta Safta and Honorary President Prof. Elena-Simina Tănăsescu."
+summary: "The ARDC was represented at the 12th World Congress of Constitutional Law (6–10 July 2026) by Prof. Marieta Safta and Prof. Elena-Simina Tănăsescu. The association's President also took part in the IACL General Assembly, which elected its leadership for 2026–2030."
 translationId: bogota-2026
 image: /images/bogota-2026-1.jpg
 imageAlt: "Prof. Marieta Safta in front of the World Congress of Constitutional Law 2026 banner, Universidad Externado de Colombia"

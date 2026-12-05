@@ -5,7 +5,7 @@ summary: "Președinta ARDC face parte din Consiliul de experți care desemnează
 translationId: book-of-the-year-2026
 ---
 
-Președinta Consiliului Director al ARDC, prof. univ. dr. **Marieta Safta**, a fost invitată să facă parte din **Consiliul de experți (Expert Council)** al premiului **Book of the Year 2025**, acordat de International Forum on the Future of Constitutionalism, forumul internațional condus de prof. Richard Albert (University of Texas at Austin).
+Președinta Consiliului director al ARDC, prof. univ. dr. **Marieta Safta**, a fost invitată să facă parte din **Consiliul de experți (Expert Council)** al premiului **Book of the Year 2025**, acordat de International Forum on the Future of Constitutionalism, forumul internațional condus de prof. Richard Albert (University of Texas at Austin).
 
 Consiliul reunește constituționaliști din șapte țări: Antonia Baraggia (Italia), Berihun Gebeye (Etiopia), Masahiko Kinoshita (Japonia), Virginie Kuoch (Franța), Emilio Meyer (Brazilia), Jaime Olaiz-González (Mexic) și Marieta Safta (România). Nominalizările au fost deschise în ianuarie 2026, iar selecția este realizată în întregime de Consiliul de experți.
 

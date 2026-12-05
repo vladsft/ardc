@@ -1,0 +1,150 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import { type Locale } from "../i18n/routes";
+import { formatEventDate, useTranslations } from "../i18n/utils";
+import { eventsByDate, type EventItem } from "../data/events";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const copy = {
+  ro: {
+    title: "Arhiva activităților",
+    description:
+      "Evenimente, comunicări și contribuții științifice ale Asociației Române de Drept Constituțional, organizate cronologic.",
+    eyebrow: "Activitate științifică",
+    intro:
+      "Evenimente, comunicări și contribuții științifice din anii anteriori, organizate cronologic și însoțite, acolo unde sunt disponibile, de programe, documente și materiale foto.",
+    pending:
+      "Arhiva edițiilor anterioare ale Mesei rotunde anuale va fi completată pe baza documentelor asociației.",
+  },
+  en: {
+    title: "Archive of activities",
+    description:
+      "Events, papers and scientific contributions of the Romanian Association of Constitutional Law, in chronological order.",
+    eyebrow: "Scientific activity",
+    intro:
+      "Events, papers and scientific contributions from previous years, in chronological order and accompanied, where available, by programmes, documents and photographs.",
+    pending:
+      "The archive of earlier editions of the Annual Roundtable will be completed from the association's records.",
+  },
+}[locale];
+
+// newest year first, newest event first within a year
+const byYear = new Map<string, EventItem[]>();
+for (const event of [...eventsByDate].reverse()) {
+  const year = event.date.slice(0, 4);
+  byYear.set(year, [...(byYear.get(year) ?? []), event]);
+}
+---
+
+<BaseLayout locale={locale} routeKey="archive" title={copy.title} description={copy.description}>
+  <Hero size="compact" eyebrow={copy.eyebrow} title={copy.title} subtitle={copy.intro} />
+
+  <section class="section">
+    <div class="container">
+      {
+        [...byYear].map(([year, items]) => (
+          <div class="year">
+            <h2>{year}</h2>
+            <ol>
+              {items.map((event) => (
+                <li class="box">
+                  <p class="eyebrow">{event.kind[locale]}</p>
+                  <h3>{event.title[locale]}</h3>
+                  <p class="meta">
+                    <time datetime={event.date}>{formatEventDate(event, locale)}</time> · {event.venue[locale]}
+                  </p>
+                  <p class="summary">{event.summary[locale]}</p>
+                  <div class="more-links">
+                    {event.href && (
+                      <a class="more-link" href={event.href[locale]}>
+                        {t("event.details")}
+                      </a>
+                    )}
+                    {event.document && (
+                      <a class="more-link" href={event.document.href}>
+                        {event.document.label[locale]}
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))
+      }
+      <p class="placeholder-banner pending">{copy.pending}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* the year on the left, its events on the right */
+  .year {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .year:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  h2 {
+    font-size: var(--text-3xl);
+    line-height: 1;
+    color: var(--color-line);
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    margin-block: 0.3rem;
+  }
+
+  .meta,
+  .summary {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .summary {
+    margin-top: 0.5rem;
+    max-width: 52rem;
+  }
+
+  .pending {
+    margin-top: var(--space-3);
+  }
+
+  @media (max-width: 48rem) {
+    .year {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    h2 {
+      position: static;
+      font-size: var(--text-2xl);
+    }
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
-title: "ARDC at World Constitution Day 2026, Lugano"
+title: "World Constitution Day, Lugano 2026"
 date: 2026-08-01
-summary: "On World Constitution Day, celebrated in Lugano, Prof. Marieta Safta presented on constitutional justice in the face of new challenges, from artificial intelligence to global governance."
+summary: "At the events devoted to World Constitution Day, held in Lugano, Prof. Marieta Safta gave a presentation on constitutional justice in the face of the challenges of artificial intelligence and contemporary governance."
 translationId: world-constitution-day-2026
 ---
 

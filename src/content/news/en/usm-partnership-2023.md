@@ -1,7 +1,7 @@
 ---
 title: "Collaboration protocol with Moldova State University"
 date: 2023-03-27
-summary: "The ARDC and Moldova State University signed a collaboration protocol covering joint events, exchange of information and scientific research in partnership."
+summary: "The association announced the conclusion of a collaboration protocol with Moldova State University, covering cooperation in the field of scientific events and research."
 translationId: usm-2023
 ---
 

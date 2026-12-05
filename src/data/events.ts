@@ -19,6 +19,8 @@ export interface EventItem {
   href?: Localized;
   image?: string;
   imageAlt?: Localized;
+  /** set for landscape pictures: shown as a banner above the text, not as a narrow poster beside it */
+  imageWide?: boolean;
   /** extra document, e.g. the programme */
   document?: { href: string; label: Localized };
 }
@@ -30,6 +32,21 @@ export interface EventItem {
  */
 export const events: EventItem[] = [
   {
+    id: "protocol-usm-2023",
+    date: "2023-03-27",
+    kind: { ro: "Protocol de colaborare", en: "Collaboration protocol" },
+    title: {
+      ro: "Protocol de colaborare cu Universitatea de Stat din Moldova",
+      en: "Collaboration protocol with Moldova State University",
+    },
+    venue: { ro: "Universitatea de Stat din Moldova, Chișinău", en: "Moldova State University, Chișinău" },
+    summary: {
+      ro: "Protocol având ca obiect cooperarea în domeniul manifestărilor științifice și al cercetării.",
+      en: "A protocol on cooperation in the field of scientific events and research.",
+    },
+    href: { ro: "/noutati/protocol-usm-2023/", en: "/en/news/usm-partnership-2023/" },
+  },
+  {
     id: "masa-rotunda-2025",
     date: "2025-10-10",
     kind: { ro: "Masa rotundă anuală · ediția a XXVI-a", en: "Annual Roundtable · 26th edition" },
@@ -39,8 +56,8 @@ export const events: EventItem[] = [
     },
     venue: { ro: "CEREFREA Villa Noël, București", en: "CEREFREA Villa Noël, Bucharest" },
     summary: {
-      ro: "Discursul președintei Curții Constituționale, prof. Elena-Simina Tănăsescu, două secțiuni de dezbateri, intervenția invitatului special prof. Gonzalo Ramírez Cleves (Universidad Externado de Colombia) despre Congresul Mondial 2026 și Adunarea Generală a asociației.",
-      en: "The address of the President of the Constitutional Court, Prof. Elena-Simina Tănăsescu, two debate sections, a talk by special guest Prof. Gonzalo Ramírez Cleves (Universidad Externado de Colombia) on the 2026 World Congress, and the association's General Assembly.",
+      ro: "Ediția a XXVI-a a fost consacrată raporturilor dintre securitate, libertate și garanțiile constituționale, din perspectiva dreptului național, european și internațional.",
+      en: "The 26th edition was devoted to the relations between security, freedom and constitutional guarantees, from the perspective of national, European and international law.",
     },
     href: { ro: "/noutati/masa-rotunda-2025/", en: "/en/news/annual-roundtable-2025/" },
     image: "/images/masa-rotunda-2025-afis.jpg",
@@ -56,7 +73,7 @@ export const events: EventItem[] = [
     },
     venue: { ro: "Universitatea de Stat din Moldova, Chișinău", en: "Moldova State University, Chișinău" },
     summary: {
-      ro: "ARDC a fost partener al celei de-a III-a ediții a conferinței organizate de Facultatea de Drept a Universității de Stat din Moldova.",
+      ro: "ARDC a figurat printre partenerii celei de-a III-a ediții a conferinței organizate de Facultatea de Drept a Universității de Stat din Moldova.",
       en: "The ARDC was a partner of the third edition of the conference organised by the Faculty of Law of Moldova State University.",
     },
     href: { ro: "/noutati/conferinta-chisinau-2026/", en: "/en/news/chisinau-conference-2026/" },
@@ -74,8 +91,8 @@ export const events: EventItem[] = [
     },
     venue: { ro: "Universidad Externado de Colombia, Bogotá", en: "Universidad Externado de Colombia, Bogotá" },
     summary: {
-      ro: "„Sustainable Constitutionalism: Answers for a Changing World”: peste 2.500 de participanți de pe cinci continente. ARDC a fost reprezentată de prof. Marieta Safta și prof. Elena-Simina Tănăsescu.",
-      en: "\"Sustainable Constitutionalism: Answers for a Changing World\": over 2,500 participants from five continents. The ARDC was represented by Prof. Marieta Safta and Prof. Elena-Simina Tănăsescu.",
+      ro: "ARDC a fost reprezentată la congresul „Sustainable Constitutionalism: Answers for a Changing World” de prof. univ. dr. Marieta Safta și prof. univ. dr. Elena-Simina Tănăsescu.",
+      en: "The ARDC was represented at the congress \"Sustainable Constitutionalism: Answers for a Changing World\" by Prof. Marieta Safta and Prof. Elena-Simina Tănăsescu.",
     },
     href: { ro: "/noutati/congresul-mondial-bogota-2026/", en: "/en/news/world-congress-bogota-2026/" },
     image: "/images/bogota-2026-1.jpg",
@@ -88,10 +105,10 @@ export const events: EventItem[] = [
     id: "ziua-mondiala-a-constitutiei-2026",
     date: "2026-08-01",
     kind: { ro: "Eveniment internațional", en: "International event" },
-    title: { ro: "World Constitution Day", en: "World Constitution Day" },
+    title: { ro: "Ziua Mondială a Constituției", en: "World Constitution Day" },
     venue: { ro: "Lugano, Elveția", en: "Lugano, Switzerland" },
     summary: {
-      ro: "Prof. Marieta Safta a vorbit despre justiția constituțională în fața provocărilor inteligenței artificiale și ale guvernanței globale.",
+      ro: "Prof. univ. dr. Marieta Safta a susținut o prezentare despre justiția constituțională în fața provocărilor inteligenței artificiale și ale guvernanței contemporane.",
       en: "Prof. Marieta Safta spoke on constitutional justice in the face of artificial intelligence and global governance.",
     },
     href: { ro: "/noutati/ziua-mondiala-a-constitutiei-2026/", en: "/en/news/world-constitution-day-2026/" },
@@ -110,8 +127,8 @@ export const events: EventItem[] = [
       en: "CEREFREA Villa Noël, 6 Émile Zola Street, Bucharest",
     },
     summary: {
-      ro: "Două paneluri cu invitați din România, Ungaria și Republica Moldova despre regresul democratic, democrația defensivă, dezinformare și noul cadru european privind influența politică online, urmate de Adunarea Generală a asociației. Lucrările vor fi publicate în Revista de Drept Constituțional nr. 2/2026.",
-      en: "Two panels with speakers from Romania, Hungary and the Republic of Moldova on democratic backsliding, defensive democracy, disinformation and the new European framework on online political influence, followed by the association's General Assembly. The papers will be published in the Constitutional Law Review, issue 2/2026.",
+      ro: "Programul ediției a XXVII-a a inclus intervenții consacrate relației dintre democrație, legitimitate și discursul politic contemporan, precum și unor probleme privind populismul, dezinformarea și limitele exercitării puterii.",
+      en: "The programme of the 27th edition included talks on the relationship between democracy, legitimacy and contemporary political discourse, and on issues of populism, disinformation and the limits of the exercise of power.",
     },
     href: { ro: "/noutati/masa-rotunda-2026-raport/", en: "/en/news/annual-roundtable-2026-report/" },
     image: "/images/masa-rotunda-2026-afis.jpg",
@@ -131,7 +148,7 @@ export const events: EventItem[] = [
     },
     venue: { ro: "CEREFREA Villa Noël, București", en: "CEREFREA Villa Noël, Bucharest" },
     summary: {
-      ro: "ARDC a fost prezentă prin mai mulți membri. Prof. Marieta Safta a transmis mesajul asociației și a susținut comunicarea „Cultura constituțională și reziliența statului de drept”.",
+      ro: "ARDC a fost prezentă prin mai mulți membri. Prof. univ. dr. Marieta Safta a transmis mesajul asociației și a susținut comunicarea „Cultura constituțională și reziliența statului de drept”.",
       en: "The ARDC was present through several of its members. Prof. Marieta Safta delivered the association's message and presented the paper \"Constitutional culture and the resilience of the rule of law\".",
     },
     href: {
@@ -157,6 +174,12 @@ export const events: EventItem[] = [
       en: "Organised by the ARDC with the \"Acad. Andrei Rădulescu\" Legal Research Institute of the Romanian Academy and the CDCIP. Debates on the supremacy of the Constitution, the balance of powers, constitutional case law and the limits of a possible revision, plus the signing of a cooperation agreement between the three institutions.",
     },
     href: { ro: "/noutati/constitutia-35-de-ani/", en: "/en/news/constitution-35-years/" },
+    image: "/images/constitutia-35-afis.jpg",
+    imageWide: true,
+    imageAlt: {
+      ro: "Afișul conferinței „35 de ani de la adoptarea Constituției României”",
+      en: "Poster of the conference \"35 Years since the Adoption of the Constitution of Romania\"",
+    },
   },
 ];
 

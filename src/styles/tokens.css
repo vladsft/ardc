@@ -1,26 +1,31 @@
-/* ARDC design tokens: deep blue, heraldic gold, soft cream */
+/* ARDC design tokens */
 :root {
-  /* Color */
-  --color-primary: #1b2a4a;
-  --color-primary-dark: #111d36;
-  --color-primary-soft: #2a3d66;
-  --color-primary-tint: #eef1f7;
-  --color-accent: #a9852f;
-  --color-accent-light: #d9bc6b;
-  --color-accent-tint: #f7f0dd;
+  /* Color: deep navy, warm ivory, sober burgundy, matte bronze */
+  --color-primary: #142638;
+  --color-primary-dark: #0c1a28;
+  --color-primary-soft: #22394f;
+  --color-primary-tint: #e4e2da;
+  /* burgundy: discreet accents and editorial marks (eyebrows, dates, active states) */
+  --color-accent: #8a343c;
+  /* bronze: fine lines and details, and accent text on dark backgrounds */
+  --color-accent-light: #b49a6a;
+  --color-accent-tint: #ece2d3;
+  --color-line: #b49a6a;
   --tricolor-blue: #002b7f;
   --tricolor-yellow: #fcd116;
   --tricolor-red: #ce1126;
-  --color-bg: #fffefb;
-  --color-bg-alt: #f7f4ec;
-  --color-text: #24304a;
-  --color-text-muted: #5d6a85;
-  --color-text-on-dark: #f0f2f7;
-  --color-text-muted-on-dark: #b3bdd2;
-  --color-border: #e7e2d6;
+  /* ivory page, slightly darker bands, lighter boxes */
+  --color-bg: #f2ede3;
+  --color-bg-alt: #eae3d5;
+  --color-surface: #fbf8f1;
+  --color-text: #1c2a3a;
+  --color-text-muted: #55606d;
+  --color-text-on-dark: #f0ede6;
+  --color-text-muted-on-dark: #b5bcc6;
+  --color-border: #dcd3c1;
 
   /* Typography */
-  --font-display: "Playfair Display Variable", Georgia, "Times New Roman", serif;
+  --font-display: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
   --font-body: "Inter Variable", system-ui, -apple-system, sans-serif;
   --text-xs: 0.78rem;
   --text-sm: 0.9rem;

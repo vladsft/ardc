@@ -38,7 +38,8 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
   color: var(--color-primary);
   text-wrap: balance;
 }
@@ -65,7 +66,7 @@ p {
 
 a {
   color: var(--color-primary);
-  text-decoration-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  text-decoration-color: var(--color-line);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
@@ -206,7 +207,7 @@ a:hover {
 
 /* ---------- Boxed surface shared by plain boxes in pages ---------- */
 .box {
-  background: var(--color-bg);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -260,6 +261,20 @@ a:hover {
   margin-top: 0.35em;
 }
 
+/* two pictures in one paragraph sit side by side */
+.prose p:has(> img + img) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-2);
+  align-items: start;
+}
+
+.prose img {
+  max-width: min(100%, 24rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
 .prose blockquote {
   border-left: 3px solid var(--color-accent);
   padding-left: var(--space-2);
@@ -300,8 +315,77 @@ a:hover {
 .placeholder-banner {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
-  background: var(--color-bg-alt);
+  background: var(--color-surface);
   border: 1px dashed var(--color-border);
   border-radius: var(--radius);
   padding: var(--space-1) var(--space-2);
+}
+
+/* ---------- Editorial pieces ---------- */
+/* link that closes a block of text: "Despre asociație →" */
+.more-link {
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.more-link::after {
+  content: " →";
+}
+
+.more-link:hover {
+  color: var(--color-primary);
+}
+
+.more-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: var(--space-2);
+}
+
+/* heading on the left, text on the right */
+.split {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) 2fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.split > .section-heading {
+  margin-bottom: 0;
+}
+
+.split .text > * + * {
+  margin-top: var(--space-2);
+}
+
+.split .text {
+  max-width: 46rem;
+}
+
+.subheading {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.editor-note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+@media (max-width: 60rem) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
 }

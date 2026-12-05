@@ -3,6 +3,8 @@ title: "Conferință aniversară: 35 de ani de la adoptarea Constituției Român
 date: 2026-11-03
 summary: "La 8 decembrie 2026, ora 13:00, ARDC organizează, împreună cu Institutul de Cercetări Juridice al Academiei Române și CDCIP, conferința „Constituția între stabilitate și reformă”. Cu acest prilej se semnează un acord de colaborare între cele trei instituții."
 translationId: constitution-35
+image: /images/constitutia-35-afis.jpg
+imageAlt: "Afișul conferinței științifice aniversare „35 de ani de la adoptarea Constituției României. Constituția între stabilitate și reformă”, 8 decembrie 2026, ora 13:00"
 ---
 
 Cu prilejul împlinirii a **35 de ani de la aprobarea prin referendum a Constituției României din 1991**, Asociația Română de Drept Constituțional, în parteneriat cu **Institutul de Cercetări Juridice „Acad. Andrei Rădulescu” al Academiei Române** și cu **Centrul de Drept Constituțional și Instituții Politice (CDCIP)** din cadrul Facultății de Drept a Universității din București, organizează conferința științifică aniversară **„35 de ani de la adoptarea Constituției României. Constituția între stabilitate și reformă”**.
@@ -26,7 +28,7 @@ Dezbaterile vor reuni personalități ale mediului academic și juridic și vor 
 
 ## Un acord de colaborare
 
-Un moment important al evenimentului îl va constitui **semnarea acordului de colaborare științifică și academică** între cele trei instituții organizatoare. Inițiativa concretizează unul dintre obiectivele asumate de ARDC în cadrul Adunării Generale: extinderea parteneriatelor instituționale și dezvoltarea unor proiecte comune de cercetare, dialog și cooperare academică.
+Un moment important al evenimentului îl va constitui **semnarea acordului de colaborare științifică și academică** între cele trei instituții organizatoare. Inițiativa concretizează unul dintre obiectivele asumate de ARDC în cadrul Adunării generale: extinderea parteneriatelor instituționale și dezvoltarea unor proiecte comune de cercetare, dialog și cooperare academică.
 
 ## Invitație
 

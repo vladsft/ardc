@@ -21,8 +21,8 @@ const { eyebrow, title, subtitle, size = "large" } = Astro.props;
           <stop offset="1" stop-color="var(--color-primary-soft)"></stop>
         </linearGradient>
         <radialGradient id="hero-glow" cx="0.82" cy="0.25" r="0.7">
-          <stop offset="0" stop-color="#d9bc6b" stop-opacity="0.22"></stop>
-          <stop offset="1" stop-color="#d9bc6b" stop-opacity="0"></stop>
+          <stop offset="0" stop-color="#b49a6a" stop-opacity="0.22"></stop>
+          <stop offset="1" stop-color="#b49a6a" stop-opacity="0"></stop>
         </radialGradient>
       </defs>
       <rect width="1600" height="700" fill="url(#hero-bg)"></rect>
@@ -90,7 +90,7 @@ const { eyebrow, title, subtitle, size = "large" } = Astro.props;
 
   h1 {
     color: #fff;
-    max-width: 21ch;
+    max-width: 24ch;
   }
 
   .compact h1 {
@@ -99,7 +99,7 @@ const { eyebrow, title, subtitle, size = "large" } = Astro.props;
 
   .subtitle {
     margin-top: var(--space-2);
-    max-width: 34rem;
+    max-width: 38rem;
     font-size: var(--text-lg);
     line-height: 1.55;
     color: var(--color-text-muted-on-dark);
@@ -116,15 +116,19 @@ const { eyebrow, title, subtitle, size = "large" } = Astro.props;
     display: none;
   }
 
-  /* outline buttons sit on the dark hero backdrop */
-  .actions :global(.button.outline) {
-    color: #fff;
-    border-color: rgb(255 255 255 / 0.55);
+  /* the single editorial link of the first screen */
+  .actions :global(a.text-link) {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-accent-light);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-accent-light) 55%, transparent);
+    padding-bottom: 0.15rem;
   }
 
-  .actions :global(.button.outline:hover) {
-    color: var(--color-accent-light);
-    border-color: var(--color-accent-light);
+  .actions :global(a.text-link:hover) {
+    color: #fff;
+    border-bottom-color: #fff;
   }
 
   .curve {

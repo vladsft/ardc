@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import NewsCard from "../components/NewsCard.astro";
+import SectionHeading from "../components/SectionHeading.astro";
 import { routes, type Locale } from "../i18n/routes";
 
 interface Props {
@@ -13,16 +14,28 @@ const { locale } = Astro.props;
 
 const copy = {
   ro: {
-    title: "Noutăți",
-    description: "Anunțuri și noutăți din activitatea Asociației Române de Drept Constituțional.",
-    heroTitle: "Din viața asociației",
-    heroSubtitle: "Evenimente, congrese și parteneriate: ce s-a mai întâmplat în comunitatea noastră.",
+    title: "Actualitate",
+    description:
+      "Manifestări științifice, participări internaționale, proiecte de cercetare și informații privind activitatea Asociației Române de Drept Constituțional.",
+    heroTitle: "Actualitate academică",
+    heroSubtitle:
+      "Manifestări științifice, participări internaționale, proiecte de cercetare și informații privind activitatea Asociației Române de Drept Constituțional.",
+    archiveTitle: "Arhiva activităților",
+    archiveText:
+      "Evenimente, comunicări și contribuții științifice din anii anteriori, organizate cronologic și însoțite, acolo unde sunt disponibile, de programe, documente și materiale foto.",
+    archiveLink: "Consultă arhiva",
   },
   en: {
     title: "News",
-    description: "Announcements and news from the activity of the Romanian Association of Constitutional Law.",
-    heroTitle: "From the life of the association",
-    heroSubtitle: "Events, congresses and partnerships: what's been happening in our community.",
+    description:
+      "Scientific events, international participation, research projects and information on the activity of the Romanian Association of Constitutional Law.",
+    heroTitle: "Academic news",
+    heroSubtitle:
+      "Scientific events, international participation, research projects and information on the activity of the Romanian Association of Constitutional Law.",
+    archiveTitle: "Archive of activities",
+    archiveText:
+      "Events, papers and scientific contributions from previous years, in chronological order and accompanied, where available, by programmes, documents and photographs.",
+    archiveLink: "Browse the archive",
   },
 }[locale];
 
@@ -48,10 +61,21 @@ const news = (await getCollection("news", ({ id, data }) => id.startsWith(prefix
               summary={entry.data.summary}
               image={entry.data.image}
               imageAlt={entry.data.imageAlt}
+              imagePosition={entry.data.imagePosition}
               href={`${routes.news[locale]}${entry.id.replace(prefix, "")}/`}
             />
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container split">
+      <SectionHeading title={copy.archiveTitle} />
+      <div class="text">
+        <p>{copy.archiveText}</p>
+        <p><a class="more-link" href={routes.archive[locale]}>{copy.archiveLink}</a></p>
       </div>
     </div>
   </section>

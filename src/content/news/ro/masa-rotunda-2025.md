@@ -29,4 +29,4 @@ Lucrările s-au desfășurat în două secțiuni, *Securitatea și ordinea const
 
 Sesiunea de închidere l-a avut ca invitat pe prof. **Gonzalo Ramírez Cleves** (Universidad Externado de Colombia), fost judecător al Curții Constituționale a Columbiei, editor-șef al revistei *Derecho del Estado* și membru al echipei de coordonare a Congresului Mondial de Drept Constituțional 2026. Domnia sa a prezentat obiectivele și temele centrale ale WCCL 2026 și a adresat membrilor ARDC invitația de a participa la congresul de la Bogotá, invitație onorată în iulie 2026.
 
-Ediția s-a încheiat cu **Adunarea Generală a asociației**. Mesajele și comunicările prezentate au fost reunite într-un raport publicat pe pagina de Facebook a asociației.
+Ediția s-a încheiat cu **Adunarea generală a asociației**. Mesajele și comunicările prezentate au fost reunite într-un raport publicat pe pagina de Facebook a asociației.

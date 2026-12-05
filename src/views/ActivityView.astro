@@ -5,8 +5,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import Card from "../components/Card.astro";
 import EventHighlight from "../components/EventHighlight.astro";
 import EventCalendar from "../components/EventCalendar.astro";
-import MembershipCTA from "../components/MembershipCTA.astro";
-import type { Locale } from "../i18n/routes";
+import { routes, type Locale } from "../i18n/routes";
 import { sectionId } from "../i18n/sections";
 import { formatEventDate } from "../i18n/utils";
 import { events, eventsByDate } from "../data/events";
@@ -17,7 +16,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const id = (key: string) => sectionId("activity", key, locale);
-const news = (ro: string, en: string) => (locale === "ro" ? `/noutati/${ro}/` : `/en/news/${en}/`);
+const news = (ro: string, en: string) => (locale === "ro" ? "/noutati/" + ro + "/" : "/en/news/" + en + "/");
 
 const agenda = [...eventsByDate].reverse();
 const roundtables = ["masa-rotunda-2026", "masa-rotunda-2025"].map(
@@ -26,153 +25,155 @@ const roundtables = ["masa-rotunda-2026", "masa-rotunda-2025"].map(
 
 const copy = {
   ro: {
-    title: "Activitate",
+    title: "Activitate științifică",
     description:
-      "Calendarul evenimentelor, Masa rotundă anuală, participarea la Congresul Mondial de Drept Constituțional, parteneriatele academice și publicațiile promovate de Asociația Română de Drept Constituțional.",
-    heroTitle: "Ce facem",
-    heroSubtitle:
-      "Dezbatere, cercetare și cooperare în dreptul constituțional, de la Masa rotundă de la Villa Noël la Congresul Mondial de la Bogotá.",
-    calendarEyebrow: "Agendă",
-    calendarTitle: "Calendarul evenimentelor",
-    roundtableEyebrow: "Evenimentul emblematic",
-    roundtableTitle: "Masa rotundă anuală",
-    roundtableLead:
-      "În fiecare toamnă, comunitatea constituționaliștilor se adună la București în jurul unei mari teme. Profesori, judecători, cercetători, avocați și doctoranzi dezbat față în față, într-o tradiție academică ajunsă la cea de-a XXVII-a ediție. Masa rotundă este organizată împreună cu Centrul de Drept Constituțional și Instituții Politice (CDCIP) al Facultății de Drept a Universității din București și găzduită de CEREFREA Villa Noël, iar în încheierea ei se reunește Adunarea Generală a asociației.",
-    internationalEyebrow: "În lume",
-    internationalTitle: "Prezența internațională",
-    internationalLead:
-      "Ca asociație națională afiliată IACL-AIDC, ARDC ia parte atât la viața instituțională a rețelei mondiale, cât și la programul ei științific.",
-    international: [
+      "Manifestări științifice, cooperare academică internațională, parteneriate instituționale, cercetare și publicații ale Asociației Române de Drept Constituțional.",
+    eyebrow: "ARDC",
+    intro:
+      "Activitatea Asociației Române de Drept Constituțional urmărește aprofundarea studiului dreptului constituțional prin cercetare științifică, schimb de idei și cooperare cu instituții și organizații de specialitate.",
+    eventsTitle: "Manifestări științifice",
+    roundtableSub: "Masa rotundă anuală de drept constituțional",
+    roundtable:
+      "Masa rotundă anuală reunește contribuții academice și profesionale dedicate unor probleme actuale ale dreptului constituțional. Temele abordate reflectă evoluțiile doctrinei, ale jurisprudenței constituționale și ale practicii instituționale, precum și raporturile dintre dreptul constituțional național, european și comparat.",
+    editionNotes: {
+      "masa-rotunda-2026":
+        "Programul ediției a XXVII-a a inclus intervenții consacrate relației dintre democrație, legitimitate și discursul politic contemporan, precum și unor probleme privind populismul, dezinformarea și limitele exercitării puterii.",
+      "masa-rotunda-2025":
+        "Ediția a XXVI-a a fost consacrată raporturilor dintre securitate, libertate și garanțiile constituționale, din perspectiva dreptului național, european și internațional.",
+    } as Record<string, string>,
+    calendarSub: "Calendarul manifestărilor",
+    archiveLink: "Arhiva activităților",
+    intlTitle: "Cooperare academică internațională",
+    intl: [
+      "Problemele constituționale contemporane depășesc adesea limitele unui singur sistem juridic. Studiul lor presupune confruntarea argumentelor doctrinare și jurisprudențiale, precum și examinarea experiențelor instituționale din diferite state.",
+      "Cooperarea internațională este unul dintre obiectivele statutare ale asociației (art. 5 pct. 8 din statut). Prin delegații săi, ARDC participă la lucrările IACL-AIDC și la congresele mondiale de drept constituțional, precum și la alte manifestări științifice internaționale.",
+    ],
+    participationsSub: "Participări internaționale",
+    participations: [
       {
         meta: "Bogotá · 6–10 iulie 2026",
         title: "Al XII-lea Congres Mondial de Drept Constituțional",
-        text: "Congresul „Sustainable Constitutionalism: Answers for a Changing World” a reunit peste 2.500 de participanți de pe cinci continente. Președinta ARDC, prof. Marieta Safta, și președinta de onoare, prof. Elena-Simina Tănăsescu, au participat la Council Meeting al IACL, unde a fost aleasă conducerea pentru mandatul 2026-2030, condusă de prof. Selin Esen, la workshopurile despre independența justiției și dialogul constituțional, la exercițiul deliberativ „Mini-Public on Democracy as a Human Right”, la panelul femeilor președinte ale curților constituționale și la sesiunea „Ius constitutionale commune în America Latină și Europa”.",
-        link: "Comunicatul complet",
+        text: "ARDC a fost reprezentată de prof. univ. dr. Marieta Safta și prof. univ. dr. Elena-Simina Tănăsescu. Președintele asociației a participat și la Adunarea generală a IACL, care a ales conducerea acesteia pentru perioada 2026–2030.",
         href: news("congresul-mondial-bogota-2026", "world-congress-bogota-2026"),
       },
       {
         meta: "Lugano · 1 august 2026",
-        title: "World Constitution Day",
-        text: "ARDC a marcat Ziua Mondială a Constituției la Lugano, unde prof. Marieta Safta a vorbit despre justiția constituțională în fața provocărilor inteligenței artificiale și ale guvernanței globale, printr-o prezentare susținută simbolic de un avatar generat cu inteligență artificială.",
-        link: "Comunicatul complet",
+        title: "Ziua Mondială a Constituției",
+        text: "La manifestările dedicate Zilei Mondiale a Constituției, prof. univ. dr. Marieta Safta a susținut o prezentare despre justiția constituțională în fața provocărilor inteligenței artificiale și ale guvernanței contemporane.",
         href: news("ziua-mondiala-a-constitutiei-2026", "world-constitution-day-2026"),
       },
       {
-        meta: "Rețeaua IACL-AIDC",
-        title: "Book of the Year și invitați de marcă",
-        text: "Președinta asociației face parte din Consiliul de experți al premiului Book of the Year 2025 al International Forum on the Future of Constitutionalism. La Masa rotundă din 2025 invitatul special a fost prof. Gonzalo Ramírez Cleves, unul dintre artizanii Congresului de la Bogotá. Asociația semnalează constant pe pagina sa de Facebook apelurile, seminariile și dezbaterile din rețea.",
-        link: "Comunicatul complet",
-        href: news("consiliul-de-experti-book-of-the-year-2026", "book-of-the-year-expert-council-2026"),
+        meta: "Chișinău · 27 martie 2026",
+        title: "Cooperare academică cu Universitatea de Stat din Moldova",
+        text: "ARDC a figurat printre partenerii conferinței științifice „Survivanța tradiției constituționale în tiparele constituționalismului european”.",
+        href: news("conferinta-chisinau-2026", "chisinau-conference-2026"),
       },
     ],
-    partnersEyebrow: "Împreună",
-    partnersTitle: "Parteneriate și cooperare",
-    partners: [
-      {
-        title: "IACL-AIDC",
-        text: "Suntem asociația națională română afiliată Asociației Internaționale de Drept Constituțional, forumul mondial al constituționaliștilor, prezent pe toate continentele. Participăm la congresele mondiale și la reuniunile statutare ale rețelei.",
-      },
-      {
-        title: "CDCIP și CEREFREA Villa Noël",
-        text: "Masa rotundă anuală este organizată împreună cu Centrul de Drept Constituțional și Instituții Politice al Facultății de Drept a Universității din București și găzduită de Centrul Regional Francofon de Cercetări Avansate în Științe Sociale, CEREFREA Villa Noël.",
-      },
-      {
-        title: "Universitatea de Stat din Moldova",
-        text: "Protocol de colaborare semnat în martie 2023 și parteneriat la conferința „Survivanța tradiției constituționale în tiparele constituționalismului european” (Chișinău, 2026). Acad. prof. Ion Guceac, membru al ARDC, este una dintre punțile acestei cooperări.",
-      },
+    details: "Detalii",
+    comparativeSub: "Drept constituțional comparat și european",
+    comparative: [
+      "Metoda comparată și raportarea la ordinea juridică a Uniunii Europene sunt instrumente necesare pentru înțelegerea și evaluarea soluțiilor constituționale naționale. Ele permit identificarea elementelor comune ale constituționalismului european, precum și a particularităților tradiției constituționale românești.",
+      "ARDC valorifică această perspectivă prin Masa rotundă anuală, deschisă contribuțiilor unor specialiști din alte state, și prin cooperarea academică internațională (art. 5 pct. 1, 2 și 8 din statut).",
     ],
-    pubEyebrow: "Cercetare",
-    pubTitle: "Publicații",
-    pubName: "Revista de Drept Constituțional",
-    pubAlt: "Coperta Revistei de Drept Constituțional, nr. 1/2025",
-    pubText: [
-      'ARDC promovează <a href="https://revistadedreptconstitutional.ro/" rel="noopener">Revista de Drept Constituțional / Constitutional Law Review (RDC)</a>, publicație bianuală care oferă un forum academic pentru dezbaterea problemelor de drept constituțional la nivel național, european și internațional, cu accent pe dialogul dintre teoria constituțională și jurisprudență. Revista este coordonată de prof. Tudorel Toader și prof. Marieta Safta, are un consiliu științific internațional, folosește sistemul DOI și nu percepe taxe de publicare.',
-      'Apelurile la contribuții sunt anunțate pe pagina asociației; articolele se publică în limba engleză, potrivit <a href="https://revistadedreptconstitutional.ro/authors-guide/" rel="noopener">ghidului pentru autori</a>.',
-      "Lucrările Mesei rotunde din 2026 vor fi publicate în RDC nr. 2/2026. Lucrările prezentate la conferințele partenere, precum cea de la Chișinău din 2026, sunt valorificate în volumele conferințelor.",
+    partnersTitle: "Parteneriate instituționale",
+    partners:
+      "Asociația dezvoltă relații de colaborare cu instituții universitare, centre de cercetare și organizații de profil, pentru organizarea de manifestări științifice, participarea la proiecte comune și valorificarea cercetării de specialitate.",
+    partnersLink: "Parteneri",
+    pubTitle: "Cercetare și publicații",
+    pub: "Cercetarea urmărește aprofundarea problemelor teoretice și practice ale dreptului constituțional. ARDC promovează elaborarea de studii, articole și lucrări de specialitate, precum și circulația ideilor și a rezultatelor cercetării juridice.",
+    reviewName: "Revista de Drept Constituțional",
+    reviewAlt: "Coperta Revistei de Drept Constituțional, nr. 1/2025",
+    review: [
+      'ARDC promovează <a href="https://revistadedreptconstitutional.ro/" rel="noopener">Revista de Drept Constituțional / Constitutional Law Review (RDC)</a>, publicație bianuală dedicată problemelor de drept constituțional la nivel național, european și internațional, cu accent pe dialogul dintre teoria constituțională și jurisprudență. Revista este coordonată de prof. univ. dr. Tudorel Toader și prof. univ. dr. Marieta Safta, are un consiliu științific internațional, folosește sistemul DOI și nu percepe taxe de publicare.',
+      'Articolele se publică în limba engleză, potrivit <a href="https://revistadedreptconstitutional.ro/authors-guide/" rel="noopener">ghidului pentru autori</a>. Lucrările Mesei rotunde din 2026 urmează să fie publicate în nr. 2/2026.',
     ],
-    ctaTitle: "Vino la următorul eveniment",
-    ctaText:
-      "Membrii asociației sunt invitați la toate evenimentele ARDC și pot propune teme, paneluri și proiecte de cercetare.",
   },
   en: {
-    title: "Activity",
+    title: "Scientific activity",
     description:
-      "The events calendar, the Annual Roundtable, participation in the World Congress of Constitutional Law, academic partnerships and the publications promoted by the Romanian Association of Constitutional Law.",
-    heroTitle: "What we do",
-    heroSubtitle:
-      "Debate, research and cooperation in constitutional law, from the Roundtable at Villa Noël to the World Congress in Bogotá.",
-    calendarEyebrow: "Agenda",
-    calendarTitle: "Events calendar",
-    roundtableEyebrow: "Flagship event",
-    roundtableTitle: "The Annual Roundtable",
-    roundtableLead:
-      "Every autumn, the community of constitutionalists gathers in Bucharest around a major theme. Professors, judges, researchers, lawyers and doctoral students debate face to face, in an academic tradition now at its 27th edition. The Roundtable is organised together with the Centre for Constitutional Law and Political Institutions (CDCIP) of the University of Bucharest Faculty of Law and hosted by CEREFREA Villa Noël, and it closes with the association's General Assembly.",
-    internationalEyebrow: "In the world",
-    internationalTitle: "International presence",
-    internationalLead:
-      "As the national association affiliated with the IACL-AIDC, the ARDC takes part both in the institutional life of the worldwide network and in its scientific programme.",
-    international: [
+      "Scientific events, international academic cooperation, institutional partnerships, research and publications of the Romanian Association of Constitutional Law.",
+    eyebrow: "ARDC",
+    intro:
+      "The activity of the Romanian Association of Constitutional Law seeks to deepen the study of constitutional law through scientific research, the exchange of ideas and cooperation with specialist institutions and organisations.",
+    eventsTitle: "Scientific events",
+    roundtableSub: "The Annual Roundtable of constitutional law",
+    roundtable:
+      "The Annual Roundtable brings together academic and professional contributions devoted to current issues of constitutional law. Its themes reflect developments in scholarship, constitutional case law and institutional practice, as well as the relations between national, European and comparative constitutional law.",
+    editionNotes: {
+      "masa-rotunda-2026":
+        "The programme of the 27th edition included talks on the relationship between democracy, legitimacy and contemporary political discourse, and on issues of populism, disinformation and the limits of the exercise of power.",
+      "masa-rotunda-2025":
+        "The 26th edition was devoted to the relations between security, freedom and constitutional guarantees, from the perspective of national, European and international law.",
+    } as Record<string, string>,
+    calendarSub: "Calendar of events",
+    archiveLink: "Archive of activities",
+    intlTitle: "International academic cooperation",
+    intl: [
+      "Contemporary constitutional issues often go beyond the limits of a single legal system. Studying them requires confronting arguments from scholarship and case law, and examining the institutional experience of different states.",
+      "International cooperation is one of the association's statutory objectives (art. 5 point 8 of the statute). Through its delegates, the ARDC takes part in the proceedings of the IACL-AIDC and in the world congresses of constitutional law, as well as in other international scientific events.",
+    ],
+    participationsSub: "International participation",
+    participations: [
       {
         meta: "Bogotá · 6–10 July 2026",
         title: "12th World Congress of Constitutional Law",
-        text: "The congress \"Sustainable Constitutionalism: Answers for a Changing World\" gathered over 2,500 participants from five continents. ARDC President Prof. Marieta Safta and Honorary President Prof. Elena-Simina Tănăsescu took part in the IACL Council Meeting, where the leadership for 2026-2030, led by Prof. Selin Esen, was elected, in the workshops on judicial independence and constitutional dialogue, in the deliberative \"Mini-Public on Democracy as a Human Right\", in the panel of women presidents of constitutional courts and in the session \"Ius constitutionale commune in Latin America and Europe\".",
-        link: "Read the full report",
+        text: "The ARDC was represented by Prof. Marieta Safta and Prof. Elena-Simina Tănăsescu. The association's President also took part in the IACL General Assembly, which elected its leadership for 2026–2030.",
         href: news("congresul-mondial-bogota-2026", "world-congress-bogota-2026"),
       },
       {
         meta: "Lugano · 1 August 2026",
         title: "World Constitution Day",
-        text: "The ARDC marked World Constitution Day in Lugano, where Prof. Marieta Safta spoke on constitutional justice in the face of artificial intelligence and global governance, in a presentation symbolically delivered by an AI-generated avatar.",
-        link: "Read the full report",
+        text: "At the events devoted to World Constitution Day, Prof. Marieta Safta gave a presentation on constitutional justice in the face of the challenges of artificial intelligence and contemporary governance.",
         href: news("ziua-mondiala-a-constitutiei-2026", "world-constitution-day-2026"),
       },
       {
-        meta: "The IACL-AIDC network",
-        title: "Book of the Year and distinguished guests",
-        text: "The association's President sits on the Expert Council of the 2025 Book of the Year prize of the International Forum on the Future of Constitutionalism. The special guest of the 2025 Roundtable was Prof. Gonzalo Ramírez Cleves, one of the architects of the Bogotá Congress. On its Facebook page the association regularly relays calls, seminars and debates from the network.",
-        link: "Read the full report",
-        href: news("consiliul-de-experti-book-of-the-year-2026", "book-of-the-year-expert-council-2026"),
+        meta: "Chișinău · 27 March 2026",
+        title: "Academic cooperation with Moldova State University",
+        text: "The ARDC was among the partners of the scientific conference \"The Survival of the Constitutional Tradition in the Patterns of European Constitutionalism\".",
+        href: news("conferinta-chisinau-2026", "chisinau-conference-2026"),
       },
     ],
-    partnersEyebrow: "Together",
-    partnersTitle: "Partnerships and cooperation",
-    partners: [
-      {
-        title: "IACL-AIDC",
-        text: "We are the Romanian national association affiliated with the International Association of Constitutional Law, the worldwide forum of constitutionalists, present on every continent. We take part in its world congresses and statutory meetings.",
-      },
-      {
-        title: "CDCIP and CEREFREA Villa Noël",
-        text: "The Annual Roundtable is organised together with the Centre for Constitutional Law and Political Institutions of the University of Bucharest Faculty of Law and hosted by the Regional Francophone Centre for Advanced Research in Social Sciences, CEREFREA Villa Noël.",
-      },
-      {
-        title: "Moldova State University",
-        text: "A cooperation protocol signed in March 2023 and a partnership in the conference \"The Survival of the Constitutional Tradition in the Patterns of European Constitutionalism\" (Chișinău, 2026). Acad. Prof. Ion Guceac, an ARDC member, is one of the bridges of this cooperation.",
-      },
+    details: "Details",
+    comparativeSub: "Comparative and European constitutional law",
+    comparative: [
+      "The comparative method and reference to the legal order of the European Union are necessary tools for understanding and assessing national constitutional solutions. They make it possible to identify the common elements of European constitutionalism, as well as the particular features of the Romanian constitutional tradition.",
+      "The ARDC builds on this perspective through the Annual Roundtable, open to contributions from specialists from other states, and through international academic cooperation (art. 5 points 1, 2 and 8 of the statute).",
     ],
-    pubEyebrow: "Research",
-    pubTitle: "Publications",
-    pubName: "Constitutional Law Review",
-    pubAlt: "Cover of the Constitutional Law Review, issue 1/2025",
-    pubText: [
-      'The ARDC promotes the <a href="https://revistadedreptconstitutional.ro/" rel="noopener">Revista de Drept Constituțional / Constitutional Law Review (RDC)</a>, a biannual publication that provides a scholarly forum for constitutional law issues at national, European and international level, with a focus on the dialogue between constitutional theory and case law. The Review is edited by Prof. Tudorel Toader and Prof. Marieta Safta, has an international scientific board, uses the DOI system and charges no publication fees.',
-      'Calls for papers are announced on the association\'s page; articles are published in English, following the <a href="https://revistadedreptconstitutional.ro/authors-guide/" rel="noopener">authors\' guide</a>.',
-      "The papers of the 2026 Roundtable will be published in RDC issue 2/2026. Papers presented at partner conferences, such as the 2026 Chișinău conference, are published in the conference volumes.",
+    partnersTitle: "Institutional partnerships",
+    partners:
+      "The association develops working relations with universities, research centres and kindred organisations, in order to organise scientific events, take part in joint projects and build on specialist research.",
+    partnersLink: "Partners",
+    pubTitle: "Research and publications",
+    pub: "Research seeks to deepen the theoretical and practical problems of constitutional law. The ARDC promotes the writing of studies, articles and specialist works, as well as the circulation of ideas and of the results of legal research.",
+    reviewName: "Constitutional Law Review",
+    reviewAlt: "Cover of the Constitutional Law Review, issue 1/2025",
+    review: [
+      'The ARDC promotes the <a href="https://revistadedreptconstitutional.ro/" rel="noopener">Revista de Drept Constituțional / Constitutional Law Review (RDC)</a>, a biannual publication devoted to constitutional law issues at national, European and international level, with a focus on the dialogue between constitutional theory and case law. The Review is edited by Prof. Tudorel Toader and Prof. Marieta Safta, has an international scientific board, uses the DOI system and charges no publication fees.',
+      'Articles are published in English, following the <a href="https://revistadedreptconstitutional.ro/authors-guide/" rel="noopener">authors\' guide</a>. The papers of the 2026 Roundtable are due to be published in issue 2/2026.',
     ],
-    ctaTitle: "Join us at the next event",
-    ctaText: "Members are invited to all ARDC events and can propose themes, panels and research projects.",
   },
 }[locale];
-
-const partnerIcons = ["globe", "column", "handshake"] as const;
 ---
 
 <BaseLayout locale={locale} routeKey="activity" title={copy.title} description={copy.description}>
-  <Hero size="compact" eyebrow={copy.title} title={copy.heroTitle} subtitle={copy.heroSubtitle} />
+  <Hero size="compact" eyebrow={copy.eyebrow} title={copy.title} subtitle={copy.intro} />
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow={copy.calendarEyebrow} title={copy.calendarTitle} id={id("calendar")} />
+      <SectionHeading eyebrow="I" title={copy.eventsTitle} id={id("events")} />
+      <h3 class="subheading">{copy.roundtableSub}</h3>
+      <p class="wide">{copy.roundtable}</p>
+      <div class="events">
+        {
+          roundtables.map((event) => (
+            <EventHighlight locale={locale} event={event} showSummary={false}>
+              <p>{copy.editionNotes[event.id]}</p>
+            </EventHighlight>
+          ))
+        }
+      </div>
+
+      <h3 class="subheading calendar-title" id={id("calendar")}>{copy.calendarSub}</h3>
       <div class="agenda">
         <ol class="timeline">
           {
@@ -181,9 +182,7 @@ const partnerIcons = ["globe", "column", "handshake"] as const;
                 <p class="when">
                   <time datetime={event.date}>{formatEventDate(event, locale)}</time>
                 </p>
-                <h3>
-                  {event.href ? <a href={event.href[locale]}>{event.title[locale]}</a> : event.title[locale]}
-                </h3>
+                <h4>{event.href ? <a href={event.href[locale]}>{event.title[locale]}</a> : event.title[locale]}</h4>
                 <p class="where">
                   {event.kind[locale]} · {event.venue[locale]}
                 </p>
@@ -195,76 +194,87 @@ const partnerIcons = ["globe", "column", "handshake"] as const;
           <EventCalendar locale={locale} />
         </div>
       </div>
+      <p class="after"><a class="more-link" href={routes.archive[locale]}>{copy.archiveLink}</a></p>
     </div>
   </section>
 
   <section class="section section-alt">
     <div class="container">
-      <SectionHeading eyebrow={copy.roundtableEyebrow} title={copy.roundtableTitle} id={id("roundtable")} />
-      <p class="lead wide">{copy.roundtableLead}</p>
-      <div class="events">
-        {roundtables.map((event) => <EventHighlight locale={locale} event={event} />)}
+      <div class="split">
+        <SectionHeading eyebrow="II" title={copy.intlTitle} id={id("international")} />
+        <div class="text">
+          {copy.intl.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
       </div>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container">
-      <SectionHeading
-        eyebrow={copy.internationalEyebrow}
-        title={copy.internationalTitle}
-        id={id("international")}
-      />
-      <p class="lead wide">{copy.internationalLead}</p>
-      <div class="grid-3 tri-row boxes">
-        {
-          copy.international.map((item) => (
-            <Card title={item.title} meta={item.meta}>
-              <p>{item.text}</p>
-              <p class="more">
-                <a href={item.href}>
-                  {item.link} <span aria-hidden="true">→</span>
-                </a>
-              </p>
-            </Card>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
-    <div class="container">
-      <SectionHeading eyebrow={copy.partnersEyebrow} title={copy.partnersTitle} id={id("partnerships")} />
+      <h3 class="subheading block-title">{copy.participationsSub}</h3>
       <div class="grid-3 tri-row">
         {
-          copy.partners.map((partner, index) => (
-            <Card title={partner.title} icon={partnerIcons[index]}>
-              <p>{partner.text}</p>
+          copy.participations.map((item) => (
+            <Card title={item.title} meta={item.meta}>
+              <p>{item.text}</p>
+              <p><a class="more-link" href={item.href}>{copy.details}</a></p>
             </Card>
           ))
         }
       </div>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container">
-      <SectionHeading eyebrow={copy.pubEyebrow} title={copy.pubTitle} id={id("publications")} />
-      <div class="pub box">
-        <img class="pub-cover" src="/images/rdc-coperta.jpg" alt={copy.pubAlt} loading="lazy" decoding="async" />
-        <div class="pub-text">
-          <h3>{copy.pubName}</h3>
-          {copy.pubText.map((paragraph) => <p set:html={paragraph} />)}
+      <div class="split comparative">
+        <h3 class="subheading">{copy.comparativeSub}</h3>
+        <div class="text">
+          {copy.comparative.map((paragraph) => <p>{paragraph}</p>)}
         </div>
       </div>
     </div>
   </section>
 
-  <MembershipCTA locale={locale} title={copy.ctaTitle} text={copy.ctaText} />
+  <section class="section">
+    <div class="container split">
+      <SectionHeading eyebrow="III" title={copy.partnersTitle} id={id("partnerships")} />
+      <div class="text">
+        <p>{copy.partners}</p>
+        <p><a class="more-link" href={routes.partners[locale]}>{copy.partnersLink}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="split">
+        <SectionHeading eyebrow="IV" title={copy.pubTitle} id={id("publications")} />
+        <div class="text">
+          <p>{copy.pub}</p>
+        </div>
+      </div>
+      <div class="pub box">
+        <img class="pub-cover" src="/images/rdc-coperta.jpg" alt={copy.reviewAlt} loading="lazy" decoding="async" />
+        <div class="pub-text">
+          <h3>{copy.reviewName}</h3>
+          {copy.review.map((paragraph) => <p set:html={paragraph} />)}
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
+  .wide {
+    max-width: 60rem;
+    margin-top: 0.5rem;
+  }
+
+  .events {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .calendar-title,
+  .block-title {
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-3);
+  }
+
   .agenda {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 1fr);
@@ -282,7 +292,7 @@ const partnerIcons = ["globe", "column", "handshake"] as const;
     list-style: none;
     margin: 0;
     padding: 0 0 0 var(--space-3);
-    border-left: 2px solid var(--color-border);
+    border-left: 1px solid var(--color-line);
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
@@ -295,19 +305,18 @@ const partnerIcons = ["globe", "column", "handshake"] as const;
   .timeline li::before {
     content: "";
     position: absolute;
-    left: calc(-1 * var(--space-3) - 0.45rem);
+    left: calc(-1 * var(--space-3) - 0.42rem);
     top: 0.3rem;
     width: 0.8rem;
     height: 0.8rem;
     border-radius: 50%;
     background: var(--color-accent);
     border: 2px solid var(--color-bg);
-    box-shadow: 0 0 0 1px var(--color-accent);
   }
 
   /* events that have passed get a quieter dot; the class is set in the browser */
   .timeline li:global(.is-past)::before {
-    background: var(--color-bg);
+    background: var(--color-line);
   }
 
   .when {
@@ -318,12 +327,12 @@ const partnerIcons = ["globe", "column", "handshake"] as const;
     color: var(--color-accent);
   }
 
-  .timeline h3 {
+  .timeline h4 {
     font-size: var(--text-lg);
     margin-block: 0.15rem;
   }
 
-  .timeline h3 a {
+  .timeline h4 a {
     text-decoration: none;
   }
 
@@ -332,32 +341,26 @@ const partnerIcons = ["globe", "column", "handshake"] as const;
     color: var(--color-text-muted);
   }
 
-  .wide {
-    max-width: 68rem;
-  }
-
-  .events {
-    display: grid;
-    gap: var(--space-3);
+  .after {
     margin-top: var(--space-3);
   }
 
-  .boxes {
-    margin-top: var(--space-3);
+  .comparative {
+    margin-top: var(--space-5);
   }
 
   .pub {
     display: grid;
-    grid-template-columns: 11rem 1fr;
+    grid-template-columns: 10rem 1fr;
     gap: var(--space-4);
     align-items: start;
+    margin-top: var(--space-4);
   }
 
   .pub-cover {
     width: 100%;
     border-radius: var(--radius);
     border: 1px solid var(--color-border);
-    box-shadow: var(--shadow-card);
   }
 
   .pub-text h3 {
@@ -380,7 +383,7 @@ const partnerIcons = ["globe", "column", "handshake"] as const;
     }
 
     .pub-cover {
-      max-width: 11rem;
+      max-width: 10rem;
     }
   }
 </style>

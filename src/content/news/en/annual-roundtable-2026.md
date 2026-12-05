@@ -1,13 +1,13 @@
 ---
-title: "2026 Annual Roundtable: \"Democracy and Demagoguery\""
+title: "Annual Roundtable of constitutional law, 27th edition"
 date: 2026-09-14
-summary: "The 27th edition of the ARDC Annual Roundtable takes place on Friday, 25 September 2026, at CEREFREA Villa Noël, under the theme \"Democracy and Demagoguery: Contemporary Challenges to Constitutionalism\". The full programme is now available."
+summary: "The 27th edition was scheduled for 25 September 2026, at CEREFREA Villa Noël, under the theme \"Democracy and Demagoguery: Contemporary Challenges to Constitutionalism\". The scientific programme of the meeting is available in the archive."
 translationId: roundtable-2026
 image: /images/masa-rotunda-2026-afis.jpg
 imageAlt: "Poster of the 27th ARDC Annual Roundtable: Democracy and Demagoguery, 25 September 2026, CEREFREA Villa Noël"
 ---
 
-> **Update:** the event took place on 25 September 2026. See [how it went](/en/news/annual-roundtable-2026-report/). The text below is the announcement published before the event.
+> **Update:** the event took place on 25 September 2026. See the [report on the edition](/en/news/annual-roundtable-2026-report/). The text below is the announcement published before the event.
 
 The Romanian Association of Constitutional Law, in partnership with the **Centre for Constitutional Law and Political Institutions (CDCIP)** of the University of Bucharest Faculty of Law and with **CEREFREA Villa Noël** (Centre Régional Francophone d'Études Avancées en Sciences Sociales, University of Bucharest), is holding the **27th edition of its Annual Roundtable** on Friday, **25 September 2026**, under the theme **"Democracy and Demagoguery: Contemporary Challenges to Constitutionalism"**.
 
@@ -40,5 +40,3 @@ Chair: Prof. Emilian Ciongaru (Titu Maiorescu University of Bucharest).
 ## ARDC General Assembly (14:15 – 15:30)
 
 The closing section is devoted to the **General Assembly of the Romanian Association of Constitutional Law**: a report on the ARDC's activity and outlook (Prof. Marieta Safta), organisational and statutory matters (Alexandru Bajdechi, Secretary) and any other business.
-
-Members of the association and everyone with an interest in constitutional law are warmly welcome.
