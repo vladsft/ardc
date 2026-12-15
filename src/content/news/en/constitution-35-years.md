@@ -7,6 +7,8 @@ image: /images/constitutia-35-afis.jpg
 imageAlt: "Poster of the anniversary scientific conference \"35 Years since the Adoption of the Constitution of Romania: The Constitution between Stability and Reform\", 8 December 2026, 13:00"
 ---
 
+> **Update:** the conference took place on 8 December 2026. See the [report on the conference](/en/news/constitution-35-years-report/). The text below is the announcement published before the event.
+
 To mark **35 years since the Constitution of Romania of 1991 was approved by referendum**, the Romanian Association of Constitutional Law, in partnership with the **"Acad. Andrei Rădulescu" Legal Research Institute of the Romanian Academy** and the **Centre for Constitutional Law and Political Institutions (CDCIP)** of the University of Bucharest Faculty of Law, is organising the anniversary scientific conference **"35 Years since the Adoption of the Constitution of Romania: The Constitution between Stability and Reform"**.
 
 - **When:** Tuesday, 8 December 2026, 13:00

@@ -7,6 +7,8 @@ image: /images/constitutia-35-afis.jpg
 imageAlt: "Afișul conferinței științifice aniversare „35 de ani de la adoptarea Constituției României. Constituția între stabilitate și reformă”, 8 decembrie 2026, ora 13:00"
 ---
 
+> **Actualizare:** conferința a avut loc la 8 decembrie 2026. Vezi [relatarea conferinței](/noutati/constitutia-35-de-ani-relatare/). Textul de mai jos este anunțul publicat înaintea evenimentului.
+
 Cu prilejul împlinirii a **35 de ani de la aprobarea prin referendum a Constituției României din 1991**, Asociația Română de Drept Constituțional, în parteneriat cu **Institutul de Cercetări Juridice „Acad. Andrei Rădulescu” al Academiei Române** și cu **Centrul de Drept Constituțional și Instituții Politice (CDCIP)** din cadrul Facultății de Drept a Universității din București, organizează conferința științifică aniversară **„35 de ani de la adoptarea Constituției României. Constituția între stabilitate și reformă”**.
 
 - **Când:** marți, 8 decembrie 2026, ora 13:00

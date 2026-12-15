@@ -170,10 +170,10 @@ export const events: EventItem[] = [
       en: "Legal Research Institute of the Romanian Academy, Casa Academiei, 13 Calea 13 Septembrie, Bucharest",
     },
     summary: {
-      ro: "Organizată de ARDC împreună cu Institutul de Cercetări Juridice „Acad. Andrei Rădulescu” al Academiei Române și CDCIP. Dezbateri despre supremația Constituției, echilibrul puterilor, jurisprudența constituțională și limitele unei eventuale revizuiri, plus semnarea acordului de colaborare între cele trei instituții.",
-      en: "Organised by the ARDC with the \"Acad. Andrei Rădulescu\" Legal Research Institute of the Romanian Academy and the CDCIP. Debates on the supremacy of the Constitution, the balance of powers, constitutional case law and the limits of a possible revision, plus the signing of a cooperation agreement between the three institutions.",
+      ro: "Conferință organizată de ARDC împreună cu Institutul de Cercetări Juridice „Acad. Andrei Rădulescu” al Academiei Române și CDCIP, de Ziua Constituției. Dezbateri despre evoluția constituționalismului democratic și despre oportunitatea și limitele reformei constituționale; cele trei instituții au semnat un protocol de colaborare științifică și academică.",
+      en: "A conference organised by the ARDC with the \"Acad. Andrei Rădulescu\" Legal Research Institute of the Romanian Academy and the CDCIP, on Constitution Day. Debates on the evolution of democratic constitutionalism and on the desirability and limits of constitutional reform; the three institutions signed a protocol of scientific and academic cooperation.",
     },
-    href: { ro: "/noutati/constitutia-35-de-ani/", en: "/en/news/constitution-35-years/" },
+    href: { ro: "/noutati/constitutia-35-de-ani-relatare/", en: "/en/news/constitution-35-years-report/" },
     image: "/images/constitutia-35-afis.jpg",
     imageWide: true,
     imageAlt: {
