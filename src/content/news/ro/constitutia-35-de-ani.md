@@ -1,7 +1,7 @@
 ---
 title: "Conferință aniversară: 35 de ani de la adoptarea Constituției României"
 date: 2026-11-03
-summary: "La 8 decembrie 2026, ora 13:00, ARDC organizează, împreună cu Institutul de Cercetări Juridice al Academiei Române și CDCIP, conferința „Constituția între stabilitate și reformă”. Cu acest prilej se semnează un acord de colaborare între cele trei instituții."
+summary: "Anunțul conferinței „Constituția între stabilitate și reformă”, programată pentru 8 decembrie 2026, ora 13:00, și organizată de ARDC împreună cu Institutul de Cercetări Juridice al Academiei Române și CDCIP."
 translationId: constitution-35
 image: /images/constitutia-35-afis.jpg
 imageAlt: "Afișul conferinței științifice aniversare „35 de ani de la adoptarea Constituției României. Constituția între stabilitate și reformă”, 8 decembrie 2026, ora 13:00"

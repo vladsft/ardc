@@ -28,8 +28,6 @@ The session continued with a debate on the question **"Is a revision of the Cons
 
 ## The cooperation protocol
 
-On the occasion of the conference, the three institutions signed a **protocol of scientific and academic cooperation**. The protocol provides a framework for joint research projects, scientific events and initiatives supporting young researchers. It was signed on behalf of the ARDC by Prof. Marieta Safta, President of the association.
-
-The initiative delivers on one of the objectives set by the ARDC General Assembly: extending institutional partnerships and developing joint projects of research, dialogue and academic cooperation.
+On the occasion of the conference, the three institutions signed a **protocol of scientific and academic cooperation**, which provides a framework for joint research projects, scientific events and initiatives supporting young researchers. The signatories and aims of the protocol are presented [separately](/en/news/legal-research-institute-cdcip-protocol-2026/).
 
 The conference announcement is available [here](/en/news/constitution-35-years/).

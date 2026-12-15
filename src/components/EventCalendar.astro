@@ -169,6 +169,12 @@ const labels = {
     font-size: var(--text-sm);
   }
 
+  .calendar .cal-item + .cal-item {
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border);
+  }
+
   .calendar .cal-detail .eyebrow {
     margin-bottom: 0.25rem;
   }
@@ -271,20 +277,26 @@ const labels = {
       const current = inMonth.includes(selected) ? selected : inMonth[0];
 
       if (current) {
-        detail!.append(element("p", "eyebrow", current.kind), element("h4", "", current.title));
-        detail!.append(element("p", "", `${current.when} · ${current.venue}`));
-        const links = element("p", "cal-links");
-        if (current.href) {
-          const link = element("a", "", `${labels.details} →`);
-          link.href = current.href;
-          links.append(link);
+        // several events can share a day: list them all
+        const sameDays = events.filter((event) => event.date <= current.end && current.date <= event.end);
+        for (const event of sameDays) {
+          const item = element("div", "cal-item");
+          item.append(element("p", "eyebrow", event.kind), element("h4", "", event.title));
+          item.append(element("p", "", `${event.when} · ${event.venue}`));
+          const links = element("p", "cal-links");
+          if (event.href) {
+            const link = element("a", "", `${labels.details} →`);
+            link.href = event.href;
+            links.append(link);
+          }
+          if (event.end >= today) {
+            const link = element("a", "", labels.add);
+            link.href = event.ics;
+            links.append(link);
+          }
+          item.append(links);
+          detail!.append(item);
         }
-        if (current.end >= today) {
-          const link = element("a", "", labels.add);
-          link.href = current.ics;
-          links.append(link);
-        }
-        detail!.append(links);
         return;
       }
 
@@ -320,15 +332,16 @@ const labels = {
       const inMonth: CalendarEvent[] = [];
       for (let day = 1; day <= days; day += 1) {
         const date = iso(year, month, day);
-        const event = events.find((candidate) => candidate.date <= date && date <= candidate.end);
+        const dayEvents = events.filter((candidate) => candidate.date <= date && date <= candidate.end);
         let cell: HTMLElement;
-        if (event) {
-          if (!inMonth.includes(event)) inMonth.push(event);
+        if (dayEvents.length > 0) {
+          for (const event of dayEvents) if (!inMonth.includes(event)) inMonth.push(event);
+          const titles = dayEvents.map((event) => event.title).join("; ");
           const button = element("button", "cal-day", String(day));
           button.type = "button";
-          button.title = event.title;
-          button.setAttribute("aria-label", `${day}: ${event.title}`);
-          button.addEventListener("click", () => show(event));
+          button.title = titles;
+          button.setAttribute("aria-label", `${day}: ${titles}`);
+          button.addEventListener("click", () => show(dayEvents[0]));
           cell = button;
         } else {
           cell = element("span", "cal-day", String(day));

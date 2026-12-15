@@ -181,6 +181,34 @@ export const events: EventItem[] = [
       en: "Poster of the conference \"35 Years since the Adoption of the Constitution of Romania\"",
     },
   },
+  // same day as the conference; listed after it, so it is the one shown on the home page
+  {
+    id: "protocol-icj-cdcip-2026",
+    date: "2026-12-08",
+    kind: { ro: "Protocol de colaborare", en: "Cooperation protocol" },
+    title: {
+      ro: "Semnarea protocolului de colaborare între ARDC, Institutul de Cercetări Juridice și CDCIP",
+      en: "Signing of the cooperation protocol between the ARDC, the Legal Research Institute and the CDCIP",
+    },
+    venue: {
+      ro: "Institutul de Cercetări Juridice al Academiei Române, București",
+      en: "Legal Research Institute of the Romanian Academy, Bucharest",
+    },
+    summary: {
+      ro: "Protocolul a fost semnat de Ziua Constituției de prof. univ. dr. Marieta Safta, prof. univ. dr. Evelina Oprina și prof. univ. dr. Ștefan Deaconu. El urmărește promovarea dreptului constituțional și a cercetării românești de specialitate, precum și consolidarea statului de drept și a democrației constituționale.",
+      en: "The protocol was signed on Constitution Day by Prof. Marieta Safta, Prof. Evelina Oprina and Prof. Ștefan Deaconu. It aims to promote constitutional law and Romanian research in the field, and to strengthen the rule of law and constitutional democracy.",
+    },
+    href: {
+      ro: "/noutati/protocol-icj-cdcip-2026/",
+      en: "/en/news/legal-research-institute-cdcip-protocol-2026/",
+    },
+    image: "/images/protocol-2026-semnare.jpg",
+    imageWide: true,
+    imageAlt: {
+      ro: "Semnarea protocolului de colaborare de către reprezentanții ARDC, ai Institutului de Cercetări Juridice și ai CDCIP, 8 decembrie 2026",
+      en: "Representatives of the ARDC, the Legal Research Institute and the CDCIP signing the cooperation protocol, 8 December 2026",
+    },
+  },
 ];
 
 export const eventsByDate = [...events].sort((a, b) => a.date.localeCompare(b.date));

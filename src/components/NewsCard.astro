@@ -111,7 +111,8 @@ const t = useTranslations(locale);
   .summary {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
-    flex: 1;
+    /* must not stretch: extra height would reveal text past the clamp */
+    flex: none;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -120,6 +121,7 @@ const t = useTranslations(locale);
   }
 
   .more {
+    margin-top: auto;
     font-size: var(--text-sm);
     font-weight: 600;
   }

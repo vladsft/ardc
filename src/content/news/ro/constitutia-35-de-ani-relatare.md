@@ -28,8 +28,6 @@ Sesiunea a continuat cu o dezbatere pe marginea întrebării **„Este necesară
 
 ## Protocolul de colaborare
 
-Cu prilejul conferinței, cele trei instituții au semnat un **protocol de colaborare științifică și academică**. Protocolul creează cadrul pentru proiecte de cercetare comune, manifestări științifice și inițiative de sprijinire a tinerilor cercetători. Din partea ARDC, protocolul a fost semnat de prof. univ. dr. Marieta Safta, președinta asociației.
-
-Inițiativa concretizează unul dintre obiectivele stabilite de Adunarea generală a ARDC: extinderea parteneriatelor instituționale și dezvoltarea unor proiecte comune de cercetare, dialog și cooperare academică.
+Cu prilejul conferinței, cele trei instituții au semnat un **protocol de colaborare științifică și academică**, care creează cadrul pentru proiecte de cercetare comune, manifestări științifice și inițiative de sprijinire a tinerilor cercetători. Semnatarii și obiectivele protocolului sunt prezentate [separat](/noutati/protocol-icj-cdcip-2026/).
 
 Anunțul conferinței poate fi consultat [aici](/noutati/constitutia-35-de-ani/).
