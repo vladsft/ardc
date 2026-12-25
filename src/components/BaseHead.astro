@@ -19,7 +19,7 @@ const fullTitle = title
   ? `${title} | ${t("site.shortName")}`
   : `${t("site.shortName")} - ${t("site.name")}`;
 
-const site = Astro.site ?? new URL("https://www.ardc.ro");
+const site = Astro.site ?? new URL("https://ardc.pages.dev");
 const canonical = new URL(Astro.url.pathname, site);
 const shareImage = new URL(image, site);
 const alternate = alternateUrl ? new URL(alternateUrl, site) : undefined;

@@ -1,5 +1,6 @@
 /** Contact details used by the footer, the contact page and the map. */
-export const email = "contact@ardc.ro";
+// left empty until the association confirms its own address: ardc.ro belongs to another organisation
+export const email: string = "";
 export const facebookUrl = "https://www.facebook.com/profile.php?id=61581451741701";
 
 const place =

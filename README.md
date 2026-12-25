@@ -81,8 +81,10 @@ prima mențiune. Data publicării unei știri nu se confundă cu data evenimentu
 - [ ] **Fotografii autentice** de la evenimente, la rezoluție mare, inclusiv una pentru
       primul ecran. Lipsesc și: afișul conferinței din 8 decembrie 2026, fotografii de la
       Masa rotundă 2026 și de la Conferința de Filosofie a Dreptului
-- [ ] **Adresa de e-mail oficială**: de confirmat că `contact@ardc.ro` funcționează
-- [ ] **Domeniul web** (ex. `ardc.ro`) pentru `astro.config.mjs` și `robots.txt`; după
+- [ ] **Adresa de e-mail oficială**: se completează în `src/data/place.ts` (câmpul `email`;
+      gol = nu se afișează). Atenție: `ardc.ro` aparține altei organizații (Society of
+      Construction Law Romania), deci nu se pot folosi adrese `@ardc.ro`
+- [ ] **Domeniul web** (altul decât `ardc.ro`, care e deja ocupat) pentru `astro.config.mjs` și `robots.txt`; după
       aceea se poate cere IACL înlocuirea legăturii către pagina de Facebook cu adresa site-ului
 
 ## Structură

@@ -43,7 +43,7 @@ const year = new Date().getFullYear();
     <div>
       <h2>{t("footer.contactTitle")}</h2>
       <ul>
-        <li><a href={`mailto:${email}`}>{email}</a></li>
+        {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
         <li>{t("footer.address")}</li>
         <li><a href={facebookUrl} rel="noopener">Facebook</a></li>
       </ul>

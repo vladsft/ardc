@@ -24,6 +24,7 @@ const copy = {
     seat: "Sediul asociației",
     address: ["Bulevardul Mihail Kogălniceanu nr. 36–46", "sectorul 5, București, România"],
     emailTitle: "Corespondență electronică",
+    emailPending: "Adresa de e-mail a asociației va fi publicată în curând.",
     publicTitle: "Comunicare publică",
     publicText:
       "Informațiile privind activitățile și evenimentele asociației sunt disponibile și pe pagina sa oficială de Facebook.",
@@ -39,6 +40,7 @@ const copy = {
     seat: "Seat of the association",
     address: ["36–46 Mihail Kogălniceanu Boulevard", "Sector 5, Bucharest, Romania"],
     emailTitle: "Electronic correspondence",
+    emailPending: "The association's email address will be published soon.",
     publicTitle: "Public communication",
     publicText:
       "Information on the association's activities and events is also available on its official Facebook page.",
@@ -63,7 +65,7 @@ const copy = {
         </div>
         <div class="box item">
           <h3>{copy.emailTitle}</h3>
-          <p><a href={`mailto:${email}`}>{email}</a></p>
+          {email ? <p><a href={`mailto:${email}`}>{email}</a></p> : <p class="muted">{copy.emailPending}</p>}
         </div>
         <div class="box item">
           <h3>{copy.publicTitle}</h3>
